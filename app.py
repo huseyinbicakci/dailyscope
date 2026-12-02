@@ -3,12 +3,14 @@ import streamlit as st
 import pandas as pd
 import feedparser
 import re
-from datetime import datetime, timezone, timedelta
+from datetime import datetime, timezone
 from email.utils import parsedate_to_datetime
+from difflib import SequenceMatcher
 
-# ==========================================
-# DAILY SCOPE — LIVE NEWSROOM V2
-# ==========================================
+# =====================================================
+# DAILY SCOPE | NEWSROOM V2.1
+# SEE THE BIGGER PICTURE
+# =====================================================
 
 st.set_page_config(
     page_title="Daily Scope | Newsroom",
@@ -17,29 +19,53 @@ st.set_page_config(
     initial_sidebar_state="expanded"
 )
 
-# ---------- DESIGN ----------
+# =====================================================
+# DESIGN
+# =====================================================
 
 st.markdown("""
 <style>
-.stApp { background:#081323; color:#EAF1FA; }
-[data-testid="stSidebar"] { background:#101E32; }
-.block-container { padding-top:2rem; }
-h1,h2,h3 { color:#FFFFFF; }
-.ds-muted { color:#91A4BD; font-size:13px; }
-.ds-card {
-    background:#12243B;
-    border:1px solid #243D5C;
-    border-radius:12px;
-    padding:18px;
-    min-height:105px;
+.stApp {
+    background-color: #081323;
+    color: #EAF1FA;
 }
-.ds-value { font-size:28px; font-weight:700; color:white; }
-.ds-label { color:#91A4BD; font-size:12px; }
-hr { border-color:#243D5C; }
+[data-testid="stSidebar"] {
+    background-color: #101E32;
+}
+.block-container {
+    padding-top: 2rem;
+}
+h1, h2, h3 {
+    color: #FFFFFF;
+}
+.ds-muted {
+    color: #91A4BD;
+    font-size: 13px;
+}
+.ds-card {
+    background: #12243B;
+    border: 1px solid #243D5C;
+    border-radius: 12px;
+    padding: 18px;
+}
+.ds-value {
+    font-size: 28px;
+    font-weight: 700;
+    color: #FFFFFF;
+}
+.ds-label {
+    color: #91A4BD;
+    font-size: 12px;
+}
+hr {
+    border-color: #243D5C;
+}
 </style>
 """, unsafe_allow_html=True)
 
-# ---------- RSS SOURCES ----------
+# =====================================================
+# RSS SOURCES
+# =====================================================
 
 RSS_SOURCES = {
     "BBC World": {
@@ -64,18 +90,248 @@ RSS_SOURCES = {
     }
 }
 
-# ---------- NEWS COLLECTION ----------
+# =====================================================
+# SOURCE RELIABILITY
+# Editorial starting estimates, not live fact-checking
+# =====================================================
+
+SOURCE_RELIABILITY = {
+    "BBC World": 95,
+    "The Guardian": 92,
+    "CNBC": 88,
+    "TechCrunch": 85,
+    "ScienceDaily": 88
+}
+
+# =====================================================
+# SOCIAL MEDIA SIGNALS
+# =====================================================
+
+SOCIAL_SIGNALS = {
+    "shareability": [
+        "breakthrough", "reveals", "first time",
+        "historic", "unprecedented", "new discovery",
+        "record", "warning", "major change",
+        "billion", "million", "launches"
+    ],
+    "emotion": [
+        "shocking", "surprising", "amazing",
+        "dramatic", "crisis", "fear", "hope",
+        "mystery", "unexpected", "extraordinary"
+    ],
+    "broad_audience": [
+        "people", "world", "global", "health",
+        "money", "jobs", "future", "technology",
+        "children", "climate", "energy", "economy"
+    ],
+    "discussion": [
+        "controversy", "debate", "ban", "policy",
+        "government", "rights", "privacy",
+        "controversial", "regulation", "impact"
+    ],
+    "visual": [
+        "image", "video", "space", "planet",
+        "robot", "discovery", "wildlife", "launch",
+        "satellite", "fossil", "scientists"
+    ]
+}
+
+# =====================================================
+# SCORING FUNCTIONS
+# =====================================================
+
+def keyword_score(text, keywords, maximum):
+    matches = sum(
+        1 for word in keywords if word in text
+    )
+    return min(maximum, matches * maximum / 3)
+
+
+def score_article(article):
+
+    text = (
+        article["title"] + " " + article["summary"]
+    ).lower()
+
+    # SOCIAL MEDIA POTENTIAL: 50 POINTS
+
+    shareability = keyword_score(
+        text, SOCIAL_SIGNALS["shareability"], 20
+    )
+
+    emotion = keyword_score(
+        text, SOCIAL_SIGNALS["emotion"], 10
+    )
+
+    broad_audience = keyword_score(
+        text, SOCIAL_SIGNALS["broad_audience"], 10
+    )
+
+    discussion = keyword_score(
+        text, SOCIAL_SIGNALS["discussion"], 5
+    )
+
+    visual = keyword_score(
+        text, SOCIAL_SIGNALS["visual"], 5
+    )
+
+    social_score = (
+        shareability
+        + emotion
+        + broad_audience
+        + discussion
+        + visual
+    )
+
+    # GLOBAL IMPACT: 15 POINTS
+
+    impact_keywords = [
+        "global", "worldwide", "international",
+        "government", "war", "climate",
+        "economy", "millions", "billion",
+        "national", "crisis"
+    ]
+
+    global_impact = keyword_score(
+        text, impact_keywords, 15
+    )
+
+    # NEWSWORTHINESS: 15 POINTS
+
+    news_keywords = [
+        "announces", "launches", "discovers",
+        "reports", "breaking", "new",
+        "first", "investigation", "decision",
+        "agreement", "develops"
+    ]
+
+    newsworthiness = keyword_score(
+        text, news_keywords, 15
+    )
+
+    # TREND MOMENTUM: 10 POINTS
+    # Recency proxy, not measured trend volume
+
+    now = datetime.now(timezone.utc)
+
+    age_hours = max(
+        0,
+        (now - article["published"]).total_seconds() / 3600
+    )
+
+    trend_momentum = max(
+        0,
+        10 - min(age_hours, 48) * (10 / 48)
+    )
+
+    # SOURCE RELIABILITY: 10 POINTS
+
+    reliability = (
+        SOURCE_RELIABILITY.get(
+            article["source"], 70
+        ) / 10
+    )
+
+    # TOTAL SCORE
+
+    total_score = (
+        social_score
+        + global_impact
+        + newsworthiness
+        + trend_momentum
+        + reliability
+    )
+
+    article["scores"] = {
+        "social": round(social_score, 1),
+        "shareability": round(shareability, 1),
+        "emotion": round(emotion, 1),
+        "broad_audience": round(broad_audience, 1),
+        "discussion": round(discussion, 1),
+        "visual": round(visual, 1),
+        "global_impact": round(global_impact, 1),
+        "newsworthiness": round(newsworthiness, 1),
+        "trend_momentum": round(trend_momentum, 1),
+        "source_reliability": round(reliability, 1)
+    }
+
+    article["priority_score"] = round(total_score)
+
+    article["editorial_status"] = (
+        "REVIEW" if reliability >= 7 else "HOLD"
+    )
+
+    return article
+
+
+# =====================================================
+# DUPLICATE DETECTION
+# =====================================================
+
+def remove_duplicates(articles):
+
+    unique = []
+
+    for article in sorted(
+        articles,
+        key=lambda x: x["published"],
+        reverse=True
+    ):
+
+        normalized = re.sub(
+            r"[^a-z0-9]",
+            "",
+            article["title"].lower()
+        )
+
+        duplicate = None
+
+        for existing in unique:
+
+            existing_normalized = re.sub(
+                r"[^a-z0-9]",
+                "",
+                existing["title"].lower()
+            )
+
+            similarity = SequenceMatcher(
+                None,
+                normalized,
+                existing_normalized
+            ).ratio()
+
+            if similarity >= 0.88:
+                duplicate = existing
+                break
+
+        if duplicate:
+            duplicate["duplicate_sources"] += 1
+        else:
+            article["duplicate_sources"] = 1
+            unique.append(article)
+
+    return unique
+
+
+# =====================================================
+# NEWS COLLECTION
+# =====================================================
 
 @st.cache_data(ttl=900, show_spinner=False)
 def collect_news():
+
     articles = []
     source_status = {}
 
     for source_name, config in RSS_SOURCES.items():
+
         try:
+
             feed = feedparser.parse(
                 config["url"],
-                request_headers={"User-Agent": "DailyScopeNewsroom/2.0"}
+                request_headers={
+                    "User-Agent": "DailyScopeNewsroom/2.1"
+                }
             )
 
             if feed.bozo and not feed.entries:
@@ -85,21 +341,31 @@ def collect_news():
             count = 0
 
             for entry in feed.entries:
+
                 title = entry.get("title", "").strip()
                 link = entry.get("link", "").strip()
 
                 if not title or not link:
                     continue
 
-                published = None
-
                 try:
-                    published = parsedate_to_datetime(
-                        entry.get("published") or entry.get("updated")
+
+                    date_value = (
+                        entry.get("published")
+                        or entry.get("updated")
                     )
+
+                    published = parsedate_to_datetime(
+                        date_value
+                    )
+
                     if published.tzinfo is None:
-                        published = published.replace(tzinfo=timezone.utc)
+                        published = published.replace(
+                            tzinfo=timezone.utc
+                        )
+
                 except Exception:
+
                     try:
                         published = datetime(
                             *entry.published_parsed[:6],
@@ -113,16 +379,25 @@ def collect_news():
                     "",
                     entry.get("summary", "")
                 )
-                summary = re.sub(r"\s+", " ", summary).strip()
 
-                articles.append({
+                summary = re.sub(
+                    r"\s+",
+                    " ",
+                    summary
+                ).strip()
+
+                article = {
                     "title": title,
                     "source": source_name,
                     "category": config["category"],
                     "published": published,
                     "summary": summary,
                     "url": link
-                })
+                }
+
+                articles.append(
+                    score_article(article)
+                )
 
                 count += 1
 
@@ -130,64 +405,25 @@ def collect_news():
                 f"Connected · {count} articles"
             )
 
-        except Exception as error:
-            source_status[source_name] = "Error"
+        except Exception:
+            source_status[source_name] = "Connection error"
 
-    # Remove duplicate titles
-    unique = {}
-    for article in articles:
-        key = re.sub(
-            r"[^a-z0-9]",
-            "",
-            article["title"].lower()
-        )
-        if key not in unique:
-            unique[key] = article
+    unique_articles = remove_duplicates(articles)
 
-    results = list(unique.values())
-
-    now = datetime.now(timezone.utc)
-
-    # Transparent editorial priority heuristic.
-    # This is NOT an AI verification or reliability score.
-    keywords = [
-        "breaking", "crisis", "attack", "war", "election",
-        "government", "security", "artificial intelligence",
-        "ai", "economy", "climate", "technology",
-        "cyber", "market", "global"
-    ]
-
-    for article in results:
-        age_hours = max(
-            0,
-            (now - article["published"]).total_seconds() / 3600
-        )
-
-        recency_score = max(0, 60 - age_hours * 2)
-
-        text = (
-            article["title"] + " " + article["summary"]
-        ).lower()
-
-        keyword_score = sum(
-            3 for word in keywords if word in text
-        )
-
-        article["priority_score"] = round(
-            min(100, recency_score + keyword_score)
-        )
-
-    results.sort(
-        key=lambda x: x["published"],
+    unique_articles.sort(
+        key=lambda x: x["priority_score"],
         reverse=True
     )
 
-    return results, source_status
+    return unique_articles, source_status
 
 
-# ---------- SIDEBAR ----------
+# =====================================================
+# SIDEBAR
+# =====================================================
 
 with st.sidebar:
+
     st.markdown("# 🌍 DAILY SCOPE")
     st.caption("SEE THE BIGGER PICTURE")
     st.divider()
@@ -207,42 +443,54 @@ with st.sidebar:
 
     st.divider()
 
-    if st.button("↻ Refresh News", use_container_width=True):
+    if st.button(
+        "↻ Refresh News",
+        use_container_width=True
+    ):
         collect_news.clear()
         st.rerun()
 
-    st.caption("NEWSROOM VERSION 2.0")
-    st.caption("Live RSS Integration")
+    st.caption("NEWSROOM VERSION 2.1")
+    st.caption("Social-first Editorial Intelligence")
 
 
-# ---------- LOAD DATA ----------
+# =====================================================
+# LOAD NEWS
+# =====================================================
 
-with st.spinner("Collecting global news..."):
+with st.spinner("Collecting and ranking global news..."):
+
     news, source_status = collect_news()
 
-news_df = pd.DataFrame(news)
 
-# ---------- HEADER ----------
+# =====================================================
+# HEADER
+# =====================================================
 
 st.markdown(
-    "<h1>DAILY SCOPE <span style='color:#399BFF'>/</span> NEWSROOM</h1>",
+    "<h1>DAILY SCOPE "
+    "<span style='color:#399BFF'>/</span> "
+    "NEWSROOM</h1>",
     unsafe_allow_html=True
 )
 
 st.markdown(
-    '<p class="ds-muted">Global news intelligence & editorial operations</p>',
+    '<p class="ds-muted">'
+    'Global news intelligence & editorial operations'
+    '</p>',
     unsafe_allow_html=True
 )
 
 st.divider()
 
 
-# ---------- OVERVIEW ----------
+# =====================================================
+# OVERVIEW
+# =====================================================
 
 if page == "Overview":
 
     st.subheader("Command Center")
-    st.caption("Live RSS data · Refresh interval: 15 minutes")
 
     connected = sum(
         1 for value in source_status.values()
@@ -253,13 +501,17 @@ if page == "Overview":
 
     metrics = [
         (c1, "NEWS COLLECTED", str(len(news))),
-        (c2, "RSS SOURCES", f"{connected}/{len(RSS_SOURCES)}"),
-        (c3, "CATEGORIES", str(news_df["category"].nunique() if not news_df.empty else 0)),
-        (c4, "SYSTEM", "LIVE RSS")
+        (c2, "RSS SOURCES", f"{connected}/5"),
+        (c3, "CATEGORIES", str(len(set(
+            item["category"] for item in news
+        )))),
+        (c4, "SYSTEM STATUS", "LIVE")
     ]
 
     for col, label, value in metrics:
+
         with col:
+
             st.markdown(f"""
             <div class="ds-card">
                 <div class="ds-label">{label}</div>
@@ -268,94 +520,118 @@ if page == "Overview":
             """, unsafe_allow_html=True)
 
     st.write("")
+
     left, right = st.columns([1.6, 1])
 
     with left:
+
         st.subheader("Latest Global News")
 
-        if news:
-            for article in news[:8]:
-                st.markdown(
-                    f"**[{article['title']}]({article['url']})**"
-                )
-                st.caption(
-                    f"{article['category']} · {article['source']} · "
-                    f"{article['published'].strftime('%d %b %Y %H:%M UTC')}"
-                )
-                st.divider()
-        else:
-            st.warning("No news retrieved. Check RSS connections.")
+        for article in news[:8]:
+
+            st.markdown(
+                f"**[{article['title']}]"
+                f"({article['url']})**"
+            )
+
+            st.caption(
+                f"{article['category']} · "
+                f"{article['source']} · "
+                f"{article['published'].strftime('%d %b %Y %H:%M UTC')}"
+            )
+
+            st.divider()
 
     with right:
+
         st.subheader("RSS Source Monitor")
 
         for source, status in source_status.items():
+
             st.markdown(f"**{source}**")
             st.caption(status)
 
         st.divider()
+
         st.subheader("Publishing Strategy")
+
         st.markdown("""
         **FIRST 72 HOURS**
+
         - Hourly news scanning
-        - Quality-based selection
+        - Social-first selection
         - Breaking news monitoring
 
         **AFTER 72 HOURS**
+
         - Approximately every 3 hours
         - No weak or duplicate stories
         - Priority for verified developments
         """)
 
-    st.caption(
-        "Priority scores are preliminary heuristics, "
-        "not AI verification or source reliability ratings."
-    )
 
-
-# ---------- LIVE NEWS ----------
+# =====================================================
+# LIVE NEWS
+# =====================================================
 
 elif page == "Live News":
 
     st.subheader("📡 Live Global News")
 
-    if news:
-        categories = ["ALL"] + sorted(
-            set(item["category"] for item in news)
-        )
+    categories = ["ALL"] + sorted(
+        set(item["category"] for item in news)
+    )
 
-        selected = st.selectbox("Category", categories)
+    selected_category = st.selectbox(
+        "Category",
+        categories
+    )
 
-        filtered = news if selected == "ALL" else [
+    filtered = (
+        news if selected_category == "ALL"
+        else [
             item for item in news
-            if item["category"] == selected
+            if item["category"] == selected_category
         ]
+    )
 
-        st.caption(f"{len(filtered)} articles collected")
+    st.caption(
+        f"{len(filtered)} unique article records"
+    )
 
-        for article in filtered:
-            with st.container(border=True):
-                st.markdown(
-                    f"### [{article['title']}]({article['url']})"
-                )
-                st.caption(
-                    f"{article['category']} · {article['source']} · "
-                    f"{article['published'].strftime('%d %b %Y %H:%M UTC')}"
-                )
-                if article["summary"]:
-                    st.write(article["summary"][:450])
+    for article in filtered:
 
-    else:
-        st.warning("No articles available. Check source connections.")
+        with st.container(border=True):
+
+            st.markdown(
+                f"### [{article['title']}]"
+                f"({article['url']})"
+            )
+
+            st.caption(
+                f"{article['category']} · "
+                f"{article['source']} · "
+                f"{article['published'].strftime('%d %b %Y %H:%M UTC')}"
+            )
+
+            st.write(article["summary"][:450])
+
+            st.caption(
+                f"Preliminary score: "
+                f"{article['priority_score']}/100"
+            )
 
 
-# ---------- TREND RADAR ----------
+# =====================================================
+# TREND RADAR
+# =====================================================
 
 elif page == "Trend Radar":
 
     st.subheader("🌐 Trend Radar")
 
     if news:
+
         counts = (
             pd.DataFrame(news)
             .groupby("category")
@@ -368,97 +644,187 @@ elif page == "Trend Radar":
         )
 
         st.caption(
-            "Category volume based on collected RSS articles. "
-            "This is not yet a social trend measurement."
+            "RSS category volume, not measured social trend volume."
         )
+
     else:
+
         st.info("Waiting for news data.")
 
 
-# ---------- EDITORIAL DESK ----------
+# =====================================================
+# EDITORIAL DESK
+# =====================================================
 
 elif page == "Editorial Desk":
 
-    st.subheader("📰 Editorial Desk")
+    st.subheader("🎯 Editorial Intelligence")
 
     st.caption(
-        "Preliminary priority ranking — not verified editorial approval."
+        "Social-first ranking · Preliminary heuristic scores"
     )
 
-    if news:
-        ranked = sorted(
-            news,
-            key=lambda x: x["priority_score"],
-            reverse=True
-        )
+    st.markdown("### TOP 10 STORIES")
 
-        for article in ranked[:30]:
-            with st.container(border=True):
+    for i, article in enumerate(news[:10], 1):
+
+        with st.container(border=True):
+
+            left, right = st.columns([4, 1])
+
+            with left:
+
                 st.markdown(
-                    f"**[{article['title']}]({article['url']})**"
+                    f"**{i}. [{article['title']}]"
+                    f"({article['url']})**"
                 )
+
                 st.caption(
-                    f"{article['category']} · {article['source']} · "
-                    f"Priority: {article['priority_score']}/100"
+                    f"{article['category']} · "
+                    f"{article['source']} · "
+                    f"{article['published'].strftime('%d %b %H:%M UTC')}"
                 )
-    else:
-        st.info("No articles available.")
+
+                st.write(
+                    f"Social Potential: "
+                    f"{article['scores']['social']}/50"
+                )
+
+                st.progress(
+                    article["scores"]["social"] / 50
+                )
+
+                st.caption(
+                    f"Similar source records: "
+                    f"{article['duplicate_sources']}"
+                )
+
+            with right:
+
+                st.metric(
+                    "TOTAL SCORE",
+                    f"{article['priority_score']}/100"
+                )
+
+                st.caption(
+                    article["editorial_status"]
+                )
+
+            with st.expander("Scoring Breakdown"):
+
+                s = article["scores"]
+
+                st.write(
+                    f"Shareability: {s['shareability']}/20"
+                )
+
+                st.write(
+                    f"Emotional impact: {s['emotion']}/10"
+                )
+
+                st.write(
+                    f"Broad audience: {s['broad_audience']}/10"
+                )
+
+                st.write(
+                    f"Discussion: {s['discussion']}/5"
+                )
+
+                st.write(
+                    f"Visual storytelling: {s['visual']}/5"
+                )
+
+                st.write(
+                    f"Global impact: {s['global_impact']}/15"
+                )
+
+                st.write(
+                    f"Newsworthiness: {s['newsworthiness']}/15"
+                )
+
+                st.write(
+                    f"Trend momentum: {s['trend_momentum']}/10"
+                )
+
+                st.write(
+                    f"Source reliability: "
+                    f"{s['source_reliability']}/10"
+                )
+
+    st.caption(
+        "Scores are estimates based on article text. "
+        "They do not represent actual engagement, "
+        "follower conversion or independent fact-checking."
+    )
 
 
-# ---------- PUBLISHING QUEUE ----------
+# =====================================================
+# PUBLISHING QUEUE
+# =====================================================
 
 elif page == "Publishing Queue":
 
     st.subheader("📅 Publishing Queue")
+
     st.info(
-        "Publishing queue will be connected to the editorial "
-        "approval and carousel generation engine."
+        "Editorial approval and scheduled publishing "
+        "will be connected in the next phase."
     )
 
 
-# ---------- INSTAGRAM ----------
+# =====================================================
+# INSTAGRAM LIVE
+# =====================================================
 
 elif page == "Instagram Live":
 
     st.subheader("📸 Instagram Live")
+
     st.info(
-        "Instagram publishing history and API status "
-        "will be connected in the next integration phase."
+        "Instagram Insights and publishing history "
+        "are not connected yet."
     )
 
 
-# ---------- SYSTEM HEALTH ----------
+# =====================================================
+# SYSTEM HEALTH
+# =====================================================
 
 elif page == "System Health":
 
     st.subheader("⚙️ System Health")
 
     for source, status in source_status.items():
+
         st.markdown(f"**{source}**")
         st.caption(status)
         st.divider()
 
-    st.markdown("**Other integrations**")
-
     integrations = [
         ("RSS Collection", "Active"),
-        ("Editorial AI", "Not connected"),
+        ("Editorial Intelligence", "Active · Heuristic"),
+        ("AI Verification", "Not connected"),
         ("Supabase Database", "Not connected"),
         ("Instagram Graph API", "Not connected"),
         ("Scheduled Automation", "Not configured")
     ]
 
+    st.markdown("### Integrations")
+
     for name, status in integrations:
-        st.write(f"{name} — {status}")
+
+        st.write(f"**{name}** — {status}")
 
 
-# ---------- FOOTER ----------
+# =====================================================
+# FOOTER
+# =====================================================
 
 st.divider()
 
 st.markdown(
     '<p class="ds-muted" style="text-align:center;">'
-    'DAILY SCOPE · SEE THE BIGGER PICTURE · NEWSROOM V2.0'
+    'DAILY SCOPE · SEE THE BIGGER PICTURE · NEWSROOM V2.1'
     '</p>',
     unsafe_allow_html=True
 )
