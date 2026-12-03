@@ -170,6 +170,8 @@ if not st.session_state.items:
         st.session_state.last_refresh = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
 
 items = st.session_state.items
+items = items or []
+
 db, db_status = database()
 if items and not st.session_state.synced:
     saved, failed, error = sync_database(items, db)
