@@ -190,3 +190,72 @@ if page == "Overview":
     st.subheader("Top stories")
     for item in items[:10]:
         with st.container(border=True):
+            st.caption(f"{item['category']} · {item['source']} · SCORE {item['total_score']}")
+            st.markdown(f"**{item['title']}**")
+            st.write(item["summary"][:300])
+            st.markdown(f"[Read original article ↗]({item['url']})")
+
+elif page == "Live News":
+    st.subheader("Live news feed")
+    c1,c2,c3 = st.columns([1,1,2])
+    cats = ["All"] + sorted({x["category"] for x in items})
+    category = c1.selectbox("Category",cats)
+    minimum = c2.slider("Minimum score",0,100,0)
+    query = c3.text_input("Search headlines")
+    filtered = [x for x in items if (category=="All" or x["category"]==category) and x["total_score"]>=minimum and query.lower() in x["title"].lower()]
+    st.caption(f"{len(filtered)} stories")
+    for item in filtered:
+        with st.container(border=True):
+            st.markdown(f"**{item['title']}**")
+            st.caption(f"{item['category']} · {item['source']} · Score {item['total_score']}")
+            st.write(item["summary"][:500])
+            st.markdown(f"[Open article ↗]({item['url']})")
+
+elif page == "Trend Radar":
+    st.subheader("Trend radar")
+    st.caption("Scores are keyword-based editorial heuristics, not measured Instagram engagement.")
+    if items:
+        df = pd.DataFrame([{"Category":x["category"],"Total score":x["total_score"],"Social potential":x["social_score"],"Headline":x["title"]} for x in items])
+        st.bar_chart(df.groupby("Category")[["Total score","Social potential"]].mean())
+        st.dataframe(df, use_container_width=True, hide_index=True)
+    else:
+        st.info("No trend data available.")
+
+elif page == "Editorial Desk":
+    st.subheader("Editorial desk")
+    st.caption("Stories require editorial review. Nothing is automatically published.")
+    for item in items[:40]:
+        status = st.session_state.decisions.get(item["id"],"REVIEW")
+        if status != "REVIEW":
+            continue
+        with st.container(border=True):
+            st.markdown(f"**{item['title']}**")
+            st.caption(f"{item['category']} · {item['source']} · Total {item['total_score']} · Social {item['social_score']}")
+            st.write(item["summary"][:300])
+            st.markdown(f"[Original source ↗]({item['url']})")
+            a,b,_ = st.columns([1,1,4])
+            if a.button("Approve",key=f"a_{item['id']}"):
+                st.session_state.decisions[item["id"]] = "APPROVED"
+                st.rerun()
+            if b.button("Reject",key=f"r_{item['id']}"):
+                st.session_state.decisions[item["id"]] = "REJECTED"
+                st.rerun()
+
+elif page == "System Health":
+    st.subheader("System health")
+    st.markdown("**RSS sources**")
+    for name,status in st.session_state.statuses.items():
+        st.write(("🟢 " if status.startswith("Connected") else "🔴 ") + f"{name}: {status}")
+    st.markdown("**Supabase**")
+    st.write(db_status)
+    st.write(f"Saved/updated: {st.session_state.get('saved',0)}")
+    st.write(f"Failed: {st.session_state.get('failed',0)}")
+    if st.session_state.get("db_error"):
+        st.warning(st.session_state.db_error)
+    st.markdown("**Publishing**")
+    st.write("Instagram publishing is not enabled in this base build. No posts are published automatically.")
+    st.markdown("**Scoring model**")
+    st.write("Social Media Potential = 50% · Global Impact = 15% · Newsworthiness = 15% · Trend Momentum = 10% · Source Reliability = 10%")
+
+st.divider()
+st.caption(f"DAILY SCOPE · {APP_VERSION} · SEE THE BIGGER PICTURE")
