@@ -1,96 +1,192 @@
 
-import streamlit as st
-import pandas as pd
-import feedparser
-import re
+import re, html, hashlib
 from datetime import datetime, timezone
 from email.utils import parsedate_to_datetime
-from difflib import SequenceMatcher
+import feedparser
+import pandas as pd
+import streamlit as st
 
 try:
     from supabase import create_client
-except ImportError:
+except Exception:
     create_client = None
 
-# =====================================================
-# DAILY SCOPE | NEWSROOM V2.2
-# SEE THE BIGGER PICTURE
-# =====================================================
+st.set_page_config(page_title="Daily Scope | Newsroom", page_icon="🌐", layout="wide")
 
-st.set_page_config(
-    page_title="Daily Scope | Newsroom",
-    page_icon="🌍",
-    layout="wide",
-    initial_sidebar_state="expanded"
-)
-
-# =====================================================
-# DESIGN
-# =====================================================
+APP_VERSION = "V3.0"
+SOURCES = [
+    ("BBC World", "https://feeds.bbci.co.uk/news/world/rss.xml", "WORLD", 9.5),
+    ("The Guardian World", "https://www.theguardian.com/world/rss", "WORLD", 9.0),
+    ("CNBC", "https://www.cnbc.com/id/100003114/device/rss/rss.html", "BUSINESS", 8.8),
+    ("TechCrunch", "https://techcrunch.com/feed/", "TECH", 8.5),
+    ("ScienceDaily", "https://www.sciencedaily.com/rss/all.xml", "DISCOVER", 8.5),
+]
 
 st.markdown("""
 <style>
-.stApp {
-    background-color: #081323;
-    color: #EAF1FA;
-}
-[data-testid="stSidebar"] {
-    background-color: #101E32;
-}
-.block-container {
-    padding-top: 2rem;
-}
-h1, h2, h3 {
-    color: #FFFFFF;
-}
-.ds-muted {
-    color: #91A4BD;
-    font-size: 13px;
-}
-.ds-card {
-    background: #12243B;
-    border: 1px solid #243D5C;
-    border-radius: 12px;
-    padding: 18px;
-}
-.ds-value {
-    font-size: 28px;
-    font-weight: 700;
-    color: #FFFFFF;
-}
-.ds-label {
-    color: #91A4BD;
-    font-size: 12px;
-}
-hr {
-    border-color: #243D5C;
-}
+.stApp{background:#080D18;color:#F4F7FC}
+[data-testid="stSidebar"]{background:#0D1525}
+h1,h2,h3{color:#F4F7FC}
+.ds-kicker{color:#7EA9FF;font-size:11px;font-weight:800;letter-spacing:2px}
+.ds-card{background:#111D31;border:1px solid #20314B;border-radius:14px;padding:16px}
+.ds-label{color:#91A0B8;font-size:11px;letter-spacing:1px;font-weight:700}
+.ds-value{color:#F7FAFF;font-size:28px;font-weight:800}
 </style>
 """, unsafe_allow_html=True)
 
-# =====================================================
-# RSS SOURCES
-# =====================================================
+def clean(value):
+    value = re.sub(r"<[^>]+>", " ", str(value or ""))
+    return re.sub(r"\s+", " ", html.unescape(value)).strip()
 
-RSS_SOURCES = {
-    "BBC World": {
-        "url": "https://feeds.bbci.co.uk/news/world/rss.xml",
-        "category": "WORLD"
-    },
-    "The Guardian": {
-        "url": "https://www.theguardian.com/world/rss",
-        "category": "WORLD"
-    },
-    "CNBC": {
-        "url": "https://www.cnbc.com/id/100727362/device/rss/rss.html",
-        "category": "BUSINESS"
-    },
-    "TechCrunch": {
-        "url": "https://techcrunch.com/feed/",
-        "category": "TECH"
-    },
-    "ScienceDaily": {
-        "url": "https://www.sciencedaily.com/rss/all.xml",
-        "category": "DISCOVER"
+def norm(title):
+    return re.sub(r"[^a-z0-9]+", " ", title.lower()).strip()
+
+def published(entry):
+    raw = entry.get("published") or entry.get("updated") or ""
+    try:
+        dt = parsedate_to_datetime(raw)
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=timezone.utc)
+        return dt.astimezone(timezone.utc).isoformat()
+    except Exception:
+        return datetime.now(timezone.utc).isoformat()
+
+def score(title, summary, reliability):
+    text = f"{title} {summary}".lower()
+    groups = {
+        "share": (["first","new","launch","record","breakthrough","major","global","historic"], 4.5, 1.0),
+        "emotion": (["crisis","warning","fear","hope","surge","shocking","urgent","rescue"], 3.5, 1.5),
+        "broad": (["world","global","people","country","million","billion","government","company"], 4.5, 1.0),
+        "discussion": (["ban","policy","decision","debate","controversy","law","future","impact"], 4.0, 1.2),
+        "visual": (["image","video","photo","space","storm","fire","robot","animal","planet"], 3.5, 1.3),
+        "global": (["global","world","international","united nations","europe","china","climate"], 4.0, 1.1),
+        "news": (["announce","report","study","decision","election","war","deal","discovery"], 4.5, 1.0),
+        "trend": (["today","latest","2026","breaking","new","now","this week"], 4.0, 1.0),
     }
-}
+    values = {}
+    for key, (terms, base, inc) in groups.items():
+        values[key] = min(10, base + inc * sum(term in text for term in terms))
+    social = (values["share"]*2 + values["emotion"] + values["broad"] + values["discussion"]*.5 + values["visual"]*.5) / 5
+    total = social*.50 + values["global"]*.15 + values["news"]*.15 + values["trend"]*.10 + reliability*.10
+    return round(social*10,1), round(total*10,1)
+
+def collect():
+    items, statuses = [], {}
+    for name, url, category, reliability in SOURCES:
+        try:
+            feed = feedparser.parse(url)
+            if getattr(feed, "bozo", False) and not feed.entries:
+                statuses[name] = "Feed error"
+                continue
+            count = 0
+            for entry in feed.entries[:40]:
+                title, link = clean(entry.get("title")), entry.get("link","")
+                if not title or not link:
+                    continue
+                summary = clean(entry.get("summary") or entry.get("description"))
+                social, total = score(title, summary, reliability)
+                items.append({
+                    "id": hashlib.sha1(link.encode()).hexdigest()[:16],
+                    "title": title, "url": link, "source": name, "category": category,
+                    "summary": summary[:1200], "published_at": published(entry),
+                    "social_score": social, "total_score": total, "editorial_status": "REVIEW"
+                })
+                count += 1
+            statuses[name] = f"Connected · {count} items"
+        except Exception as exc:
+            statuses[name] = f"Error · {type(exc).__name__}: {exc}"
+    unique = {x["url"]: x for x in items}
+    result = sorted(unique.values(), key=lambda x: x["total_score"], reverse=True)
+    return result, statuses
+
+@st.cache_resource(show_spinner=False)
+def database():
+    if create_client is None:
+        return None, "Supabase package missing"
+    try:
+        url = st.secrets.get("SUPABASE_URL", "")
+        key = st.secrets.get("SUPABASE_KEY", "")
+        if not url or not key:
+            return None, "SUPABASE_URL or SUPABASE_KEY missing in Streamlit Secrets"
+        client = create_client(url, key)
+        client.table("news_memory").select("id").limit(1).execute()
+        return client, "Connected"
+    except Exception as exc:
+        return None, f"{type(exc).__name__}: {exc}"
+
+def sync_database(items, client):
+    if client is None:
+        return 0, len(items), "Database not connected"
+    saved, failed, errors = 0, 0, []
+    for item in items:
+        row = {
+            "headline": item["title"][:1000],
+            "normalized_headline": norm(item["title"]),
+            "source": item["source"],
+            "source_url": item["url"],
+            "category": item["category"],
+            "social_score": float(item["social_score"]),
+            "total_score": float(item["total_score"]),
+            "editorial_status": item["editorial_status"],
+            "last_seen_at": datetime.now(timezone.utc).isoformat(),
+        }
+        try:
+            found = client.table("news_memory").select("id").eq("source_url", item["url"]).limit(1).execute()
+            if found.data:
+                client.table("news_memory").update(row).eq("id", found.data[0]["id"]).execute()
+            else:
+                row["first_seen_at"] = datetime.now(timezone.utc).isoformat()
+                client.table("news_memory").insert(row).execute()
+            saved += 1
+        except Exception as exc:
+            failed += 1
+            if len(errors) < 3:
+                errors.append(f"{type(exc).__name__}: {exc}")
+    return saved, failed, " | ".join(errors)
+
+if "items" not in st.session_state:
+    st.session_state.items = []
+    st.session_state.statuses = {}
+    st.session_state.decisions = {}
+    st.session_state.synced = False
+    st.session_state.last_refresh = ""
+
+with st.sidebar:
+    st.markdown('<div class="ds-kicker">DAILY SCOPE</div>', unsafe_allow_html=True)
+    st.title("Newsroom")
+    st.caption("SEE THE BIGGER PICTURE")
+    page = st.radio("WORKSPACE", ["Overview","Live News","Trend Radar","Editorial Desk","System Health"])
+    if st.button("↻ Refresh news", use_container_width=True):
+        st.session_state.items, st.session_state.statuses = collect()
+        st.session_state.last_refresh = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
+        st.session_state.synced = False
+        st.rerun()
+
+if not st.session_state.items:
+    with st.spinner("Collecting latest stories from RSS sources..."):
+        st.session_state.items, st.session_state.statuses = collect()
+        st.session_state.last_refresh = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
+
+items = st.session_state.items
+db, db_status = database()
+if items and not st.session_state.synced:
+    saved, failed, error = sync_database(items, db)
+    st.session_state.saved, st.session_state.failed, st.session_state.db_error = saved, failed, error
+    st.session_state.synced = True
+
+st.markdown('<div class="ds-kicker">SEE THE BIGGER PICTURE</div>', unsafe_allow_html=True)
+st.title("Global News Intelligence")
+st.caption(f"DAILY SCOPE · {APP_VERSION} · Last refresh: {st.session_state.last_refresh}")
+st.divider()
+
+if page == "Overview":
+    high = sum(x["total_score"] >= 75 for x in items)
+    avg = round(sum(x["total_score"] for x in items)/len(items),1) if items else 0
+    cols = st.columns(4)
+    for col, label, value in zip(cols, ["NEWS COLLECTED","HIGH PRIORITY","AVERAGE SCORE","ACTIVE SOURCES"],
+                                 [len(items),high,avg,sum(v.startswith("Connected") for v in st.session_state.statuses.values())]):
+        with col:
+            st.markdown(f'<div class="ds-card"><div class="ds-label">{label}</div><div class="ds-value">{value}</div></div>', unsafe_allow_html=True)
+    st.subheader("Top stories")
+    for item in items[:10]:
+        with st.container(border=True):
