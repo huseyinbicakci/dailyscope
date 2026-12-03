@@ -11,7 +11,7 @@ try:
 except Exception:
     create_client = None
 
-st.set_page_config(page_title="Daily Scope | Newsroom", page_icon="🌐", layout="wide")
+st.set_page_config(page_title="Daily Scope | Haber Merkezi", page_icon="🌐", layout="wide")
 
 APP_VERSION = "V3.0"
 SOURCES = [
@@ -76,7 +76,7 @@ def collect():
         try:
             feed = feedparser.parse(url)
             if getattr(feed, "bozo", False) and not feed.entries:
-                statuses[name] = "Feed error"
+                statuses[name] = "RSS akış hatası"
                 continue
             count = 0
             for entry in feed.entries[:40]:
@@ -92,7 +92,7 @@ def collect():
                     "social_score": social, "total_score": total, "editorial_status": "REVIEW"
                 })
                 count += 1
-            statuses[name] = f"Connected · {count} items"
+            statuses[name] = f"Bağlandı · {count} haber"
         except Exception as exc:
             statuses[name] = f"Error · {type(exc).__name__}: {exc}"
     unique = {x["url"]: x for x in items}
@@ -102,12 +102,12 @@ def collect():
 @st.cache_resource(show_spinner=False)
 def database():
     if create_client is None:
-        return None, "Supabase package missing"
+        return None, "Supabase paketi kurulu değil"
     try:
         url = st.secrets.get("SUPABASE_URL", "")
         key = st.secrets.get("SUPABASE_KEY", "")
         if not url or not key:
-            return None, "SUPABASE_URL or SUPABASE_KEY missing in Streamlit Secrets"
+            return None, "Streamlit Secrets içinde SUPABASE_URL veya SUPABASE_KEY eksik"
         client = create_client(url, key)
         client.table("news_memory").select("id").limit(1).execute()
         return client, "Connected"
@@ -116,7 +116,7 @@ def database():
 
 def sync_database(items, client):
     if client is None:
-        return 0, len(items), "Database not connected"
+        return 0, len(items), "Veritabanı bağlantısı yok"
     saved, failed, errors = 0, 0, []
     for item in items:
         row = {
@@ -153,17 +153,17 @@ if "news_items" not in st.session_state:
 
 with st.sidebar:
     st.markdown('<div class="ds-kicker">DAILY SCOPE</div>', unsafe_allow_html=True)
-    st.title("Newsroom")
-    st.caption("SEE THE BIGGER PICTURE")
-    page = st.radio("WORKSPACE", ["Overview","Live News","Trend Radar","Editorial Desk","System Health"])
-    if st.button("↻ Refresh news", use_container_width=True):
+    st.title("Haber Merkezi")
+    st.caption("BÜYÜK RESMİ GÖRÜN")
+    page = st.radio("WORKSPACE", ["Genel Bakış","Canlı Haberler","Trend Radarı","Editör Masası","Sistem Sağlığı"])
+    if st.button("↻ Haberleri yenile", use_container_width=True):
         st.session_state.news_items, st.session_state.statuses = collect()
         st.session_state.last_refresh = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
         st.session_state.synced = False
         st.rerun()
 
 if not st.session_state.news_items:
-    with st.spinner("Collecting latest stories from RSS sources..."):
+    with st.spinner("RSS kaynaklarından güncel haberler alınıyor..."):
         st.session_state.news_items, st.session_state.statuses = collect()
         st.session_state.last_refresh = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
 
@@ -179,20 +179,20 @@ if items and not st.session_state.synced:
     st.session_state.saved, st.session_state.failed, st.session_state.db_error = saved, failed, error
     st.session_state.synced = True
 
-st.markdown('<div class="ds-kicker">SEE THE BIGGER PICTURE</div>', unsafe_allow_html=True)
-st.title("Global News Intelligence")
-st.caption(f"DAILY SCOPE · {APP_VERSION} · Last refresh: {st.session_state.last_refresh}")
+st.markdown('<div class="ds-kicker">BÜYÜK RESMİ GÖRÜN</div>', unsafe_allow_html=True)
+st.title("Küresel Haber İstihbaratı")
+st.caption(f"DAILY SCOPE · {APP_VERSION} · Son güncelleme: {st.session_state.last_refresh}")
 st.divider()
 
 if page == "Overview":
     high = sum(x["total_score"] >= 75 for x in items)
     avg = round(sum(x["total_score"] for x in items)/len(items),1) if items else 0
     cols = st.columns(4)
-    for col, label, value in zip(cols, ["NEWS COLLECTED","HIGH PRIORITY","AVERAGE SCORE","ACTIVE SOURCES"],
+    for col, label, value in zip(cols, ["TOPLANAN HABER","YÜKSEK ÖNCELİK","ORTALAMA PUAN","AKTİF KAYNAK"],
                                  [len(items),high,avg,sum(v.startswith("Connected") for v in st.session_state.statuses.values())]):
         with col:
             st.markdown(f'<div class="ds-card"><div class="ds-label">{label}</div><div class="ds-value">{value}</div></div>', unsafe_allow_html=True)
-    st.subheader("Top stories")
+    st.subheader("Öne çıkan haberler")
     for item in items[:10]:
         with st.container(border=True):
             st.caption(f"{item['category']} · {item['source']} · SCORE {item['total_score']}")
@@ -201,66 +201,67 @@ if page == "Overview":
             st.markdown(f"[Read original article ↗]({item['url']})")
 
 elif page == "Live News":
-    st.subheader("Live news feed")
+    st.subheader("Canlı haber akışı")
     c1,c2,c3 = st.columns([1,1,2])
     cats = ["All"] + sorted({x["category"] for x in items})
-    category = c1.selectbox("Category",cats)
-    minimum = c2.slider("Minimum score",0,100,0)
-    query = c3.text_input("Search headlines")
+    category_labels = {"All": "Tümü", "WORLD": "DÜNYA", "TECH": "TEKNOLOJİ", "BUSINESS": "İŞ DÜNYASI", "DISCOVER": "KEŞİF"}
+    category = c1.selectbox("Kategori", cats, format_func=lambda value: category_labels.get(value, value))
+    minimum = c2.slider("En düşük puan",0,100,0)
+    query = c3.text_input("Başlıklarda ara")
     filtered = [x for x in items if (category=="All" or x["category"]==category) and x["total_score"]>=minimum and query.lower() in x["title"].lower()]
-    st.caption(f"{len(filtered)} stories")
+    st.caption(f"{len(filtered)} haber listeleniyor")
     for item in filtered:
         with st.container(border=True):
             st.markdown(f"**{item['title']}**")
-            st.caption(f"{item['category']} · {item['source']} · Score {item['total_score']}")
+            st.caption(f"{item['category']} · {item['source']} · Puan {item['total_score']}")
             st.write(item["summary"][:500])
-            st.markdown(f"[Open article ↗]({item['url']})")
+            st.markdown(f"[Haberi aç ↗]({item['url']})")
 
 elif page == "Trend Radar":
-    st.subheader("Trend radar")
-    st.caption("Scores are keyword-based editorial heuristics, not measured Instagram engagement.")
+    st.subheader("Trend radarı")
+    st.caption("Puanlar anahtar kelime tabanlı editoryal tahminlerdir; gerçek Instagram etkileşim verisi değildir.")
     if items:
-        df = pd.DataFrame([{"Category":x["category"],"Total score":x["total_score"],"Social potential":x["social_score"],"Headline":x["title"]} for x in items])
-        st.bar_chart(df.groupby("Category")[["Total score","Social potential"]].mean())
+        df = pd.DataFrame([{"Kategori":x["category"],"Toplam puan score":x["total_score"],"Sosyal potansiyel potential":x["social_score"],"Headline":x["title"]} for x in items])
+        st.bar_chart(df.groupby("Kategori")[["Toplam puan score","Sosyal potansiyel potential"]].mean())
         st.dataframe(df, use_container_width=True, hide_index=True)
     else:
-        st.info("No trend data available.")
+        st.info("Henüz trend verisi bulunmuyor.")
 
 elif page == "Editorial Desk":
-    st.subheader("Editorial desk")
-    st.caption("Stories require editorial review. Nothing is automatically published.")
+    st.subheader("Editör masası")
+    st.caption("Haberler editoryal inceleme gerektirir. Hiçbir içerik otomatik yayınlanmaz.")
     for item in items[:40]:
         status = st.session_state.decisions.get(item["id"],"REVIEW")
         if status != "REVIEW":
             continue
         with st.container(border=True):
             st.markdown(f"**{item['title']}**")
-            st.caption(f"{item['category']} · {item['source']} · Total {item['total_score']} · Social {item['social_score']}")
+            st.caption(f"{item['category']} · {item['source']} · Toplam puan {item['total_score']} · Sosyal potansiyel {item['social_score']}")
             st.write(item["summary"][:300])
-            st.markdown(f"[Original source ↗]({item['url']})")
+            st.markdown(f"[Orijinal kaynağı aç ↗]({item['url']})")
             a,b,_ = st.columns([1,1,4])
-            if a.button("Approve",key=f"a_{item['id']}"):
+            if a.button("Onayla",key=f"a_{item['id']}"):
                 st.session_state.decisions[item["id"]] = "APPROVED"
                 st.rerun()
-            if b.button("Reject",key=f"r_{item['id']}"):
+            if b.button("Reddet",key=f"r_{item['id']}"):
                 st.session_state.decisions[item["id"]] = "REJECTED"
                 st.rerun()
 
 elif page == "System Health":
-    st.subheader("System health")
-    st.markdown("**RSS sources**")
+    st.subheader("Sistem sağlığı")
+    st.markdown("**RSS haber kaynakları**")
     for name,status in st.session_state.statuses.items():
         st.write(("🟢 " if status.startswith("Connected") else "🔴 ") + f"{name}: {status}")
-    st.markdown("**Supabase**")
+    st.markdown("**Supabase veritabanı**")
     st.write(db_status)
-    st.write(f"Saved/updated: {st.session_state.get('saved',0)}")
-    st.write(f"Failed: {st.session_state.get('failed',0)}")
+    st.write(f"Kaydedilen / güncellenen kayıt: {st.session_state.get('saved',0)}")
+    st.write(f"Başarısız kayıt: {st.session_state.get('failed',0)}")
     if st.session_state.get("db_error"):
         st.warning(st.session_state.db_error)
-    st.markdown("**Publishing**")
-    st.write("Instagram publishing is not enabled in this base build. No posts are published automatically.")
-    st.markdown("**Scoring model**")
-    st.write("Social Media Potential = 50% · Global Impact = 15% · Newsworthiness = 15% · Trend Momentum = 10% · Source Reliability = 10%")
+    st.markdown("**Yayınlama**")
+    st.write("Instagram yayınlama henüz etkin değil. Otomatik paylaşım yapılmıyor.")
+    st.markdown("**Haber puanlama modeli**")
+    st.write("Sosyal medya potansiyeli = %50 · Küresel etki = %15 · Haber değeri = %15 · Trend ivmesi = %10 · Kaynak güvenilirliği = %10")
 
 st.divider()
 st.caption(f"DAILY SCOPE · {APP_VERSION} · SEE THE BIGGER PICTURE")
