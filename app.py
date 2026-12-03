@@ -184,7 +184,7 @@ st.title("Küresel Haber İstihbaratı")
 st.caption(f"DAILY SCOPE · {APP_VERSION} · Son güncelleme: {st.session_state.last_refresh}")
 st.divider()
 
-if page == "Overview":
+if page == "Genel Bakış":
     high = sum(x["total_score"] >= 75 for x in items)
     avg = round(sum(x["total_score"] for x in items)/len(items),1) if items else 0
     cols = st.columns(4)
@@ -200,7 +200,7 @@ if page == "Overview":
             st.write(item["summary"][:300])
             st.markdown(f"[Read original article ↗]({item['url']})")
 
-elif page == "Live News":
+elif page == "Canlı Haberler":
     st.subheader("Canlı haber akışı")
     c1,c2,c3 = st.columns([1,1,2])
     cats = ["All"] + sorted({x["category"] for x in items})
@@ -217,7 +217,7 @@ elif page == "Live News":
             st.write(item["summary"][:500])
             st.markdown(f"[Haberi aç ↗]({item['url']})")
 
-elif page == "Trend Radar":
+elif page == "Trend Radarı":
     st.subheader("Trend radarı")
     st.caption("Puanlar anahtar kelime tabanlı editoryal tahminlerdir; gerçek Instagram etkileşim verisi değildir.")
     if items:
@@ -227,7 +227,7 @@ elif page == "Trend Radar":
     else:
         st.info("Henüz trend verisi bulunmuyor.")
 
-elif page == "Editorial Desk":
+elif page == "Editör Masası":
     st.subheader("Editör masası")
     st.caption("Haberler editoryal inceleme gerektirir. Hiçbir içerik otomatik yayınlanmaz.")
     for item in items[:40]:
@@ -247,7 +247,7 @@ elif page == "Editorial Desk":
                 st.session_state.decisions[item["id"]] = "REJECTED"
                 st.rerun()
 
-elif page == "System Health":
+elif page == "Sistem Sağlığı":
     st.subheader("Sistem sağlığı")
     st.markdown("**RSS haber kaynakları**")
     for name,status in st.session_state.statuses.items():
