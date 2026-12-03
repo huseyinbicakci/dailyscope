@@ -11,7 +11,7 @@ try:
 except Exception:
     create_client = None
 
-st.set_page_config(page_title="Daily Scope | Haber Merkezi", page_icon="🌐", layout="wide")
+st.set_page_config(page_title="Daily Scope World", page_icon="🌐", layout="wide")
 
 APP_VERSION = "V3.0"
 SOURCES = [
