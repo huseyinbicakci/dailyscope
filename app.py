@@ -115,10 +115,8 @@ def database():
         return None, f"{type(exc).__name__}: {exc}"
 
 def sync_database(items, client):
-    items = items or []
-    
     if client is None:
-        return 0, 0, "Database not connected"
+        return 0, len(items), "Database not connected"
     saved, failed, errors = 0, 0, []
     for item in items:
         row = {
@@ -146,8 +144,8 @@ def sync_database(items, client):
                 errors.append(f"{type(exc).__name__}: {exc}")
     return saved, failed, " | ".join(errors)
 
-if "items" not in st.session_state:
-    st.session_state.items = []
+if "news_items" not in st.session_state:
+    st.session_state.news_items = []
     st.session_state.statuses = {}
     st.session_state.decisions = {}
     st.session_state.synced = False
@@ -159,19 +157,22 @@ with st.sidebar:
     st.caption("SEE THE BIGGER PICTURE")
     page = st.radio("WORKSPACE", ["Overview","Live News","Trend Radar","Editorial Desk","System Health"])
     if st.button("↻ Refresh news", use_container_width=True):
-        st.session_state.items, st.session_state.statuses = collect()
+        st.session_state.news_items, st.session_state.statuses = collect()
         st.session_state.last_refresh = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
         st.session_state.synced = False
         st.rerun()
 
-if not st.session_state.items:
+if not st.session_state.news_items:
     with st.spinner("Collecting latest stories from RSS sources..."):
-        st.session_state.items, st.session_state.statuses = collect()
+        st.session_state.news_items, st.session_state.statuses = collect()
         st.session_state.last_refresh = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
 
-items = st.session_state.items
-items = items or []
-
+items = st.session_state.news_items or []
+items = [
+    item for item in items
+    if isinstance(item, dict)
+    and isinstance(item.get("total_score"), (int, float))
+]
 db, db_status = database()
 if items and not st.session_state.synced:
     saved, failed, error = sync_database(items, db)
