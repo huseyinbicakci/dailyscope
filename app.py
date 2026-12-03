@@ -115,6 +115,8 @@ def database():
         return None, f"{type(exc).__name__}: {exc}"
 
 def sync_database(items, client):
+    items = items or []
+    
     if client is None:
         return 0, len(items), "Database not connected"
     saved, failed, errors = 0, 0, []
