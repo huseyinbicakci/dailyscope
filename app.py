@@ -180,7 +180,7 @@ if items and not st.session_state.synced:
     st.session_state.synced = True
 
 st.markdown('<div class="ds-kicker">BÜYÜK RESMİ GÖRÜN</div>', unsafe_allow_html=True)
-st.title("Küresel Haber İstihbaratı")
+st.title("Daily Scope World")
 st.caption(f"DAILY SCOPE · {APP_VERSION} · Son güncelleme: {st.session_state.last_refresh}")
 st.divider()
 
