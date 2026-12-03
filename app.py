@@ -118,7 +118,7 @@ def sync_database(items, client):
     items = items or []
     
     if client is None:
-        return 0, len(items), "Database not connected"
+        return 0, 0, "Database not connected"
     saved, failed, errors = 0, 0, []
     for item in items:
         row = {
