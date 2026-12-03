@@ -13,7 +13,7 @@ except Exception:
 
 st.set_page_config(page_title="Daily Scope World", page_icon="🌐", layout="wide")
 
-APP_VERSION = "V4.0"
+APP_VERSION = "V5.0"
 SOURCES = [
     ("BBC World", "https://feeds.bbci.co.uk/news/world/rss.xml", "WORLD", 9.5),
     ("The Guardian World", "https://www.theguardian.com/world/rss", "WORLD", 9.0),
@@ -181,6 +181,59 @@ def sync_database(items, client):
                 errors.append(f"{type(exc).__name__}: {exc}")
     return saved, failed, " | ".join(errors)
 
+def find_database_news(item, client):
+    """Supabase kaydını URL veya normalize başlıkla bulur."""
+    if client is None:
+        return None
+    result = client.table("news_memory").select("id,editorial_status").eq(
+        "source_url", item["url"]
+    ).limit(1).execute()
+    if result.data:
+        return result.data[0]
+    result = client.table("news_memory").select("id,editorial_status").eq(
+        "normalized_headline", item.get("normalized_headline") or norm(item["title"])
+    ).limit(1).execute()
+    return result.data[0] if result.data else None
+
+
+def save_editorial_decision(item, decision, reason, client):
+    """Kararı hem haber kaydına hem editorial_decisions geçmişine yazar."""
+    if client is None:
+        raise RuntimeError("Supabase bağlantısı bulunamadı.")
+
+    news = find_database_news(item, client)
+    if not news:
+        raise RuntimeError("Haber Supabase news_memory tablosunda bulunamadı.")
+
+    now = datetime.now(timezone.utc).isoformat()
+    client.table("news_memory").update({
+        "editorial_status": decision,
+        "last_seen_at": now,
+    }).eq("id", news["id"]).execute()
+
+    client.table("editorial_decisions").insert({
+        "news_id": news["id"],
+        "decision": decision,
+        "reason": (reason or "").strip()[:2000],
+        "decided_at": now,
+    }).execute()
+
+
+def load_editorial_statuses(items, client):
+    """Editoryal kararları Supabase'den yükler; oturum değişse de korunur."""
+    statuses = {}
+    if client is None:
+        return statuses
+    for item in items:
+        try:
+            news = find_database_news(item, client)
+            if news and news.get("editorial_status"):
+                statuses[item["id"]] = news["editorial_status"]
+        except Exception:
+            continue
+    return statuses
+
+
 if "news_items" not in st.session_state:
     st.session_state.news_items = []
     st.session_state.statuses = {}
@@ -266,23 +319,69 @@ elif page == "Trend Radarı":
 
 elif page == "Editör Masası":
     st.subheader("Editör masası")
-    st.caption("Haberler editoryal inceleme gerektirir. Hiçbir içerik otomatik yayınlanmaz.")
-    for item in items[:40]:
-        status = st.session_state.decisions.get(item["id"],"REVIEW")
-        if status != "REVIEW":
-            continue
-        with st.container(border=True):
-            st.markdown(f"**{item['title']}**")
-            st.caption(f"{item['category']} · {item['source']} · Toplam puan {item['total_score']} · Sosyal potansiyel {item['social_score']}")
-            st.write(item["summary"][:300])
-            st.markdown(f"[Orijinal kaynağı aç ↗]({item['url']})")
-            a,b,_ = st.columns([1,1,4])
-            if a.button("Onayla",key=f"a_{item['id']}"):
-                st.session_state.decisions[item["id"]] = "APPROVED"
-                st.rerun()
-            if b.button("Reddet",key=f"r_{item['id']}"):
-                st.session_state.decisions[item["id"]] = "REJECTED"
-                st.rerun()
+    st.caption("Kararlar Supabase'e kaydedilir ve sonraki oturumlarda korunur. Hiçbir içerik otomatik yayınlanmaz.")
+
+    if "editorial_statuses_loaded" not in st.session_state:
+        st.session_state.editorial_statuses = load_editorial_statuses(items, db)
+        st.session_state.editorial_statuses_loaded = True
+
+    statuses = st.session_state.editorial_statuses
+    review_items = [x for x in items if statuses.get(x["id"], x.get("editorial_status", "REVIEW")) == "REVIEW"]
+    approved_items = [x for x in items if statuses.get(x["id"], x.get("editorial_status", "REVIEW")) == "APPROVED"]
+    rejected_items = [x for x in items if statuses.get(x["id"], x.get("editorial_status", "REVIEW")) == "REJECTED"]
+
+    count_cols = st.columns(3)
+    count_cols[0].metric("İnceleme bekleyen", len(review_items))
+    count_cols[1].metric("Onaylanan", len(approved_items))
+    count_cols[2].metric("Reddedilen", len(rejected_items))
+
+    tab_review, tab_approved, tab_rejected = st.tabs(["İnceleme bekleyenler", "Onaylananlar", "Reddedilenler"])
+
+    with tab_review:
+        if not review_items:
+            st.success("İnceleme bekleyen haber bulunmuyor.")
+        for item in review_items[:50]:
+            with st.container(border=True):
+                st.markdown(f"**{item['title']}**")
+                st.caption(f"{item['category']} · {item['source']} · Toplam puan {item['total_score']} · Sosyal potansiyel {item['social_score']}")
+                st.write(item["summary"][:350])
+                st.markdown(f"[Orijinal kaynağı aç ↗]({item['url']})")
+                reason = st.text_input("Editör notu (isteğe bağlı)", key=f"reason_{item['id']}")
+                approve_col, reject_col, _ = st.columns([1, 1, 4])
+                if approve_col.button("✓ Onayla", key=f"approve_{item['id']}", use_container_width=True):
+                    try:
+                        save_editorial_decision(item, "APPROVED", reason, db)
+                        statuses[item["id"]] = "APPROVED"
+                        st.success("Karar Supabase'e kaydedildi.")
+                        st.rerun()
+                    except Exception as exc:
+                        st.error(f"Karar kaydedilemedi: {type(exc).__name__}: {exc}")
+                if reject_col.button("✕ Reddet", key=f"reject_{item['id']}", use_container_width=True):
+                    try:
+                        save_editorial_decision(item, "REJECTED", reason, db)
+                        statuses[item["id"]] = "REJECTED"
+                        st.success("Karar Supabase'e kaydedildi.")
+                        st.rerun()
+                    except Exception as exc:
+                        st.error(f"Karar kaydedilemedi: {type(exc).__name__}: {exc}")
+
+    with tab_approved:
+        if not approved_items:
+            st.info("Henüz onaylanmış haber yok.")
+        for item in approved_items[:50]:
+            with st.container(border=True):
+                st.markdown(f"**{item['title']}**")
+                st.caption(f"{item['source']} · Puan {item['total_score']}")
+                st.markdown(f"[Orijinal kaynağı aç ↗]({item['url']})")
+
+    with tab_rejected:
+        if not rejected_items:
+            st.info("Henüz reddedilmiş haber yok.")
+        for item in rejected_items[:50]:
+            with st.container(border=True):
+                st.markdown(f"**{item['title']}**")
+                st.caption(f"{item['source']} · Puan {item['total_score']}")
+                st.markdown(f"[Orijinal kaynağı aç ↗]({item['url']})")
 
 elif page == "Sistem Sağlığı":
     st.subheader("Sistem sağlığı")
@@ -296,7 +395,7 @@ elif page == "Sistem Sağlığı":
     if st.session_state.get("db_error"):
         st.warning(st.session_state.db_error)
     st.markdown("**Yayınlama**")
-    st.write("Instagram yayınlama henüz etkin değil. Otomatik paylaşım yapılmıyor.")
+    st.write("Instagram yayınlama henüz etkin değil. Editör onayı tek başına paylaşım başlatmaz; otomatik yayın yapılmıyor.")
     st.markdown("**Haber puanlama modeli**")
     st.write("Sosyal medya potansiyeli = %50 (paylaşılabilirlik %20, duygusal etki %10, geniş kitle %10, tartışma %5, görsel hikâye %5) · Küresel etki = %15 · Haber değeri = %15 · Trend ivmesi = %10 · Kaynak güvenilirliği = %10")
 
