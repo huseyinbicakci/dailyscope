@@ -244,11 +244,42 @@ def configured_feeds():
         feeds.append(("awin", legacy_awin))
     return feeds
 
+def import_candidate_seed(db, path="data/product_candidates_3000.csv"):
+    """Load curated search candidates, not verified products or prices."""
+    if not os.path.exists(path):
+        print("Candidate seed file not found; skipping.")
+        return 0
+    with open(path, newline="", encoding="utf-8-sig") as handle:
+        reader = csv.DictReader(handle)
+        batch = []
+        total = 0
+        for row in reader:
+            batch.append({
+                "candidate_id": row["candidate_id"],
+                "category": row["category"],
+                "brand": row["brand"],
+                "search_phrase": row["search_phrase"],
+                "status": row["status"],
+                "source": row["source"],
+                "product_url": row.get("product_url") or None,
+                "price_try": None,
+                "price_checked_at": None,
+                "note": row.get("note") or None,
+            })
+            if len(batch) >= 500:
+                db.table("ds_product_candidates").upsert(batch, on_conflict="candidate_id").execute()
+                total += len(batch)
+                batch = []
+        if batch:
+            db.table("ds_product_candidates").upsert(batch, on_conflict="candidate_id").execute()
+            total += len(batch)
+    return total
+
 def main():
     url = os.environ["SUPABASE_URL"].rstrip("/")
     key = os.environ["SUPABASE_KEY"]
     db = create_client(url, key)
-    feed_imported = feed_skipped = 0
+    candidates_loaded = import_candidate_seed(db)\n    print(f"Research candidates loaded: {candidates_loaded}")\n    feed_imported = feed_skipped = 0
     feed_errors = []
     for provider, feed_url in configured_feeds():
         try:
