@@ -9,6 +9,11 @@ import pandas as pd
 import requests
 import streamlit as st
 
+try:
+    from supabase import create_client
+except Exception:
+    create_client = None
+
 st.set_page_config(page_title="Daily Scope | AI Office", page_icon="🔎", layout="wide")
 
 st.markdown("""
@@ -33,6 +38,80 @@ BRANDS = {
     "Kozmetik": ["Sephora", "Gratis", "Watsons", "The Ordinary", "CeraVe", "La Roche-Posay", "Vichy", "Bioderma", "Avène", "Nivea", "Neutrogena", "Garnier", "L'Oréal Paris", "Maybelline", "NYX", "MAC", "Estée Lauder", "Clinique", "KIKO Milano", "Rare Beauty", "Kérastase", "Olaplex", "Rimmel"],
 }
 RETAILERS = ["Trendyol", "Hepsiburada", "Amazon Türkiye", "n11", "Boyner", "Sephora", "Gratis", "Watsons", "Markanın resmî sitesi"]
+
+@st.cache_resource(show_spinner=False)
+def get_supabase():
+    if create_client is None:
+        return None, "supabase paketi bulunamadı"
+    try:
+        url = st.secrets.get("SUPABASE_URL", "")
+        key = st.secrets.get("SUPABASE_KEY", "")
+        if not url or not key:
+            return None, "Streamlit Secrets içinde SUPABASE_URL / SUPABASE_KEY tanımlı değil"
+        return create_client(url, key), "Bağlandı"
+    except Exception as exc:
+        return None, f"Supabase bağlantı hatası: {type(exc).__name__}: {exc}"
+
+def db_load_products(client):
+    if client is None:
+        return []
+    try:
+        rows = client.table("ds_products").select("*").order("updated_at", desc=True).limit(500).execute().data or []
+        return [{
+            "name": row.get("name", ""), "brand": row.get("brand") or "",
+            "price": str(row.get("latest_price") or ""), "currency": row.get("currency") or "TRY",
+            "availability": row.get("availability") or "", "image": row.get("image_url") or "",
+            "description": row.get("description") or "", "url": row.get("product_url") or "",
+            "source": row.get("seller") or row.get("source_host") or "",
+            "checked_at": row.get("checked_at") or "", "status": row.get("status") or "",
+            "category": row.get("category") or "Diğer",
+            "verified_manually": bool(row.get("verified_manually")),
+        } for row in rows]
+    except Exception:
+        return []
+
+def db_save_product(client, item):
+    if client is None:
+        return False, "Supabase bağlı değil"
+    try:
+        price_value = float(str(item.get("price") or "").replace(",", "."))
+    except Exception:
+        price_value = None
+    host = urlparse(item.get("url", "")).hostname or ""
+    row = {
+        "product_url": item["url"], "name": item.get("name") or "İsimsiz ürün",
+        "brand": item.get("brand") or None, "category": item.get("category") or "Diğer",
+        "seller": item.get("source") or None, "source_host": host,
+        "image_url": item.get("image") or None, "description": item.get("description") or None,
+        "availability": item.get("availability") or None, "latest_price": price_value,
+        "currency": item.get("currency") or "TRY", "status": item.get("status") or None,
+        "verified_manually": bool(item.get("verified_manually")),
+        "checked_at": datetime.now(timezone.utc).isoformat(),
+        "updated_at": datetime.now(timezone.utc).isoformat(),
+    }
+    try:
+        saved = client.table("ds_products").upsert(row, on_conflict="product_url").execute()
+        product_id = saved.data[0]["id"] if saved.data else None
+        if product_id:
+            client.table("ds_price_observations").insert({
+                "product_id": product_id, "price": price_value,
+                "currency": item.get("currency") or "TRY",
+                "seller": item.get("source") or None, "source": host,
+                "verification_method": "manual" if item.get("verified_manually") else "jsonld",
+            }).execute()
+        return True, "Supabase'e kaydedildi"
+    except Exception as exc:
+        return False, f"{type(exc).__name__}: {exc}"
+
+def db_log_activity(client, agent, task, result):
+    if client is None:
+        return
+    try:
+        client.table("ds_agent_activity").insert({
+            "agent": agent, "task": task, "result": str(result)[:2000]
+        }).execute()
+    except Exception:
+        pass
 
 def text_value(value):
     if isinstance(value, list):
@@ -124,8 +203,10 @@ def make_caption(products, category):
               "Ürün bağlantıları profilimizde / hikâyemizde."]
     return "\n".join(lines)
 
+db, db_status = get_supabase()
+
 if "products" not in st.session_state:
-    st.session_state.products = []
+    st.session_state.products = db_load_products(db)
 if "activity" not in st.session_state:
     st.session_state.activity = []
 
@@ -173,7 +254,9 @@ elif page == "Ürün Araştırma":
                     item = inspect_product(url)
                     item["category"] = category
                     st.session_state.products = [p for p in st.session_state.products if p["url"] != item["url"]] + [item]
-                    st.session_state.activity.insert(0, {"time": item["checked_at"], "agent": "Research Agent", "task": "Ürün bağlantısı incelendi", "result": item["status"]})
+                    db_ok, db_message = db_save_product(db, item)
+                    st.session_state.activity.insert(0, {"time": item["checked_at"], "agent": "Research Agent", "task": "Ürün bağlantısı incelendi", "result": f"{item['status']} · {db_message}"})
+                    db_log_activity(db, "Research Agent", "Ürün bağlantısı incelendi", f"{item['name']} · {item['status']} · {db_message}")
                     if item.get("price") and item.get("name") and item.get("name") != "Ürün bilgisi bulunamadı":
                         st.success(f"Ürün verisi alındı: {item['name']} · {item['price']} {item['currency']}")
                     else:
@@ -208,8 +291,13 @@ elif page == "Ürün Araştırma":
                     "category": category, "verified_manually": True,
                 }
                 st.session_state.products = [p for p in st.session_state.products if p["url"] != manual_item["url"]] + [manual_item]
-                st.session_state.activity.insert(0, {"time": now, "agent": "Human Manager", "task": "Manuel ürün kaydı", "result": manual_item["name"]})
-                st.success("Ürün manuel kontrol kaydıyla eklendi.")
+                db_ok, db_message = db_save_product(db, manual_item)
+                st.session_state.activity.insert(0, {"time": now, "agent": "Human Manager", "task": "Manuel ürün kaydı", "result": f"{manual_item['name']} · {db_message}"})
+                db_log_activity(db, "Human Manager", "Manuel ürün kaydı", f"{manual_item['name']} · {db_message}")
+                if db_ok:
+                    st.success("Ürün kaydedildi ve Supabase'e yazıldı.")
+                else:
+                    st.warning(f"Ürün bu oturumda eklendi; kalıcı kayıt yapılamadı: {db_message}")
     products = st.session_state.products
     if products:
         st.subheader("Araştırma sonuçları")
@@ -229,6 +317,7 @@ elif page == "Karşılaştırma & İçerik":
         st.warning("Bu içerik yalnızca taslaktır. Fiyatları, ürün eşdeğerliğini, görsel kullanım haklarını ve bağlantıları kontrol etmeden yayınlama.")
         if st.button("Editör kontrolüne gönder"):
             st.session_state.activity.insert(0, {"time": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"), "agent": "Content Creator", "task": "Instagram taslağı oluşturuldu", "result": "İnsan editör onayı bekliyor"})
+            db_log_activity(db, "Content Creator", "Instagram taslağı oluşturuldu", "İnsan editör onayı bekliyor")
             st.success("Taslak görev günlüğüne eklendi. Otomatik paylaşım yapılmadı.")
 
 elif page == "Marka Havuzu":
@@ -248,4 +337,8 @@ elif page == "Görev Günlüğü":
         st.info("Henüz görev çalıştırılmadı.")
 
 st.divider()
+if db is None:
+    st.caption(f"Kalıcı veritabanı: {db_status}. Supabase SQL şemasını kurduktan sonra Streamlit Secrets ayarlarını ekleyin.")
+else:
+    st.caption(f"Kalıcı veritabanı: {db_status}")
 st.caption("DAILY SCOPE · AI destekli araştırma · Fiyatlar değişebilir · Yayın öncesi insan kontrolü zorunludur.")
