@@ -20,3 +20,5 @@ jobs:
           python-version: "3.11"
       - name: Validate Streamlit office syntax
         run: python -m py_compile office_app.py
+
+# Re-run validation for current office publisher build.
