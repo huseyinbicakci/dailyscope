@@ -609,3 +609,5 @@ if db is None:
 else:
     st.caption(f"Kalıcı veritabanı: {db_status}")
 st.caption("DAILY SCOPE · AI destekli araştırma · Fiyatlar değişebilir · Yayın öncesi insan kontrolü zorunludur.")
+
+# Validated by the Daily Scope Office Check workflow.
