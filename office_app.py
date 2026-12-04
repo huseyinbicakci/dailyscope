@@ -123,6 +123,17 @@ def db_load_activity(client, limit=100):
     except Exception:
         return []
 
+def db_load_candidates(client, category=None, limit=3000):
+    if client is None:
+        return []
+    try:
+        query = client.table("ds_product_candidates").select("*").order("category").order("brand").limit(limit)
+        if category and category != "Tüm kategoriler":
+            query = query.eq("category", category)
+        return query.execute().data or []
+    except Exception:
+        return []
+
 def db_create_task(client, task):
     if client is None:
         return False, "Supabase bağlı değil"
@@ -508,6 +519,48 @@ elif page == "Ürün Araştırma":
     if products:
         st.subheader("Araştırma sonuçları")
         st.dataframe(pd.DataFrame(products)[["name","brand","price","currency","availability","source","checked_at","status"]], use_container_width=True, hide_index=True)
+
+
+elif page == "Aday Havuzu":
+    st.subheader("Otomatik araştırma aday havuzu")
+    st.caption("Bu kayıtlar ürün veya doğrulanmış fiyat değildir; araştırma için hazırlanmış arama ifadeleridir.")
+    if db is None:
+        st.error(f"Supabase bağlantısı gerekli: {db_status}")
+    else:
+        all_candidates = db_load_candidates(db, limit=3000)
+        if not all_candidates:
+            st.warning("Aday kaydı bulunamadı. GitHub Actions Research Agent çalışıp adayları Supabase'e yüklemeli.")
+        else:
+            categories = ["Tüm kategoriler"] + sorted({row.get("category", "Diğer") for row in all_candidates})
+            selected_category = st.selectbox("Kategori filtresi", categories)
+            visible = db_load_candidates(db, selected_category, limit=3000)
+            m1, m2, m3 = st.columns(3)
+            m1.metric("Toplam aday", len(all_candidates))
+            m2.metric("Filtrelenmiş aday", len(visible))
+            m3.metric("Ürüne dönüşen aday", sum(bool(row.get("product_url")) for row in all_candidates))
+            st.dataframe(pd.DataFrame(visible)[["candidate_id", "category", "brand", "search_phrase", "status", "product_url"]], use_container_width=True, hide_index=True)
+            st.divider()
+            st.subheader("Adayı araştırma görevine aktar")
+            candidate_options = {f"{row['brand']} · {row['search_phrase']}": row for row in visible}
+            if candidate_options:
+                selected_label = st.selectbox("Araştırılacak aday", list(candidate_options.keys()))
+                selected = candidate_options[selected_label]
+                st.info("Seçilen arama ifadesi görev kuyruğuna aktarılır. Bağlı yetkili mağaza feed'i bulunmadığından bu işlem tek başına ürün/fiyat keşfi yapmaz.")
+                if st.button("Research Agent görevine ekle", type="primary"):
+                    task = {
+                        "agent": "Research Agent",
+                        "task_type": "Marka / ürün araştırması",
+                        "category": selected.get("category") or "Diğer",
+                        "brand": selected.get("brand") or "",
+                        "brief": f"Aday: {selected.get('search_phrase')} | Aday ID: {selected.get('candidate_id')}. Yalnızca izinli kaynak/API varsa araştır; doğrulanmamış fiyat veya ürün kaydı oluşturma.",
+                        "status": "Bekliyor",
+                    }
+                    ok, message = db_create_task(db, task)
+                    if ok:
+                        db_log_activity(db, "Research Agent", "Aday görev kuyruğuna aktarıldı", selected.get("search_phrase"))
+                        st.success("Aday görev kuyruğuna eklendi.")
+                    else:
+                        st.error(message)
 
 elif page == "Karşılaştırma & İçerik":
     st.subheader("Karşılaştırma ve içerik masası")
