@@ -145,13 +145,19 @@ def main():
     for row in rows:
         try:
             data = extract_product(row["product_url"])
+            observed_price = data["latest_price"]
+            # Missing fields in retailer JSON-LD must not erase known catalog data.
+            if data["latest_price"] is None:
+                data["latest_price"] = row.get("latest_price")
+            if not data.get("brand"):
+                data["brand"] = row.get("brand")
             data["category"] = row.get("category") or "Diğer"
             data["seller"] = row.get("seller") or data["source_host"]
             db.table("ds_products").update(data).eq("id", row["id"]).execute()
-            if data["latest_price"] is not None:
+            if observed_price is not None:
                 db.table("ds_price_observations").insert({
                     "product_id": row["id"],
-                    "price": data["latest_price"],
+                    "price": observed_price,
                     "currency": data["currency"],
                     "seller": data["seller"],
                     "source": data["source_host"],
