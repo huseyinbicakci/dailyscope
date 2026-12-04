@@ -1,4 +1,7 @@
 import json
+import io
+import textwrap
+from PIL import Image, ImageDraw, ImageFont
 import re
 import ipaddress
 import socket
@@ -71,6 +74,108 @@ def db_load_products(client):
         } for row in rows]
     except Exception:
         return []
+
+
+def make_social_slide(product, index, total):
+    image = Image.new("RGB", (1080, 1350), (8, 16, 34))
+    draw = ImageDraw.Draw(image)
+    try:
+        title_font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 66)
+        body_font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 38)
+        small_font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 27)
+    except Exception:
+        title_font, body_font, small_font = ImageFont.load_default(), ImageFont.load_default(), ImageFont.load_default()
+    draw.rounded_rectangle((64, 64, 1016, 1286), radius=42, outline=(43, 91, 155), width=3)
+    draw.text((100, 110), "DAILY SCOPE", font=small_font, fill=(122, 174, 255))
+    draw.text((100, 185), f"ÜRÜN RADARI  ·  {index+1}/{total}", font=small_font, fill=(174, 192, 218))
+    y = 330
+    name = product.get("name") or "Ürün"
+    for line in textwrap.wrap(name, width=22):
+        draw.text((100, y), line, font=title_font, fill=(247, 249, 253))
+        y += 88
+    y += 50
+    price = product.get("price") or "Fiyat kontrol edilmeli"
+    currency = product.get("currency") or "TRY"
+    draw.text((100, y), f"{price} {currency}", font=title_font, fill=(117, 190, 255))
+    y += 120
+    draw.text((100, y), f"Marka: {product.get('brand') or 'Belirtilmedi'}", font=body_font, fill=(211, 222, 240))
+    y += 68
+    draw.text((100, y), f"Mağaza: {product.get('source') or 'Belirtilmedi'}", font=body_font, fill=(211, 222, 240))
+    y += 110
+    draw.text((100, y), "Fiyatlar değişebilir. Satın almadan önce kontrol et.", font=small_font, fill=(174, 192, 218))
+    draw.text((100, 1180), "SEE MORE. SPEND SMARTER.", font=small_font, fill=(122, 174, 255))
+    draw.text((100, 1230), "dailyscope.world", font=small_font, fill=(174, 192, 218))
+    output = io.BytesIO()
+    image.save(output, format="JPEG", quality=92, optimize=True)
+    return output.getvalue()
+
+def instagram_publish_carousel(client, products, caption):
+    token = str(st.secrets.get("INSTAGRAM_ACCESS_TOKEN", "")).strip()
+    ig_user_id = str(st.secrets.get("INSTAGRAM_USER_ID", "17841411996389216")).strip()
+    graph_version = str(st.secrets.get("META_GRAPH_VERSION", "v24.0")).strip()
+    if not token:
+        return False, "Instagram bağlantısı hazır değil. Streamlit Secrets içine INSTAGRAM_ACCESS_TOKEN eklenmeli."
+    if not ig_user_id:
+        return False, "INSTAGRAM_USER_ID tanımlı değil."
+    if len(products) < 2 or len(products) > 10:
+        return False, "Carousel için 2–10 ürün gerekir."
+    bucket = "ds-social-media"
+    try:
+        try:
+            client.storage.create_bucket(bucket, options={"public": True})
+        except Exception:
+            pass
+        public_urls = []
+        stamp = datetime.now(timezone.utc).strftime("%Y%m%d%H%M%S")
+        for index, product in enumerate(products):
+            image_bytes = make_social_slide(product, index, len(products))
+            path = f"instagram/{stamp}/slide-{index+1}.jpg"
+            client.storage.from_(bucket).upload(
+                path, image_bytes,
+                file_options={"content-type": "image/jpeg", "upsert": "true"}
+            )
+            public = client.storage.from_(bucket).get_public_url(path)
+            if isinstance(public, dict):
+                public = public.get("publicUrl") or public.get("publicURL") or public.get("public_url")
+            if not public or not str(public).startswith("https://"):
+                raise RuntimeError("Supabase Storage public URL alınamadı.")
+            public_urls.append(str(public))
+        base = f"https://graph.facebook.com/{graph_version}"
+        child_ids = []
+        for image_url in public_urls:
+            response = requests.post(
+                f"{base}/{ig_user_id}/media",
+                data={"image_url": image_url, "is_carousel_item": "true", "access_token": token},
+                timeout=45,
+            )
+            response.raise_for_status()
+            child_ids.append(response.json()["id"])
+        parent = requests.post(
+            f"{base}/{ig_user_id}/media",
+            data={"media_type": "CAROUSEL", "children": ",".join(child_ids),
+                  "caption": caption[:2200], "access_token": token},
+            timeout=45,
+        )
+        parent.raise_for_status()
+        creation_id = parent.json()["id"]
+        published = requests.post(
+            f"{base}/{ig_user_id}/media_publish",
+            data={"creation_id": creation_id, "access_token": token},
+            timeout=60,
+        )
+        published.raise_for_status()
+        media_id = published.json()["id"]
+        return True, f"Instagram gönderisi yayınlandı. Media ID: {media_id}"
+    except requests.HTTPError as exc:
+        detail = ""
+        try:
+            detail = exc.response.text[:800]
+        except Exception:
+            pass
+        return False, f"Instagram Graph API hatası: {detail or str(exc)}"
+    except Exception as exc:
+        return False, f"Yayınlama hatası: {type(exc).__name__}: {str(exc)[:500]}"
+
 
 def db_save_product(client, item):
     if client is None:
@@ -370,10 +475,10 @@ with st.sidebar:
     st.markdown('<div class="ds-kicker">DAILY SCOPE</div>', unsafe_allow_html=True)
     st.title("AI Ofis")
     st.caption("SEE MORE. SPEND SMARTER.")
-    page = st.radio("ÇALIŞMA ALANI", ["Ofis Panosu", "Görev Merkezi", "Ürün Araştırma", "Aday Havuzu", "Karşılaştırma & İçerik", "Marka Havuzu", "Görev Günlüğü"])
+    page = st.radio("ÇALIŞMA ALANI", ["Ofis Panosu", "Görev Merkezi", "Ürün Araştırma", "Aday Havuzu", "Karşılaştırma & İçerik", "Yayın Merkezi", "Marka Havuzu", "Görev Günlüğü"])
     st.divider()
-    st.caption("İlk sürüm · İnsan onaylı çalışma")
-    st.success("Yayınlama kapalı — kontrol sende")
+    st.caption("Daily Scope AI Office · Araştırma, içerik ve yayın yönetimi")
+    st.success("Instagram yayın altyapısı hazır olduğunda Yayın Merkezi üzerinden paylaşım yapılabilir.")
 
 st.markdown('<div class="ds-kicker">AI RESEARCH & MEDIA OFFICE</div>', unsafe_allow_html=True)
 st.title("Daily Scope")
@@ -400,8 +505,8 @@ if page == "Ofis Panosu":
         with col:
             st.markdown(f'<div class="agent"><div style="font-size:26px">{emoji}</div><b>{name}</b><p class="muted" style="font-size:12px">{desc}</p><span class="muted">Hazır · Görev bekliyor</span></div>', unsafe_allow_html=True)
     st.subheader("İş akışı")
-    st.markdown("**1. Araştırma** → **2. Fiyat analizi** → **3. İçerik taslağı** → **4. Editör kontrolü** → **5. Senin onayın**")
-    st.info("Bu MVP ürün sayfalarındaki Schema.org / JSON-LD ürün verisini okuyabilir. Her site bu veriyi sunmaz; fiyat bulunamazsa manuel doğrulama gerekir. Otomatik ve sürekli tarama henüz etkin değil.")
+    st.markdown("**1. Araştırma** → **2. Fiyat analizi** → **3. İçerik taslağı** → **4. Yayın kontrolü** → **5. Instagram**")
+    st.info("Araştırma ajanı GitHub Actions üzerinden 6 saatte bir ürün kataloğunu yeniler. Manuel web araştırması CSV kayıtları da Supabase kataloğuna aktarılır.")
 
 elif page == "Görev Merkezi":
     st.subheader("Ajan görev merkezi")
@@ -579,6 +684,37 @@ elif page == "Karşılaştırma & İçerik":
             db_log_activity(db, "Content Creator", "Instagram taslağı oluşturuldu", "İnsan editör onayı bekliyor")
             st.success("Taslak görev günlüğüne eklendi. Otomatik paylaşım yapılmadı.")
 
+
+elif page == "Yayın Merkezi":
+    st.subheader("Instagram yayın merkezi")
+    st.caption("Daily Scope için özgün tasarlanmış ürün carousel görsellerini Instagram Graph API üzerinden yayınlar.")
+    token_ready = bool(str(st.secrets.get("INSTAGRAM_ACCESS_TOKEN", "")).strip())
+    ig_id = str(st.secrets.get("INSTAGRAM_USER_ID", "17841411996389216"))
+    c1, c2 = st.columns(2)
+    c1.metric("Instagram hesabı", "@dailyscope.world")
+    c2.metric("API bağlantısı", "Bağlı" if token_ready else "Token gerekli")
+    if not token_ready:
+        st.warning("Tek eksik bağlantı: Instagram erişim token'ı. Token değerini sohbete veya GitHub'a yazma. Streamlit Cloud → App settings → Secrets alanına şu satırları güvenli biçimde ekle:")
+        st.code('INSTAGRAM_ACCESS_TOKEN = "META_LONG_LIVED_ACCESS_TOKEN"\nINSTAGRAM_USER_ID = "17841411996389216"\nMETA_GRAPH_VERSION = "v24.0"', language="toml")
+        st.caption("Meta uygulamasında instagram_basic ve instagram_content_publish izinleri bulunan, süresi geçmemiş uzun ömürlü token kullanılmalı.")
+    eligible = [p for p in products if p.get("url", "").startswith("https://") and p.get("price") and p.get("currency") == "TRY"]
+    if len(eligible) < 2:
+        st.info("Carousel için en az iki fiyatlı ve ürün bağlantılı kayıt gerekli.")
+    else:
+        options = {f"{p.get('brand') or ''} · {p.get('name')} · {p.get('price')} TL": p for p in eligible}
+        chosen_labels = st.multiselect("Carousel ürünleri (2–10)", list(options.keys()), default=list(options.keys())[:min(5, len(options))])
+        chosen = [options[label] for label in chosen_labels]
+        default_caption = "🔎 Daily Scope ürün radarı\n\nSenin için araştırdık, fiyatları kontrol ettik. Fiyatlar değişebilir; satın almadan önce mağaza sayfasını kontrol et.\n\nSee More. Spend Smarter.\n\n#DailyScope #ÜrünKeşfi #FiyatKarşılaştırma"
+        caption = st.text_area("Gönderi açıklaması", value=default_caption, height=150)
+        if st.button("Instagram'da şimdi yayınla", type="primary", disabled=(not token_ready or len(chosen) < 2 or len(chosen) > 10)):
+            ok, message = instagram_publish_carousel(db, chosen, caption)
+            if ok:
+                st.success(message)
+                db_log_activity(db, "Publisher Agent", "Instagram carousel yayınlandı", message)
+            else:
+                st.error(message)
+                db_log_activity(db, "Publisher Agent", "Instagram yayınlama hatası", message)
+
 elif page == "Marka Havuzu":
     st.subheader("İzlenecek marka havuzu")
     for category, brands in BRANDS.items():
@@ -608,6 +744,6 @@ if db is None:
     st.caption(f"Kalıcı veritabanı: {db_status}. Supabase SQL şemasını kurduktan sonra Streamlit Secrets ayarlarını ekleyin.")
 else:
     st.caption(f"Kalıcı veritabanı: {db_status}")
-st.caption("DAILY SCOPE · AI destekli araştırma · Fiyatlar değişebilir · Yayın öncesi insan kontrolü zorunludur.")
+st.caption("DAILY SCOPE · AI destekli araştırma · Fiyatlar değişebilir · Yayınlanan içeriklerin fiyat ve ürün bağlantıları yeniden kontrol edilmelidir.")
 
 # Validated by the Daily Scope Office Check workflow.
