@@ -1,0 +1,63 @@
+name: Daily Scope 12 Hour Instagram Launch
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/hourly_instagram_launch.py"
+      - ".github/workflows/instagram-12-hour-launch.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: dailyscope-12-hour-instagram-launch
+  cancel-in-progress: false
+
+jobs:
+  first-six:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    env:
+      SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+      SUPABASE_KEY: ${{ secrets.SUPABASE_KEY }}
+      INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
+      INSTAGRAM_USER_ID: ${{ secrets.INSTAGRAM_USER_ID }}
+      META_GRAPH_VERSION: ${{ secrets.META_GRAPH_VERSION }}
+      POST_START: "1"
+      POST_END: "6"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install pillow supabase requests
+      - name: Validate required secrets
+        run: |
+          test -n "$SUPABASE_URL"
+          test -n "$SUPABASE_KEY"
+          test -n "$INSTAGRAM_ACCESS_TOKEN"
+          test -n "$INSTAGRAM_USER_ID"
+      - name: Publish posts 1–6 hourly
+        run: python scripts/hourly_instagram_launch.py
+
+  second-six:
+    needs: first-six
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    env:
+      SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+      SUPABASE_KEY: ${{ secrets.SUPABASE_KEY }}
+      INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
+      INSTAGRAM_USER_ID: ${{ secrets.INSTAGRAM_USER_ID }}
+      META_GRAPH_VERSION: ${{ secrets.META_GRAPH_VERSION }}
+      POST_START: "7"
+      POST_END: "12"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install pillow supabase requests
+      - name: Publish posts 7–12 hourly
+        run: python scripts/hourly_instagram_launch.py
