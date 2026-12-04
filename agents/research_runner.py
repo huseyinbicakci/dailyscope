@@ -128,7 +128,7 @@ def extract_product(url):
 
 
 def main():
-    url = os.environ["SUPABASE_URL"]
+    url = os.environ["SUPABASE_URL"].rstrip("/")
     key = os.environ["SUPABASE_KEY"]
     db = create_client(url, key)
     rows = (
