@@ -319,7 +319,7 @@ def inspect_product(url):
     else:
         raise ValueError("Çok fazla yönlendirme yapıldı.")
     host = urlparse(response_url).hostname or ""
-    scripts = re.findall(r'<script[^>]*type=["\\']application/ld\\+json["\\'][^>]*>(.*?)</script>', html, re.I | re.S)
+    scripts = re.findall(r"<script[^>]*type=['\"]application/ld\\+json['\"][^>]*>(.*?)</script>", html, re.I | re.S)
     for raw in scripts:
         try:
             data = json.loads(unescape(raw.strip()))
