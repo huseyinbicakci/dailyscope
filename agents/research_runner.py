@@ -279,7 +279,9 @@ def main():
     url = os.environ["SUPABASE_URL"].rstrip("/")
     key = os.environ["SUPABASE_KEY"]
     db = create_client(url, key)
-    candidates_loaded = import_candidate_seed(db)\n    print(f"Research candidates loaded: {candidates_loaded}")\n    feed_imported = feed_skipped = 0
+    candidates_loaded = import_candidate_seed(db)
+    print(f"Research candidates loaded: {candidates_loaded}")
+    feed_imported = feed_skipped = 0
     feed_errors = []
     for provider, feed_url in configured_feeds():
         try:
