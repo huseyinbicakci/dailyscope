@@ -33,5 +33,6 @@ jobs:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_KEY: ${{ secrets.SUPABASE_KEY }}
           AWIN_FEED_URL: ${{ secrets.AWIN_FEED_URL }}
+          PRODUCT_FEED_URLS: ${{ secrets.PRODUCT_FEED_URLS }}
           MAX_PRODUCTS: "50"
         run: python agents/research_runner.py
