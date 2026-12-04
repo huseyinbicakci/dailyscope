@@ -145,6 +145,48 @@ def db_update_task(client, task_id, status, result=None):
     except Exception as exc:
         return False, f"{type(exc).__name__}: {exc}"
 
+def run_task(task, client):
+    catalog = db_load_products(client)
+    category = (task.get("category") or "").casefold()
+    brand = (task.get("brand") or "").casefold()
+    matches = [p for p in catalog
+               if (not category or category in (p.get("category") or "").casefold())
+               and (not brand or brand in (p.get("brand") or "").casefold()
+                    or brand in (p.get("name") or "").casefold())]
+    task_type = task.get("task_type", "")
+    if task_type == "Marka / ürün araştırması":
+        if not matches:
+            return "Tamamlandı", "Katalog tarandı; eşleşen kayıt yok. Yeni ürün keşfi için izinli veri kaynağı/API bağlantısı gerekiyor."
+        lines = [f"{len(matches)} kayıtlı ürün bulundu:"]
+        lines += [f"- {p['name']} | {p.get('brand') or 'Marka yok'} | {p.get('price') or 'Fiyat yok'} {p.get('currency') or ''} | {p.get('source') or ''}" for p in matches[:25]]
+        return "Tamamlandı", "\\n".join(lines)
+    if task_type == "Fiyat karşılaştırması":
+        priced = []
+        for p in matches:
+            try: priced.append((float(str(p.get("price")).replace(",", ".")), p))
+            except Exception: pass
+        currencies = {p.get("currency") or "TRY" for _,p in priced}
+        if len(priced) < 2:
+            return "Tamamlandı", f"En az iki fiyatlı ürün gerekli. Eşleşme: {len(matches)}, fiyatlı: {len(priced)}."
+        if len(currencies) != 1:
+            return "Tamamlandı", "Farklı para birimleri bulundu; kur dönüşümü olmadan sıralama yapılmadı."
+        priced.sort(key=lambda x:x[0])
+        lines = [f"{p['name']}: {value:.2f} {p.get('currency') or 'TRY'} — {p.get('source') or 'Satıcı belirtilmemiş'}" for value,p in priced]
+        return "Tamamlandı", "\\n".join(lines)
+    if task_type == "Instagram içerik taslağı":
+        if not matches: return "Tamamlandı", "Taslak için eşleşen kayıt bulunamadı."
+        return "Tamamlandı", make_caption(matches[:10], task.get("category") or "Ürünler")
+    if task_type == "Editör doğrulaması":
+        if not matches: return "Tamamlandı", "Kontrol edilecek eşleşen kayıt bulunamadı."
+        issues=[]
+        for p in matches:
+            if not p.get("name"): issues.append("Ürün adı eksik")
+            if not p.get("url","").startswith("https://"): issues.append(f"{p.get('name')}: bağlantı eksik")
+            if not p.get("price"): issues.append(f"{p.get('name')}: fiyat yok")
+            if not p.get("checked_at"): issues.append(f"{p.get('name')}: kontrol tarihi yok")
+        return "Tamamlandı", ("Kontrol notları:\\n- " + "\\n- ".join(issues)) if issues else f"{len(matches)} ürün temel kontrollerden geçti; güncel fiyat ve ürün eşdeğerliği ayrıca doğrulanmalı."
+    return "Hata", "Bilinmeyen görev türü."
+
 def text_value(value):
     if isinstance(value, list):
         return text_value(value[0]) if value else ""
@@ -281,7 +323,7 @@ if page == "Ofis Panosu":
 
 elif page == "Görev Merkezi":
     st.subheader("Ajan görev merkezi")
-    st.caption("Görevleri burada oluşturup ekibe atayabilirsin. Bu sürüm görev kuyruğunu kalıcı kaydeder; araştırma işlemini ajan adına otomatik yürütmez, henüz görev planlama ve takip aşamasındadır.")
+    st.caption("Görevler kayıtlı ürün kataloğunda çalışır. Harici mağazalarda yeni ürün keşfi için ayrıca izinli kaynak bağlantısı gerekir.")
     with st.form("new_agent_task", clear_on_submit=True):
         task_agent = st.selectbox("Görevi ata", ["Research Agent", "Price Analyst", "Content Creator", "Editor Agent"])
         task_type = st.selectbox("Görev türü", ["Marka / ürün araştırması", "Fiyat karşılaştırması", "Instagram içerik taslağı", "Editör doğrulaması"])
@@ -318,15 +360,17 @@ elif page == "Görev Merkezi":
                     st.caption(f"Sonuç: {task['result']}")
             with right:
                 if task.get("status") == "Bekliyor":
-                    if st.button("Başlat", key=f"start_{task['id']}"):
+                    if st.button("Görevi çalıştır", key=f"run_{task['id']}"):
                         ok,msg=db_update_task(db,task["id"],"Çalışıyor")
-                        if ok: st.rerun()
+                        if ok:
+                            status,result=run_task(task,db)
+                            done,done_msg=db_update_task(db,task["id"],status,result)
+                            db_log_activity(db,task.get("agent","Agent"),task.get("task_type","Görev"),result)
+                            if done: st.rerun()
+                            else: st.error(done_msg)
                         else: st.error(msg)
                 elif task.get("status") == "Çalışıyor":
-                    if st.button("Tamamlandı", key=f"done_{task['id']}"):
-                        ok,msg=db_update_task(db,task["id"],"Tamamlandı","Operatör tarafından tamamlandı; sonuç kontrolü gerekli.")
-                        if ok: st.rerun()
-                        else: st.error(msg)
+                    st.info("Görev çalışıyor. Sonucu görmek için sayfayı yenile.")
     if db is None:
         st.warning(f"Görev merkezi için veritabanı bağlantısı gerekli: {db_status}")
 
