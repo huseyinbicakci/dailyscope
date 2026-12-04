@@ -1,6 +1,7 @@
 import json
 import io
 import textwrap
+import time
 from PIL import Image, ImageDraw, ImageFont
 import re
 import ipaddress
@@ -141,6 +142,22 @@ def instagram_publish_carousel(client, products, caption):
                 raise RuntimeError("Supabase Storage public URL alınamadı.")
             public_urls.append(str(public))
         base = f"https://graph.facebook.com/{graph_version}"
+        def wait_until_ready(container_id):
+            for _ in range(30):
+                check = requests.get(
+                    f"{base}/{container_id}",
+                    params={"fields": "status_code,status", "access_token": token},
+                    timeout=20,
+                )
+                check.raise_for_status()
+                state = check.json().get("status_code")
+                if state == "FINISHED":
+                    return
+                if state == "ERROR":
+                    raise RuntimeError(f"Instagram media processing failed: {check.text[:400]}")
+                time.sleep(2)
+            raise TimeoutError("Instagram media processing timed out.")
+
         child_ids = []
         for image_url in public_urls:
             response = requests.post(
@@ -149,7 +166,9 @@ def instagram_publish_carousel(client, products, caption):
                 timeout=45,
             )
             response.raise_for_status()
-            child_ids.append(response.json()["id"])
+            child_id = response.json()["id"]
+            wait_until_ready(child_id)
+            child_ids.append(child_id)
         parent = requests.post(
             f"{base}/{ig_user_id}/media",
             data={"media_type": "CAROUSEL", "children": ",".join(child_ids),
@@ -158,6 +177,7 @@ def instagram_publish_carousel(client, products, caption):
         )
         parent.raise_for_status()
         creation_id = parent.json()["id"]
+        wait_until_ready(creation_id)
         published = requests.post(
             f"{base}/{ig_user_id}/media_publish",
             data={"creation_id": creation_id, "access_token": token},
