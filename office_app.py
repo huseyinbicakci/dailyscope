@@ -1,5 +1,4 @@
 import json
-import json
 import re
 from datetime import datetime, timezone
 from html import unescape
@@ -113,6 +112,39 @@ def db_log_activity(client, agent, task, result):
     except Exception:
         pass
 
+def db_create_task(client, task):
+    if client is None:
+        return False, "Supabase bağlı değil"
+    try:
+        client.table("ds_agent_tasks").insert(task).execute()
+        return True, "Görev kuyruğa eklendi"
+    except Exception as exc:
+        return False, f"{type(exc).__name__}: {exc}"
+
+def db_get_tasks(client):
+    if client is None:
+        return []
+    try:
+        return client.table("ds_agent_tasks").select("*").order("created_at", desc=True).limit(200).execute().data or []
+    except Exception:
+        return []
+
+def db_update_task(client, task_id, status, result=None):
+    if client is None:
+        return False, "Supabase bağlı değil"
+    payload = {"status": status}
+    if status == "Çalışıyor":
+        payload["started_at"] = datetime.now(timezone.utc).isoformat()
+    if status in ("Tamamlandı", "Hata"):
+        payload["completed_at"] = datetime.now(timezone.utc).isoformat()
+    if result is not None:
+        payload["result"] = result
+    try:
+        client.table("ds_agent_tasks").update(payload).eq("id", task_id).execute()
+        return True, "Görev güncellendi"
+    except Exception as exc:
+        return False, f"{type(exc).__name__}: {exc}"
+
 def text_value(value):
     if isinstance(value, list):
         return text_value(value[0]) if value else ""
@@ -214,7 +246,7 @@ with st.sidebar:
     st.markdown('<div class="ds-kicker">DAILY SCOPE</div>', unsafe_allow_html=True)
     st.title("AI Ofis")
     st.caption("SEE MORE. SPEND SMARTER.")
-    page = st.radio("ÇALIŞMA ALANI", ["Ofis Panosu", "Ürün Araştırma", "Karşılaştırma & İçerik", "Marka Havuzu", "Görev Günlüğü"])
+    page = st.radio("ÇALIŞMA ALANI", ["Ofis Panosu", "Görev Merkezi", "Ürün Araştırma", "Karşılaştırma & İçerik", "Marka Havuzu", "Görev Günlüğü"])
     st.divider()
     st.caption("İlk sürüm · İnsan onaylı çalışma")
     st.success("Yayınlama kapalı — kontrol sende")
@@ -226,6 +258,14 @@ st.caption("Senin için araştırıyoruz. Karşılaştırıyoruz. Daha iyi seçi
 products = st.session_state.products
 
 if page == "Ofis Panosu":
+    task_rows = db_get_tasks(db)
+    waiting = sum(t.get("status") == "Bekliyor" for t in task_rows)
+    running = sum(t.get("status") == "Çalışıyor" for t in task_rows)
+    completed = sum(t.get("status") == "Tamamlandı" for t in task_rows)
+    k1,k2,k3 = st.columns(3)
+    k1.metric("Bekleyen görev", waiting)
+    k2.metric("Çalışan görev", running)
+    k3.metric("Tamamlanan görev", completed)
     c1,c2,c3 = st.columns(3)
     c1.metric("Araştırılan ürün", len(products))
     c2.metric("Fiyatı bulunan", sum(bool(p.get("price")) for p in products))
@@ -238,6 +278,57 @@ if page == "Ofis Panosu":
     st.subheader("İş akışı")
     st.markdown("**1. Araştırma** → **2. Fiyat analizi** → **3. İçerik taslağı** → **4. Editör kontrolü** → **5. Senin onayın**")
     st.info("Bu MVP ürün sayfalarındaki Schema.org / JSON-LD ürün verisini okuyabilir. Her site bu veriyi sunmaz; fiyat bulunamazsa manuel doğrulama gerekir. Otomatik ve sürekli tarama henüz etkin değil.")
+
+elif page == "Görev Merkezi":
+    st.subheader("Ajan görev merkezi")
+    st.caption("Görevleri burada oluşturup ekibe atayabilirsin. Bu sürüm görev kuyruğunu kalıcı kaydeder; araştırma işlemini ajan adına otomatik yürütmez, henüz görev planlama ve takip aşamasındadır.")
+    with st.form("new_agent_task", clear_on_submit=True):
+        task_agent = st.selectbox("Görevi ata", ["Research Agent", "Price Analyst", "Content Creator", "Editor Agent"])
+        task_type = st.selectbox("Görev türü", ["Marka / ürün araştırması", "Fiyat karşılaştırması", "Instagram içerik taslağı", "Editör doğrulaması"])
+        task_category = st.selectbox("Kategori", ["Kozmetik", "Moda", "Ayakkabı & spor", "Parfüm", "Ev & yaşam", "Elektronik", "Diğer"])
+        brand_options = BRANDS["Kozmetik"] if task_category == "Kozmetik" else BRANDS["Moda"] if task_category == "Moda" else []
+        task_brand = st.selectbox("Marka (isteğe bağlı)", ["Seçilmedi"] + brand_options) if brand_options else st.text_input("Marka / mağaza (isteğe bağlı)")
+        task_brief = st.text_area("Görev notu", placeholder="Örn. CeraVe nemlendirici ürünlerini ve güncel kampanyalarını araştır.")
+        create_task = st.form_submit_button("Görevi kuyruğa ekle", type="primary")
+        if create_task:
+            task = {"agent": task_agent, "task_type": task_type, "category": task_category,
+                    "brand": "" if task_brand == "Seçilmedi" else task_brand,
+                    "brief": task_brief, "status": "Bekliyor"}
+            ok, message = db_create_task(db, task)
+            if ok:
+                db_log_activity(db, task_agent, task_type, task_brief or task_category)
+                st.success(message)
+                st.rerun()
+            else:
+                st.error(message)
+    st.divider()
+    st.subheader("Görev kuyruğu")
+    task_rows = db_get_tasks(db)
+    if not task_rows:
+        st.info("Henüz görev yok. Önce yukarıdan bir görev oluştur.")
+    for task in task_rows:
+        with st.container(border=True):
+            left, right = st.columns([4,1])
+            with left:
+                st.markdown(f"**{task.get('task_type')}** · {task.get('agent')}")
+                st.caption(f"{task.get('category')} · {task.get('brand') or 'Marka belirtilmedi'} · {task.get('status')}")
+                if task.get("brief"):
+                    st.write(task["brief"])
+                if task.get("result"):
+                    st.caption(f"Sonuç: {task['result']}")
+            with right:
+                if task.get("status") == "Bekliyor":
+                    if st.button("Başlat", key=f"start_{task['id']}"):
+                        ok,msg=db_update_task(db,task["id"],"Çalışıyor")
+                        if ok: st.rerun()
+                        else: st.error(msg)
+                elif task.get("status") == "Çalışıyor":
+                    if st.button("Tamamlandı", key=f"done_{task['id']}"):
+                        ok,msg=db_update_task(db,task["id"],"Tamamlandı","Operatör tarafından tamamlandı; sonuç kontrolü gerekli.")
+                        if ok: st.rerun()
+                        else: st.error(msg)
+    if db is None:
+        st.warning(f"Görev merkezi için veritabanı bağlantısı gerekli: {db_status}")
 
 elif page == "Ürün Araştırma":
     st.subheader("Ürün araştırma masası")
