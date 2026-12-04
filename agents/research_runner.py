@@ -275,12 +275,71 @@ def import_candidate_seed(db, path="data/product_candidates_3000.csv"):
             total += len(batch)
     return total
 
+
+def import_manual_research(db, path="data/manual_research_products.csv"):
+    """Import products researched on the public web; upsert catalog and append dated price observations."""
+    if not os.path.exists(path):
+        print("Manual research file not found; skipping.")
+        return 0, 0
+    imported = skipped = 0
+    errors = []
+    with open(path, newline="", encoding="utf-8-sig") as handle:
+        for row in csv.DictReader(handle):
+            product_url = (row.get("product_url") or "").strip()
+            name = (row.get("name") or "").strip()
+            if not product_url or not name or urlparse(product_url).scheme != "https":
+                skipped += 1
+                continue
+            try:
+                raw_price = (row.get("latest_price") or "").strip()
+                price = float(raw_price.replace(",", ".")) if raw_price else None
+                checked_at = (row.get("checked_at") or "").strip() or datetime.now(timezone.utc).isoformat()
+                host = (row.get("source_host") or urlparse(product_url).hostname or "").strip()
+                product = {
+                    "product_url": product_url,
+                    "name": name[:500],
+                    "brand": (row.get("brand") or "").strip() or None,
+                    "category": (row.get("category") or "Diğer").strip(),
+                    "seller": (row.get("seller") or "").strip() or None,
+                    "source_host": host,
+                    "latest_price": price,
+                    "currency": (row.get("currency") or "TRY").strip()[:8],
+                    "availability": (row.get("availability") or "").strip() or None,
+                    "image_url": (row.get("image_url") or "").strip() or None,
+                    "description": (row.get("description") or "").strip()[:1000] or None,
+                    "verified_manually": str(row.get("verified_manually", "")).strip().lower() in ("1", "true", "yes", "evet"),
+                    "status": (row.get("status") or "Manual web research; price requires recheck").strip(),
+                    "checked_at": checked_at,
+                    "updated_at": datetime.now(timezone.utc).isoformat(),
+                }
+                saved = db.table("ds_products").upsert(product, on_conflict="product_url").execute()
+                product_id = saved.data[0]["id"] if saved.data else None
+                if product_id and price is not None:
+                    db.table("ds_price_observations").insert({
+                        "product_id": product_id,
+                        "price": price,
+                        "currency": product["currency"],
+                        "seller": product["seller"],
+                        "source": "manual_web_research",
+                        "verification_method": "manual_web_listing",
+                    }).execute()
+                imported += 1
+            except Exception as exc:
+                skipped += 1
+                errors.append(f"{name[:70]}: {type(exc).__name__}: {str(exc)[:120]}")
+    print(f"Manual web research: imported={imported}, skipped={skipped}")
+    for error in errors[:10]:
+        print(f"Manual research import warning: {error}")
+    return imported, skipped
+
+
 def main():
     url = os.environ["SUPABASE_URL"].rstrip("/")
     key = os.environ["SUPABASE_KEY"]
     db = create_client(url, key)
     candidates_loaded = import_candidate_seed(db)
     print(f"Research candidates loaded: {candidates_loaded}")
+    manual_imported, manual_skipped = import_manual_research(db)
     feed_imported = feed_skipped = 0
     feed_errors = []
     for provider, feed_url in configured_feeds():
@@ -333,7 +392,7 @@ def main():
     summary = (
         f"GitHub Actions Research Agent: scanned={len(rows)}, "
         f"updated={updated}, skipped={skipped}, awin_imported={feed_imported}, awin_skipped={feed_skipped}. "
-        "Only structured Product JSON-LD was used; no unsupported scraping."
+        "Manual web research CSV and structured Product JSON-LD were used; no unsupported scraping."
     )
     db.table("ds_agent_activity").insert({
         "agent": "Research Agent",
