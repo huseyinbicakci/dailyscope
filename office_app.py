@@ -115,6 +115,14 @@ def db_log_activity(client, agent, task, result):
     except Exception:
         pass
 
+def db_load_activity(client, limit=100):
+    if client is None:
+        return []
+    try:
+        return client.table("ds_agent_activity").select("*").order("created_at", desc=True).limit(limit).execute().data or []
+    except Exception:
+        return []
+
 def db_create_task(client, task):
     if client is None:
         return False, "Supabase bağlı değil"
@@ -529,10 +537,18 @@ elif page == "Marka Havuzu":
 
 elif page == "Görev Günlüğü":
     st.subheader("Ajan görev günlüğü")
-    if st.session_state.activity:
+    st.caption("Streamlit ve GitHub Actions ajanlarının Supabase'e yazdığı kalıcı kayıtlar.")
+    stored_activity = db_load_activity(db)
+    if stored_activity:
+        activity_df = pd.DataFrame(stored_activity).rename(columns={
+            "created_at": "Zaman", "agent": "Ajan", "task": "Görev", "result": "Sonuç"
+        })
+        visible_cols = [c for c in ["Zaman", "Ajan", "Görev", "Sonuç"] if c in activity_df.columns]
+        st.dataframe(activity_df[visible_cols], use_container_width=True, hide_index=True)
+    elif st.session_state.activity:
         st.dataframe(pd.DataFrame(st.session_state.activity), use_container_width=True, hide_index=True)
     else:
-        st.info("Henüz görev çalıştırılmadı.")
+        st.info("Henüz kalıcı görev kaydı bulunmuyor.")
 
 st.divider()
 if db is None:
