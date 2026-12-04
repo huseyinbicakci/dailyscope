@@ -173,7 +173,10 @@ elif page == "Ürün Araştırma":
                     item["category"] = category
                     st.session_state.products = [p for p in st.session_state.products if p["url"] != item["url"]] + [item]
                     st.session_state.activity.insert(0, {"time": item["checked_at"], "agent": "Research Agent", "task": "Ürün bağlantısı incelendi", "result": item["status"]})
-                    st.success(f"Tamamlandı: {item['name']}")
+                    if item.get("price") and item.get("name") and item.get("name") != "Ürün bilgisi bulunamadı":
+                        st.success(f"Ürün verisi alındı: {item['name']} · {item['price']} {item['currency']}")
+                    else:
+                        st.warning(f"Bağlantıya erişildi ancak ürün adı/fiyatı doğrulanamadı: {item['status']}. Bu kayıt karşılaştırmada kullanılmamalı.")
                 except Exception as exc:
                     st.session_state.activity.insert(0, {"time": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"), "agent": "Research Agent", "task": url, "result": f"Hata: {exc}"})
                     st.error(f"{url} — {exc}")
