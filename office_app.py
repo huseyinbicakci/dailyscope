@@ -1,5 +1,8 @@
 import json
 import re
+import ipaddress
+import socket
+from urllib.parse import urljoin
 from datetime import datetime, timezone
 from html import unescape
 from urllib.parse import urlparse
@@ -156,9 +159,32 @@ def run_task(task, client):
     task_type = task.get("task_type", "")
     if task_type == "Marka / ürün araştırması":
         if not matches:
-            return "Tamamlandı", "Katalog tarandı; eşleşen kayıt yok. Yeni ürün keşfi için izinli veri kaynağı/API bağlantısı gerekiyor."
-        lines = [f"{len(matches)} kayıtlı ürün bulundu:"]
-        lines += [f"- {p['name']} | {p.get('brand') or 'Marka yok'} | {p.get('price') or 'Fiyat yok'} {p.get('currency') or ''} | {p.get('source') or ''}" for p in matches[:25]]
+            return "Tamamlandı", "Katalogda eşleşen ürün yok. Yeni ürün keşfi için izinli veri kaynağı/API bağlantısı gerekiyor."
+        refreshed, failed = [], []
+        for item in matches[:10]:
+            url = (item.get("url") or "").strip()
+            if not url:
+                failed.append(f"{item.get('name')}: ürün bağlantısı yok")
+                continue
+            try:
+                fresh = inspect_product(url)
+                if fresh.get("name") == "Ürün bilgisi bulunamadı" or fresh.get("status") != "Yapılandırılmış ürün verisi bulundu":
+                    failed.append(f"{item.get('name')}: yapılandırılmış ürün verisi bulunamadı; manuel kontrol gerekli")
+                    continue
+                fresh["category"] = item.get("category") or task.get("category") or "Diğer"
+                fresh["verified_manually"] = False
+                ok, message = db_save_product(client, fresh)
+                if ok:
+                    refreshed.append(f"{fresh['name']} | {fresh.get('price') or 'Fiyat yok'} {fresh.get('currency') or ''} | {fresh.get('source')}")
+                else:
+                    failed.append(f"{item.get('name')}: kayıt hatası ({message})")
+            except Exception as exc:
+                failed.append(f"{item.get('name')}: {type(exc).__name__} — {str(exc)[:180]}")
+        lines = [f"Bağlantısı kontrol edilen ürün: {min(len(matches), 10)}", f"Verisi yenilenen: {len(refreshed)}"]
+        lines += ["Güncellenenler:"] + [f"- {x}" for x in refreshed]
+        if failed:
+            lines += ["Kontrol gerekenler:"] + [f"- {x}" for x in failed]
+        lines.append("Not: Yalnızca ürün sayfasının sunduğu Product/JSON-LD verisi alındı; fiyat ve stok satın almadan önce mağazada doğrulanmalı.")
         return "Tamamlandı", "\\n".join(lines)
     if task_type == "Fiyat karşılaştırması":
         priced = []
@@ -220,20 +246,61 @@ def parse_offer(offers):
     availability = text_value(offers.get("availability")).rsplit("/", 1)[-1]
     return str(price), str(currency), availability
 
-def inspect_product(url):
+def _validate_public_url(url):
     parsed = urlparse(url)
-    if parsed.scheme != "https" or not parsed.netloc:
-        raise ValueError("Güvenlik için https:// ile başlayan geçerli bir ürün bağlantısı girin.")
-    host = parsed.hostname.lower()
-    if host in {"localhost", "127.0.0.1"} or host.endswith(".local"):
+    if parsed.scheme != "https" or not parsed.hostname or parsed.username or parsed.password:
+        raise ValueError("Yalnızca kullanıcı bilgisi içermeyen HTTPS ürün bağlantıları kabul edilir.")
+    host = parsed.hostname.lower().rstrip(".")
+    if host == "localhost" or host.endswith(".localhost") or host.endswith(".local"):
         raise ValueError("Yerel adreslere istek gönderilemiyor.")
-    response = requests.get(
-        url, timeout=15, allow_redirects=True,
-        headers={"User-Agent": "DailyScopeResearch/1.0 (product metadata preview)"}
-    )
-    response.raise_for_status()
-    html = response.text[:3_000_000]
-    scripts = re.findall(r'<script[^>]*type=["\']application/ld\+json["\'][^>]*>(.*?)</script>', html, re.I | re.S)
+    try:
+        addresses = {item[4][0] for item in socket.getaddrinfo(host, 443, type=socket.SOCK_STREAM)}
+    except socket.gaierror:
+        raise ValueError("Alan adı çözümlenemedi.")
+    if not addresses or any(not ipaddress.ip_address(addr).is_global for addr in addresses):
+        raise ValueError("Özel veya yerel ağ adreslerine istek gönderilemiyor.")
+    return parsed
+
+def inspect_product(url):
+    current_url = url
+    response = None
+    for _ in range(5):
+        parsed = _validate_public_url(current_url)
+        response = requests.get(
+            current_url, timeout=15, allow_redirects=False, stream=True,
+            headers={"User-Agent": "DailyScopeResearch/1.0 (product metadata preview)"}
+        )
+        if response.is_redirect:
+            location = response.headers.get("Location")
+            response.close()
+            if not location:
+                raise ValueError("Yönlendirme adresi bulunamadı.")
+            current_url = urljoin(current_url, location)
+            continue
+        response.raise_for_status()
+        content_type = response.headers.get("Content-Type", "").lower()
+        if "text/html" not in content_type and "application/xhtml+xml" not in content_type:
+            response.close()
+            raise ValueError("Bağlantı bir HTML ürün sayfası değil.")
+        chunks, total = [], 0
+        for chunk in response.iter_content(16384, decode_unicode=True):
+            if not chunk:
+                continue
+            if isinstance(chunk, bytes):
+                chunk = chunk.decode(response.encoding or "utf-8", errors="replace")
+            total += len(chunk)
+            if total > 3_000_000:
+                response.close()
+                raise ValueError("Ürün sayfası boyut sınırını aşıyor.")
+            chunks.append(chunk)
+        html = "".join(chunks)
+        response_url = response.url
+        response.close()
+        break
+    else:
+        raise ValueError("Çok fazla yönlendirme yapıldı.")
+    host = urlparse(response_url).hostname or ""
+    scripts = re.findall(r'<script[^>]*type=["\\']application/ld\\+json["\\'][^>]*>(.*?)</script>', html, re.I | re.S)
     for raw in scripts:
         try:
             data = json.loads(unescape(raw.strip()))
@@ -248,22 +315,18 @@ def inspect_product(url):
                 image = image[0] if image else ""
             return {
                 "name": text_value(product.get("name")) or "Ürün adı bulunamadı",
-                "brand": brand,
-                "price": price,
-                "currency": currency,
-                "availability": availability,
-                "image": text_value(image),
+                "brand": brand, "price": price, "currency": currency,
+                "availability": availability, "image": text_value(image),
                 "description": text_value(product.get("description"))[:500],
-                "url": response.url,
-                "source": host,
+                "url": response_url, "source": host,
                 "checked_at": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
                 "status": "Yapılandırılmış ürün verisi bulundu",
             }
     title = re.search(r"<title[^>]*>(.*?)</title>", html, re.I | re.S)
     return {
-        "name": unescape(re.sub(r"\s+", " ", title.group(1))).strip() if title else "Ürün bilgisi bulunamadı",
+        "name": unescape(re.sub(r"\\s+", " ", title.group(1))).strip() if title else "Ürün bilgisi bulunamadı",
         "brand": "", "price": "", "currency": "", "availability": "",
-        "image": "", "description": "", "url": response.url, "source": host,
+        "image": "", "description": "", "url": response_url, "source": host,
         "checked_at": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
         "status": "Ürün şeması bulunamadı; manuel kontrol gerekli",
     }
