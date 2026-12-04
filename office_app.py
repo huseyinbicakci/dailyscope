@@ -1,4 +1,5 @@
 import json
+import json
 import re
 from datetime import datetime, timezone
 from html import unescape
@@ -180,6 +181,36 @@ elif page == "Ürün Araştırma":
                 except Exception as exc:
                     st.session_state.activity.insert(0, {"time": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"), "agent": "Research Agent", "task": url, "result": f"Hata: {exc}"})
                     st.error(f"{url} — {exc}")
+    st.divider()
+    st.subheader("Otomatik okunamayan ürün için manuel kayıt")
+    st.caption("Bazı pazaryerleri ürün verisini otomatik okumaya izin vermez veya JSON-LD sunmaz. Ürün bilgisini mağaza sayfasından kontrol ederek buraya girebilirsin.")
+    with st.form("manual_product_form", clear_on_submit=True):
+        manual_name = st.text_input("Ürün adı")
+        manual_brand = st.text_input("Marka")
+        manual_price = st.number_input("Görünen satış fiyatı (TL)", min_value=0.0, step=1.0)
+        manual_seller = st.text_input("Mağaza / satıcı", value="Trendyol")
+        manual_url = st.text_input("Ürün bağlantısı")
+        manual_submit = st.form_submit_button("Kontrol ettiğim ürünü kaydet")
+        if manual_submit:
+            parsed_manual = urlparse(manual_url.strip())
+            if not manual_name.strip() or not manual_url.strip() or parsed_manual.scheme != "https" or not parsed_manual.netloc:
+                st.error("Ürün adı ve https:// ile başlayan geçerli ürün bağlantısı zorunludur.")
+            elif manual_price <= 0:
+                st.error("Karşılaştırmaya eklemek için mağazada görünen fiyatı gir.")
+            else:
+                now = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
+                manual_item = {
+                    "name": manual_name.strip(), "brand": manual_brand.strip(),
+                    "price": f"{manual_price:.2f}", "currency": "TRY",
+                    "availability": "Manuel kontrol", "image": "", "description": "",
+                    "url": manual_url.strip(), "source": manual_seller.strip() or parsed_manual.hostname,
+                    "checked_at": now, "status": "Manuel girildi; kullanıcı tarafından kontrol edildi",
+                    "category": category, "verified_manually": True,
+                }
+                st.session_state.products = [p for p in st.session_state.products if p["url"] != manual_item["url"]] + [manual_item]
+                st.session_state.activity.insert(0, {"time": now, "agent": "Human Manager", "task": "Manuel ürün kaydı", "result": manual_item["name"]})
+                st.success("Ürün manuel kontrol kaydıyla eklendi.")
+    products = st.session_state.products
     if products:
         st.subheader("Araştırma sonuçları")
         st.dataframe(pd.DataFrame(products)[["name","brand","price","currency","availability","source","checked_at","status"]], use_container_width=True, hide_index=True)
