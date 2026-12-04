@@ -28,6 +28,8 @@ jobs:
           cache: "pip"
       - name: Install dependencies
         run: pip install -r requirements.txt
+      - name: Validate Python syntax
+        run: python -m py_compile agents/research_runner.py
       - name: Run Research Agent
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
