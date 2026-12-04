@@ -129,69 +129,86 @@ def extract_product(url):
     raise ValueError("No Product JSON-LD found; product left unchanged")
 
 
-AWIN_FEED_HOSTS = {"productdata.awin.com", "ui.awin.com", "api.awin.com"}
 
-def import_awin_feed(db, feed_url, limit=1000):
-    # Feed URLs are publisher-authorized, generated in Awin Create-a-Feed.
-    parsed = urlparse(feed_url)
-    if parsed.scheme != "https" or parsed.hostname not in AWIN_FEED_HOSTS:
-        raise ValueError("Awin feed URL must use an approved Awin HTTPS host")
-    response = requests.get(feed_url, timeout=60, stream=True, headers={"User-Agent": USER_AGENT})
-    response.raise_for_status()
-    chunks, total = [], 0
-    for chunk in response.iter_content(65536):
-        if not chunk:
-            continue
-        total += len(chunk)
-        if total > 50_000_000:
+def download_authorized_feed(feed_url):
+    """Fetch a publisher-authorized HTTPS CSV feed configured by the account owner."""
+    current = feed_url.strip()
+    for _ in range(5):
+        public_https_url(current)
+        response = requests.get(
+            current, timeout=60, allow_redirects=False, stream=True,
+            headers={"User-Agent": USER_AGENT, "Accept": "text/csv,application/csv,application/octet-stream,*/*"},
+        )
+        if response.is_redirect:
+            target = response.headers.get("Location")
             response.close()
-            raise ValueError("Awin feed exceeds 50 MB limit")
-        chunks.append(chunk)
-    response.close()
-    csv_text = b"".join(chunks).decode("utf-8-sig", errors="replace")
+            if not target:
+                raise ValueError("Feed redirect missing Location")
+            current = urljoin(current, target)
+            continue
+        response.raise_for_status()
+        chunks, total = [], 0
+        for chunk in response.iter_content(65536):
+            if not chunk:
+                continue
+            total += len(chunk)
+            if total > 50_000_000:
+                response.close()
+                raise ValueError("Feed exceeds 50 MB safety limit")
+            chunks.append(chunk)
+        response.close()
+        return b"".join(chunks).decode("utf-8-sig", errors="replace")
+    raise ValueError("Too many feed redirects")
+
+
+def import_product_feed(db, provider, feed_url, limit=2000):
+    csv_text = download_authorized_feed(feed_url)
     reader = csv.DictReader(io.StringIO(csv_text))
     if not reader.fieldnames:
-        raise ValueError("Awin feed CSV has no header")
-    def val(row, *names):
-        for name in names:
-            value = row.get(name)
-            if value and str(value).strip():
+        raise ValueError("CSV feed has no header row")
+
+    def val(row, *keys):
+        normalized = {str(k).strip().lower().replace(" ", "_"): v for k, v in row.items() if k}
+        for key in keys:
+            value = normalized.get(key)
+            if value is not None and str(value).strip():
                 return str(value).strip()
         return ""
+
     imported = skipped = 0
     errors = []
     for row in reader:
         if imported + skipped >= limit:
             break
-        product_url = val(row, "aw_deep_link", "deep_link", "merchant_deep_link", "product_url", "link", "purl")
-        name = val(row, "product_name", "name", "title")
+        product_url = val(row, "aw_deep_link", "deep_link", "merchant_deep_link", "product_url", "product_link", "link", "url", "purl")
+        name = val(row, "product_name", "productname", "name", "title", "item_name")
         if not product_url or not name:
             skipped += 1
             continue
-        parsed_product = urlparse(product_url)
-        if parsed_product.scheme not in ("https", "http") or not parsed_product.hostname:
+        parsed = urlparse(product_url)
+        if parsed.scheme not in ("https", "http") or not parsed.hostname:
             skipped += 1
             continue
-        raw_price = val(row, "search_price", "price", "sale_price", "current_price")
+        raw_price = val(row, "search_price", "price", "sale_price", "current_price", "price_amount")
         try:
-            price = float(re.sub(r"[^0-9.]", "", raw_price)) if raw_price else None
+            price = float(re.sub(r"[^0-9.,]", "", raw_price).replace(",", ".")) if raw_price else None
         except ValueError:
             price = None
-        currency = val(row, "currency", "currency_code") or "TRY"
-        seller = val(row, "merchant_name", "advertiser_name", "merchant") or parsed_product.hostname
+        currency = val(row, "currency", "currency_code", "currencycode") or "TRY"
+        seller = val(row, "merchant_name", "advertiser_name", "merchant", "seller", "store") or provider
         product = {
             "product_url": product_url,
             "name": name[:500],
-            "brand": val(row, "brand_name", "brand") or None,
-            "category": val(row, "merchant_product_category_path", "merchant_category", "category") or "Diğer",
+            "brand": val(row, "brand_name", "brand", "manufacturer") or None,
+            "category": val(row, "merchant_product_category_path", "merchant_category", "category", "category_name", "product_type") or "Diğer",
             "seller": seller[:200],
-            "source_host": parsed_product.hostname,
-            "image_url": val(row, "aw_image_url", "merchant_image_url", "image_url", "image") or None,
-            "description": val(row, "description", "desc")[:1000] or None,
+            "source_host": parsed.hostname,
+            "image_url": val(row, "aw_image_url", "merchant_image_url", "image_url", "image", "image_link") or None,
+            "description": val(row, "description", "desc", "product_description")[:1000] or None,
             "latest_price": price,
             "currency": currency[:8],
-            "availability": val(row, "stock_status", "availability") or None,
-            "status": "Awin authorized product feed",
+            "availability": val(row, "stock_status", "availability", "in_stock") or None,
+            "status": f"{provider} authorized product feed",
             "verified_manually": False,
             "checked_at": datetime.now(timezone.utc).isoformat(),
             "updated_at": datetime.now(timezone.utc).isoformat(),
@@ -202,8 +219,8 @@ def import_awin_feed(db, feed_url, limit=1000):
             if product_id and price is not None:
                 db.table("ds_price_observations").insert({
                     "product_id": product_id, "price": price, "currency": currency,
-                    "seller": seller, "source": "awin_product_feed",
-                    "verification_method": "awin_authorized_feed",
+                    "seller": seller, "source": f"{provider}_authorized_feed",
+                    "verification_method": "authorized_csv_feed",
                 }).execute()
             imported += 1
         except Exception as exc:
@@ -211,18 +228,37 @@ def import_awin_feed(db, feed_url, limit=1000):
             errors.append(f"{name[:70]}: {type(exc).__name__}: {str(exc)[:100]}")
     return imported, skipped, errors
 
+
+def configured_feeds():
+    """Each line is PROVIDER|HTTPS_FEED_URL; URLs must be feeds the publisher may use."""
+    feeds = []
+    for line in os.getenv("PRODUCT_FEED_URLS", "").splitlines():
+        line = line.strip()
+        if not line or line.startswith("#") or "|" not in line:
+            continue
+        provider, feed_url = line.split("|", 1)
+        if provider.strip() and feed_url.strip():
+            feeds.append((provider.strip().lower()[:40], feed_url.strip()))
+    legacy_awin = os.getenv("AWIN_FEED_URL", "").strip()
+    if legacy_awin:
+        feeds.append(("awin", legacy_awin))
+    return feeds
+
 def main():
     url = os.environ["SUPABASE_URL"].rstrip("/")
     key = os.environ["SUPABASE_KEY"]
     db = create_client(url, key)
-    feed_url = os.getenv("AWIN_FEED_URL", "").strip()
     feed_imported = feed_skipped = 0
     feed_errors = []
-    if feed_url:
+    for provider, feed_url in configured_feeds():
         try:
-            feed_imported, feed_skipped, feed_errors = import_awin_feed(db, feed_url)
+            imported, skipped_feed, errors_feed = import_product_feed(db, provider, feed_url)
+            feed_imported += imported
+            feed_skipped += skipped_feed
+            feed_errors.extend(errors_feed)
+            print(f"Feed {provider}: imported={imported}, skipped={skipped_feed}")
         except Exception as exc:
-            feed_errors.append(f"Awin feed: {type(exc).__name__}: {str(exc)[:160]}")
+            feed_errors.append(f"{provider} feed: {type(exc).__name__}: {str(exc)[:160]}")
 
     rows = (
         db.table("ds_products")
