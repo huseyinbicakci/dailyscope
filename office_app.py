@@ -359,7 +359,7 @@ with st.sidebar:
     st.markdown('<div class="ds-kicker">DAILY SCOPE</div>', unsafe_allow_html=True)
     st.title("AI Ofis")
     st.caption("SEE MORE. SPEND SMARTER.")
-    page = st.radio("ÇALIŞMA ALANI", ["Ofis Panosu", "Görev Merkezi", "Ürün Araştırma", "Karşılaştırma & İçerik", "Marka Havuzu", "Görev Günlüğü"])
+    page = st.radio("ÇALIŞMA ALANI", ["Ofis Panosu", "Görev Merkezi", "Ürün Araştırma", "Aday Havuzu", "Karşılaştırma & İçerik", "Marka Havuzu", "Görev Günlüğü"])
     st.divider()
     st.caption("İlk sürüm · İnsan onaylı çalışma")
     st.success("Yayınlama kapalı — kontrol sende")
