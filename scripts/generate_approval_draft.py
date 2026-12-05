@@ -112,3 +112,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+# Pipeline validation marker: scheduled/manual approval-only generation.
