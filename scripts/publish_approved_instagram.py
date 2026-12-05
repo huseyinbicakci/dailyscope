@@ -73,8 +73,8 @@ def main():
     row = rows[0]
     item_id = row["id"]
     urls = row.get("image_urls") or []
-    if not isinstance(urls, list) or not 2 <= len(urls) <= 10:
-        raise RuntimeError(f"Approved item {item_id} must have 2-10 public image URLs.")
+    if not isinstance(urls, list) or not 1 <= len(urls) <= 10:
+        raise RuntimeError(f"Approved item {item_id} must have 1-10 public image URLs.")
     if any(not isinstance(url, str) or not url.startswith("https://") for url in urls):
         raise RuntimeError(f"Approved item {item_id} contains a non-public image URL.")
 
@@ -92,39 +92,29 @@ def main():
         return
 
     try:
-        child_ids = []
-        for index, url in enumerate(urls, 1):
-            child = graph_post(
-                f"{ig_user_id}/media",
-                token,
-                {"image_url": url, "is_carousel_item": "true"},
-            )
-            child_id = child.get("id")
-            if not child_id:
-                raise RuntimeError(f"Meta did not return a carousel child ID for slide {index}.")
-            wait_until_ready(child_id, token)
-            child_ids.append(child_id)
-            print(f"CAROUSEL_CHILD_READY slide={index} id={child_id}")
+        if len(urls) == 1:
+            container = graph_post(f"{ig_user_id}/media", token, {"image_url": urls[0], "caption": row.get("caption") or ""})
+            creation_id = container.get("id")
+            if not creation_id:
+                raise RuntimeError("Meta did not return a single-image container ID.")
+            wait_until_ready(creation_id, token)
+        else:
+            child_ids = []
+            for index, url in enumerate(urls, 1):
+                child = graph_post(f"{ig_user_id}/media", token, {"image_url": url, "is_carousel_item": "true"})
+                child_id = child.get("id")
+                if not child_id:
+                    raise RuntimeError("Meta did not return carousel child ID for slide " + str(index) + ".")
+                wait_until_ready(child_id, token)
+                child_ids.append(child_id)
+                print(f"CAROUSEL_CHILD_READY slide={index} id={child_id}")
+            parent = graph_post(f"{ig_user_id}/media", token, {"media_type": "CAROUSEL", "caption": row.get("caption") or "", "children": ",".join(child_ids)})
+            creation_id = parent.get("id")
+            if not creation_id:
+                raise RuntimeError("Meta did not return a carousel container ID.")
+            wait_until_ready(creation_id, token)
 
-        parent = graph_post(
-            f"{ig_user_id}/media",
-            token,
-            {
-                "media_type": "CAROUSEL",
-                "caption": row.get("caption") or "",
-                "children": ",".join(child_ids),
-            },
-        )
-        creation_id = parent.get("id")
-        if not creation_id:
-            raise RuntimeError("Meta did not return a carousel container ID.")
-        wait_until_ready(creation_id, token)
-
-        published = graph_post(
-            f"{ig_user_id}/media_publish",
-            token,
-            {"creation_id": creation_id},
-        )
+        published = graph_post(f"{ig_user_id}/media_publish", token, {"creation_id": creation_id})
         media_id = published.get("id")
         if not media_id:
             raise RuntimeError("Meta publish response did not contain a media ID.")
