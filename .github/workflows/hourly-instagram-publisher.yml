@@ -38,6 +38,6 @@ jobs:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_KEY: ${{ secrets.SUPABASE_KEY }}
           INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
-          INSTAGRAM_USER_ID: ${{ secrets.INSTAGRAM_USER_ID }}
+          INSTAGRAM_USER_ID: ${{ secrets.INSTAGRAM_USER_ID || vars.INSTAGRAM_USER_ID || '17841411996389216' }}
           META_GRAPH_API_VERSION: ${{ vars.META_GRAPH_API_VERSION }}
         run: python scripts/publish_approved_instagram.py
