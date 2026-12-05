@@ -1,8 +1,6 @@
 name: Daily Scope Approval Drafts
 
 on:
-  push:
-    branches: [main]
   schedule:
     # 08:00, 13:00 and 18:00 Istanbul time (UTC+3)
     - cron: "0 5,10,15 * * *"
