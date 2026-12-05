@@ -322,3 +322,5 @@ def render_content_studio(db, news):
                         st.download_button("⬇️ Görseller + açıklama paketini indir",data=zip_pack(row),file_name="DailyScope_"+row["id"][:8]+".zip",mime="application/zip",key="zip_"+row["id"],use_container_width=True)
                     except Exception as e: st.warning("Paket indirilemedi: "+str(e))
     st.info("Bu sürüm Instagram'a otomatik gönderi atmaz. Onaylanan paket, Instagram'da senin paylaşman için hazır tutulur.")
+
+# Direct Meta carousel publishing is guarded by explicit editor approval.
