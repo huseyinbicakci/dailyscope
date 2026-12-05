@@ -245,7 +245,7 @@ with st.sidebar:
     st.markdown('<div class="ds-kicker">DAILY SCOPE</div>', unsafe_allow_html=True)
     st.title("Haber Merkezi")
     st.caption("BÜYÜK RESMİ GÖRÜN")
-    page = st.radio("WORKSPACE", ["Genel Bakış","Canlı Haberler","Trend Radarı","Editör Masası","Sistem Sağlığı"])
+    page = st.radio("WORKSPACE", ["Genel Bakış","Canlı Haberler","Trend Radarı","Editör Masası","İçerik Stüdyosu","Sistem Sağlığı"])
     if st.button("↻ Haberleri yenile", use_container_width=True):
         st.session_state.news_items, st.session_state.statuses = collect()
         st.session_state.last_refresh = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
@@ -382,6 +382,10 @@ elif page == "Editör Masası":
                 st.markdown(f"**{item['title']}**")
                 st.caption(f"{item['source']} · Puan {item['total_score']}")
                 st.markdown(f"[Orijinal kaynağı aç ↗]({item['url']})")
+
+elif page == "İçerik Stüdyosu":
+    from content_studio import render_content_studio
+    render_content_studio(db, items)
 
 elif page == "Sistem Sağlığı":
     st.subheader("Sistem sağlığı")
