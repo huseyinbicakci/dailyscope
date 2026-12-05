@@ -96,7 +96,12 @@ def publish(index):
         "caption": f"{title}\n\n{body}\n\n{takeaway}\n\nSee More. Spend Smarter.\n\n#DailyScope #AkıllıAlışveriş #AlışverişRehberi #FiyatKarşılaştırma",
         "access_token": TOKEN
     }, timeout=45)
-    r.raise_for_status()
+    if not r.ok:
+        try:
+            details = r.json()
+        except Exception:
+            details = r.text[:1500]
+        raise RuntimeError(f"Instagram media creation failed ({r.status_code}): {details}")
     creation_id = r.json()["id"]
     wait_ready(base, creation_id)
     r = requests.post(f"{base}/{IG_ID}/media_publish", data={"creation_id":creation_id, "access_token":TOKEN}, timeout=60)
