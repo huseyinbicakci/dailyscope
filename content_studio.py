@@ -194,39 +194,35 @@ def publish_instagram_carousel(row):
     if not token:
         raise RuntimeError("Add INSTAGRAM_ACCESS_TOKEN to Streamlit Secrets.")
     urls = row.get("image_urls") or []
-    if not isinstance(urls, list) or not 2 <= len(urls) <= 10:
-        raise RuntimeError("Instagram carousel requires 2-10 images.")
+    if not isinstance(urls, list) or not 1 <= len(urls) <= 10:
+        raise RuntimeError("Instagram post requires 1-10 images.")
     for index, url in enumerate(urls, 1):
         check = requests.get(url, timeout=30, stream=True)
         check.close()
         if check.status_code != 200:
             raise RuntimeError("Slide " + str(index) + " is not publicly reachable (HTTP " + str(check.status_code) + ").")
     base = "https://graph.facebook.com/" + version
-    children = []
-    for url in urls:
-        child = _meta_request(
-            "POST", base + "/" + ig_user_id + "/media",
-            data={"image_url": url, "is_carousel_item": "true", "access_token": token}
-        )
-        child_id = child.get("id")
-        if not child_id:
-            raise RuntimeError("Could not create an Instagram carousel slide container.")
-        children.append(child_id)
-    for child_id in children:
-        _wait_for_container(child_id, base, token)
-    parent = _meta_request(
-        "POST", base + "/" + ig_user_id + "/media",
-        data={
-            "media_type": "CAROUSEL",
-            "children": ",".join(children),
-            "caption": (row.get("caption") or "")[:2200],
-            "access_token": token
-        }
-    )
-    parent_id = parent.get("id")
-    if not parent_id:
-        raise RuntimeError("Could not create the Instagram carousel container.")
-    _wait_for_container(parent_id, base, token)
+    if len(urls) == 1:
+        container = _meta_request("POST", base + "/" + ig_user_id + "/media",
+            data={"image_url": urls[0], "caption": (row.get("caption") or "")[:2200], "access_token": token})
+        creation_id = container.get("id")
+        if not creation_id: raise RuntimeError("Could not create Instagram image container.")
+        _wait_for_container(creation_id, base, token)
+    else:
+        children = []
+        for url in urls:
+            child = _meta_request("POST", base + "/" + ig_user_id + "/media",
+                data={"image_url": url, "is_carousel_item": "true", "access_token": token})
+            child_id = child.get("id")
+            if not child_id: raise RuntimeError("Could not create an Instagram carousel slide container.")
+            children.append(child_id)
+        for child_id in children: _wait_for_container(child_id, base, token)
+        parent = _meta_request("POST", base + "/" + ig_user_id + "/media",
+            data={"media_type": "CAROUSEL", "children": ",".join(children),
+                  "caption": (row.get("caption") or "")[:2200], "access_token": token})
+        creation_id = parent.get("id")
+        if not creation_id: raise RuntimeError("Could not create the Instagram carousel container.")
+        _wait_for_container(creation_id, base, token)
     published = _meta_request(
         "POST", base + "/" + ig_user_id + "/media_publish",
         data={"creation_id": parent_id, "access_token": token}
