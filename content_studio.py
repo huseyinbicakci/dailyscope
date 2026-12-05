@@ -158,6 +158,89 @@ def zip_pack(row):
             r=requests.get(url,timeout=45); r.raise_for_status(); z.writestr("slide_"+str(n).zfill(2)+".jpg",r.content)
     out.seek(0); return out.getvalue()
 
+
+def _meta_request(method, url, **kwargs):
+    response = requests.request(method, url, timeout=60, **kwargs)
+    try:
+        payload = response.json()
+    except Exception:
+        payload = {"raw": response.text[:1000]}
+    if response.status_code >= 400 or (isinstance(payload, dict) and payload.get("error")):
+        error = payload.get("error", payload) if isinstance(payload, dict) else payload
+        raise RuntimeError("Meta Graph API: " + str(error)[:1200])
+    return payload
+
+
+def _wait_for_container(container_id, base, token, max_checks=18):
+    import time
+    for _ in range(max_checks):
+        state = _meta_request(
+            "GET", base + "/" + container_id,
+            params={"fields": "status_code,status", "access_token": token}
+        )
+        status = state.get("status_code")
+        if status == "FINISHED":
+            return
+        if status in ("ERROR", "EXPIRED"):
+            raise RuntimeError("Instagram media preparation failed: " + str(state))
+        time.sleep(5)
+    raise RuntimeError("Instagram media preparation timed out; nothing was published.")
+
+
+def publish_instagram_carousel(row):
+    token = secret("INSTAGRAM_ACCESS_TOKEN")
+    ig_user_id = secret("INSTAGRAM_USER_ID") or "17841411996389216"
+    version = secret("META_GRAPH_API_VERSION") or "v25.0"
+    if not token:
+        raise RuntimeError("Add INSTAGRAM_ACCESS_TOKEN to Streamlit Secrets.")
+    urls = row.get("image_urls") or []
+    if not isinstance(urls, list) or not 2 <= len(urls) <= 10:
+        raise RuntimeError("Instagram carousel requires 2-10 images.")
+    for index, url in enumerate(urls, 1):
+        check = requests.get(url, timeout=30, stream=True)
+        check.close()
+        if check.status_code != 200:
+            raise RuntimeError("Slide " + str(index) + " is not publicly reachable (HTTP " + str(check.status_code) + ").")
+    base = "https://graph.facebook.com/" + version
+    children = []
+    for url in urls:
+        child = _meta_request(
+            "POST", base + "/" + ig_user_id + "/media",
+            data={"image_url": url, "is_carousel_item": "true", "access_token": token}
+        )
+        child_id = child.get("id")
+        if not child_id:
+            raise RuntimeError("Could not create an Instagram carousel slide container.")
+        children.append(child_id)
+    for child_id in children:
+        _wait_for_container(child_id, base, token)
+    parent = _meta_request(
+        "POST", base + "/" + ig_user_id + "/media",
+        data={
+            "media_type": "CAROUSEL",
+            "children": ",".join(children),
+            "caption": (row.get("caption") or "")[:2200],
+            "access_token": token
+        }
+    )
+    parent_id = parent.get("id")
+    if not parent_id:
+        raise RuntimeError("Could not create the Instagram carousel container.")
+    _wait_for_container(parent_id, base, token)
+    published = _meta_request(
+        "POST", base + "/" + ig_user_id + "/media_publish",
+        data={"creation_id": parent_id, "access_token": token}
+    )
+    media_id = published.get("id")
+    if not media_id:
+        raise RuntimeError("Meta did not return a published media ID.")
+    details = _meta_request(
+        "GET", base + "/" + media_id,
+        params={"fields": "id,permalink", "access_token": token}
+    )
+    return {"id": media_id, "permalink": details.get("permalink", "")}
+
+
 def render_content_studio(db, news):
     st.subheader("İçerik Stüdyosu")
     st.caption("Haber seç → AI taslak ve 5 görsel üretir → sen inceler ve onaylarsın. Otomatik yayınlama kapalıdır.")
@@ -176,8 +259,8 @@ def render_content_studio(db, news):
                 st.success("Taslak onay kuyruğuna eklendi: "+item_id); st.rerun()
             except Exception as e: st.error("Taslak üretilemedi: "+type(e).__name__+": "+str(e))
     st.divider()
-    tabs=st.tabs(["Onay bekleyenler","Onaylananlar","Reddedilenler"])
-    for tab,status in zip(tabs,["PENDING_APPROVAL","APPROVED","REJECTED"]):
+    tabs=st.tabs(["Onay bekleyenler","Yayınlananlar","Yayınlama hataları","Reddedilenler"])
+    for tab,status in zip(tabs,["PENDING_APPROVAL","PUBLISHED","PUBLICATION_FAILED","REJECTED"]):
         with tab:
             try: rows=db.table(TABLE).select("*").eq("status",status).order("created_at",desc=True).limit(30).execute().data or []
             except Exception as e: st.error("Kuyruk okunamadı: "+str(e)+". Supabase SQL kurulumunu yap."); rows=[]
@@ -194,17 +277,47 @@ def render_content_studio(db, news):
                     if status=="PENDING_APPROVAL":
                         note=st.text_input("Editör notu",key="note_"+row["id"])
                         left,right=st.columns(2)
-                        if left.button("✓ Onayla",key="yes_"+row["id"],use_container_width=True):
+                        if left.button("✓ Onayla ve Instagram'da yayınla",key="yes_"+row["id"],use_container_width=True):
                             try:
-                                db.table(TABLE).update({"status":"APPROVED","human_approval":True,"approved_at":datetime.now(timezone.utc).isoformat(),"editor_note":note or row.get("editor_note","")}).eq("id",row["id"]).eq("status","PENDING_APPROVAL").execute()
-                                st.success("İçerik senin onayınla onaylandı."); st.rerun()
-                            except Exception as e: st.error("Onay kaydedilemedi: "+str(e))
+                                claimed=db.table(TABLE).update({
+                                    "status":"PUBLISHING","human_approval":True,
+                                    "approved_at":datetime.now(timezone.utc).isoformat(),
+                                    "editor_note":note or row.get("editor_note","")
+                                }).eq("id",row["id"]).eq("status","PENDING_APPROVAL").execute()
+                                if not claimed.data:
+                                    raise RuntimeError("Taslak başka bir işlem tarafından alınmış veya artık onay beklemiyor.")
+                                result=publish_instagram_carousel(row)
+                                db.table(TABLE).update({
+                                    "status":"PUBLISHED","instagram_media_id":result["id"],
+                                    "instagram_permalink":result.get("permalink",""),
+                                    "published_at":datetime.now(timezone.utc).isoformat(),
+                                    "publication_error":None
+                                }).eq("id",row["id"]).eq("status","PUBLISHING").execute()
+                                if result.get("permalink"):
+                                    st.success("Instagram'da yayınlandı: "+result["permalink"])
+                                else:
+                                    st.success("Instagram yayını tamamlandı. Medya ID: "+result["id"])
+                                st.rerun()
+                            except Exception as e:
+                                try:
+                                    db.table(TABLE).update({
+                                        "status":"PUBLICATION_FAILED",
+                                        "publication_error":(type(e).__name__+": "+str(e))[:2000]
+                                    }).eq("id",row["id"]).eq("status","PUBLISHING").execute()
+                                except Exception:
+                                    pass
+                                st.error("Yayınlama tamamlanamadı. Yinelenen paylaşımı önlemek için otomatik tekrar yapılmadı. Hata: "+type(e).__name__+": "+str(e))
                         if right.button("✕ Reddet",key="no_"+row["id"],use_container_width=True):
                             try:
                                 db.table(TABLE).update({"status":"REJECTED","human_approval":False,"rejected_at":datetime.now(timezone.utc).isoformat(),"editor_note":note or row.get("editor_note","")}).eq("id",row["id"]).eq("status","PENDING_APPROVAL").execute()
                                 st.rerun()
                             except Exception as e: st.error("Ret kaydedilemedi: "+str(e))
-                    else: st.caption("Durum: "+status)
+                    else:
+                        st.caption("Durum: "+status)
+                        if status=="PUBLISHED" and row.get("instagram_permalink"):
+                            st.markdown("[Instagram gönderisini aç ↗]("+row["instagram_permalink"]+")")
+                        if status=="PUBLICATION_FAILED" and row.get("publication_error"):
+                            st.error(row["publication_error"])
                     try:
                         st.download_button("⬇️ Görseller + açıklama paketini indir",data=zip_pack(row),file_name="DailyScope_"+row["id"][:8]+".zip",mime="application/zip",key="zip_"+row["id"],use_container_width=True)
                     except Exception as e: st.warning("Paket indirilemedi: "+str(e))
