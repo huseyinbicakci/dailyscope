@@ -631,7 +631,7 @@ elif page == "Yayın Merkezi":
         options = {f"{p.get('brand') or ''} · {p.get('name')} · {p.get('price')} TL": p for p in eligible}
         chosen_labels = st.multiselect("Carousel ürünleri (2–10)", list(options.keys()), default=list(options.keys())[:min(5, len(options))])
         chosen = [options[label] for label in chosen_labels]
-        default_caption = "🔎 Daily Scope ürün radarı\\n\\nSenin için araştırdık, fiyatları kontrol ettik. Fiyatlar değişebilir; satın almadan önce mağaza sayfasını kontrol et.\\n\\nSee More. Spend Smarter.\\n\\n#DailyScope #ÜrünKeşfi #FiyatKarşılaştırma"
+        default_caption = "🔎 Daily Scope ürün radarı\n\nSenin için araştırdık, fiyatları kontrol ettik. Fiyatlar değişebilir; satın almadan önce mağaza sayfasını kontrol et.\n\nSee More. Spend Smarter.\n\n#DailyScope #ÜrünKeşfi #FiyatKarşılaştırma"
         caption = st.text_area("Gönderi açıklaması", value=default_caption, height=150)
         if st.button("Paylaşım görsellerini hazırla", type="primary", disabled=(len(chosen) < 2 or len(chosen) > 10)):
             st.session_state["ds_manual_share_images"] = [
