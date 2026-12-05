@@ -1,10 +1,6 @@
 name: Daily Scope Approval Drafts
 
 on:
-  push:
-    paths:
-      - 'content_studio.py'
-      - '.github/workflows/approval-drafts.yml'
   schedule:
     # Every hour, Istanbul local time (UTC+3)
     - cron: "0 * * * *"
