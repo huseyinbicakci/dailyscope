@@ -29,7 +29,7 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
       - name: Validate Python syntax
-        run: python -m py_compile agents/research_runner.py
+        run: python -m py_compile agents/research_runner.py app.py content_studio.py office_app.py
       - name: Run Research Agent
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
