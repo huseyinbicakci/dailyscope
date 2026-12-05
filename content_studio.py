@@ -241,11 +241,79 @@ def publish_instagram_carousel(row):
     return {"id": media_id, "permalink": details.get("permalink", "")}
 
 
+def make_quote_image(quote, category):
+    im = Image.new("RGB", (1080, 1350), (16, 20, 29))
+    d = ImageDraw.Draw(im)
+    try:
+        regular = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 54)
+        bold = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 28)
+        small = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 24)
+    except Exception:
+        regular = bold = small = ImageFont.load_default()
+    d.rectangle((44,44,1036,1306), outline=(183,125,96), width=3)
+    d.text((92,92), "DAILY SCOPE  /  " + category.upper(), font=bold, fill=(225,177,139))
+    words, lines, line = quote.split(), [], ""
+    for word in words:
+        test = (line + " " + word).strip()
+        if d.textbbox((0,0), test, font=regular)[2] <= 850:
+            line = test
+        else:
+            if line: lines.append(line)
+            line = word
+    if line: lines.append(line)
+    total_h = len(lines) * 78
+    y = max(350, (1350-total_h)//2)
+    for part in lines:
+        d.text((110,y), part, font=regular, fill=(250,247,240))
+        y += 78
+    d.rounded_rectangle((110,y+28,260,y+38), radius=5, fill=(225,145,105))
+    d.text((92,1165), "SEE MORE. FEEL MORE.", font=bold, fill=(225,177,139))
+    d.text((92,1215), "@dailyscope.world", font=small, fill=(190,194,202))
+    out=io.BytesIO(); im.save(out,"JPEG",quality=94,optimize=True); return out.getvalue()
+
+
+def save_quote_draft(db, quote, category, caption):
+    item_id = str(uuid.uuid4())
+    path = "quotes/" + item_id + "/post.jpg"
+    try: db.storage.create_bucket(BUCKET, options={"public": True})
+    except Exception: pass
+    db.storage.from_(BUCKET).upload(path, make_quote_image(quote, category),
+        file_options={"content-type":"image/jpeg","upsert":"true"})
+    public = db.storage.from_(BUCKET).get_public_url(path)
+    if isinstance(public, dict):
+        public = public.get("publicUrl") or public.get("publicURL") or public.get("public_url")
+    if not public: raise RuntimeError("Quote görseli için public URL alınamadı.")
+    row = {
+        "id": item_id, "headline": quote[:180], "category": "QUOTE_" + category.upper(),
+        "source_name": "Daily Scope Original", "source_url": None,
+        "source_summary": quote, "caption": caption,
+        "slides": [{"title": category, "text": quote}], "image_urls": [str(public)],
+        "editor_note": "Özgün söz; insan editör onayı bekliyor.",
+        "status": "PENDING_APPROVAL", "human_approval": False,
+        "ai_model": "DailyScope Quote Studio", "created_at": datetime.now(timezone.utc).isoformat()
+    }
+    db.table(TABLE).insert(row).execute()
+    return item_id
+
+
 def render_content_studio(db, news):
     st.subheader("İçerik Stüdyosu")
-    st.caption("Haber seç → AI taslak ve 5 görsel üretir → sen inceler ve onaylarsın. Otomatik yayınlama kapalıdır.")
+    st.caption("Söz / sokak kültürü veya haber içeriği hazırla; önizle ve insan onayına gönder.")
     if db is None: st.error("Supabase bağlantısı yok."); return
-    if not news: st.info("Önce haberleri yenile."); return
+    with st.expander("✦ Yeni Daily Scope sözü hazırla", expanded=True):
+        quote_categories = ["Duvar yazısı", "Araba arkası", "Rakı masası", "Kahve önü", "Tabela", "Estetik kare"]
+        category = st.selectbox("Görsel konsepti", quote_categories, key="quote_category")
+        quote = st.text_area("Özgün söz", value="Herkes bir yere yetişiyor da, kendine geç kalan çok.", max_chars=180, key="quote_text")
+        quote_caption = st.text_area("Gönderi açıklaması", value="Herkese yetişirken kendini unutma. 🖤\n\nBazen biraz yavaşlamak da ilerlemektir.\n\n#DailyScope #SokakKültürü #GününSözü", key="quote_caption")
+        if st.button("✦ Görseli oluştur ve onaya gönder", type="primary", key="save_quote"):
+            try:
+                with st.spinner("Görsel hazırlanıyor ve onay kuyruğuna kaydediliyor..."):
+                    item_id = save_quote_draft(db, quote.strip(), category, quote_caption)
+                st.success("Söz görseli onay kuyruğuna eklendi: " + item_id)
+                st.rerun()
+            except Exception as exc:
+                st.error("Söz taslağı oluşturulamadı: " + type(exc).__name__ + ": " + str(exc))
+    if not news: st.info("Haber kaynağı şu an boş; söz stüdyosu kullanılabilir.")
     with st.expander("Yeni içerik hazırla",expanded=True):
         candidates=news[:40]
         ix=st.selectbox("Kaynak haber",range(len(candidates)),format_func=lambda i:str(candidates[i].get("category",""))+" · "+str(candidates[i].get("source",""))+" · "+str(candidates[i].get("title","")))
