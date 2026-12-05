@@ -1,0 +1,43 @@
+name: Daily Scope Hourly Instagram Publisher
+
+on:
+  schedule:
+    # Every hour, at minute 00 (Istanbul local time is UTC+3)
+    - cron: "0 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: dailyscope-instagram-publisher
+  cancel-in-progress: false
+
+jobs:
+  publish-approved-post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Validate publisher
+        run: python -m py_compile scripts/publish_approved_instagram.py
+
+      - name: Publish one human-approved carousel
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_KEY: ${{ secrets.SUPABASE_KEY }}
+          INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
+          INSTAGRAM_USER_ID: ${{ secrets.INSTAGRAM_USER_ID }}
+          META_GRAPH_API_VERSION: ${{ vars.META_GRAPH_API_VERSION }}
+        run: python scripts/publish_approved_instagram.py
