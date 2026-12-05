@@ -67,8 +67,6 @@ def ai_draft(article):
     raw=result.get("response") or ""
     if not raw and result.get("choices"): raw=result["choices"][0].get("message",{}).get("content","")
     raw=str(raw).strip()
-    if raw.startswith(""):
-        pass
     a,b=raw.find("{"),raw.rfind("}")
     if a<0 or b<=a: raise RuntimeError("AI JSON yanıtı okunamadı: "+raw[:400])
     draft=json.loads(raw[a:b+1])
