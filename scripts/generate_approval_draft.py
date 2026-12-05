@@ -1,11 +1,16 @@
 import os
 import re
 import hashlib
+import sys
+from pathlib import Path
 from datetime import datetime, timezone
 from email.utils import parsedate_to_datetime
 
 import feedparser
 from supabase import create_client
+
+# Make the repository root importable when this file is run as a script.
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from content_studio import ai_draft, save_draft
 
