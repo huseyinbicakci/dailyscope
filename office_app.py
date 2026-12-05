@@ -1,5 +1,6 @@
 import json
 import io
+import zipfile
 import textwrap
 import time
 from PIL import Image, ImageDraw, ImageFont
@@ -110,91 +111,36 @@ def make_social_slide(product, index, total):
     image.save(output, format="JPEG", quality=92, optimize=True)
     return output.getvalue()
 
-def instagram_publish_carousel(client, products, caption):
-    token = str(st.secrets.get("INSTAGRAM_ACCESS_TOKEN", "")).strip()
-    ig_user_id = str(st.secrets.get("INSTAGRAM_USER_ID", "17841411996389216")).strip()
-    graph_version = str(st.secrets.get("META_GRAPH_VERSION", "v24.0")).strip()
-    if not token:
-        return False, "Instagram bağlantısı hazır değil. Streamlit Secrets içine INSTAGRAM_ACCESS_TOKEN eklenmeli."
-    if not ig_user_id:
-        return False, "INSTAGRAM_USER_ID tanımlı değil."
+def build_instagram_package(products, caption):
+    """Create an Instagram-ready carousel ZIP without calling Meta or any publisher API."""
     if len(products) < 2 or len(products) > 10:
-        return False, "Carousel için 2–10 ürün gerekir."
-    bucket = "ds-social-media"
-    try:
-        try:
-            client.storage.create_bucket(bucket, options={"public": True})
-        except Exception:
-            pass
-        public_urls = []
-        stamp = datetime.now(timezone.utc).strftime("%Y%m%d%H%M%S")
+        raise ValueError("Carousel için 2–10 ürün gerekir.")
+    output = io.BytesIO()
+    manifest = {
+        "account": "@dailyscope.world",
+        "created_at_utc": datetime.now(timezone.utc).isoformat(),
+        "publication_method": "manual_upload",
+        "caption": caption,
+        "slides": [],
+    }
+    with zipfile.ZipFile(output, "w", compression=zipfile.ZIP_DEFLATED) as archive:
         for index, product in enumerate(products):
             image_bytes = make_social_slide(product, index, len(products))
-            path = f"instagram/{stamp}/slide-{index+1}.jpg"
-            client.storage.from_(bucket).upload(
-                path, image_bytes,
-                file_options={"content-type": "image/jpeg", "upsert": "true"}
-            )
-            public = client.storage.from_(bucket).get_public_url(path)
-            if isinstance(public, dict):
-                public = public.get("publicUrl") or public.get("publicURL") or public.get("public_url")
-            if not public or not str(public).startswith("https://"):
-                raise RuntimeError("Supabase Storage public URL alınamadı.")
-            public_urls.append(str(public))
-        base = f"https://graph.facebook.com/{graph_version}"
-        def wait_until_ready(container_id):
-            for _ in range(30):
-                check = requests.get(
-                    f"{base}/{container_id}",
-                    params={"fields": "status_code,status", "access_token": token},
-                    timeout=20,
-                )
-                check.raise_for_status()
-                state = check.json().get("status_code")
-                if state == "FINISHED":
-                    return
-                if state == "ERROR":
-                    raise RuntimeError(f"Instagram media processing failed: {check.text[:400]}")
-                time.sleep(2)
-            raise TimeoutError("Instagram media processing timed out.")
+            filename = f"slide-{index+1:02d}.jpg"
+            archive.writestr(filename, image_bytes)
+            manifest["slides"].append({
+                "file": filename,
+                "product": product.get("name", ""),
+                "price": product.get("price", ""),
+                "currency": product.get("currency", "TRY"),
+                "source": product.get("source", ""),
+                "product_url": product.get("url", ""),
+            })
+        archive.writestr("caption.txt", caption.strip() + "\n")
+        archive.writestr("manifest.json", json.dumps(manifest, ensure_ascii=False, indent=2))
+    output.seek(0)
+    return output.getvalue()
 
-        child_ids = []
-        for image_url in public_urls:
-            response = requests.post(
-                f"{base}/{ig_user_id}/media",
-                data={"image_url": image_url, "is_carousel_item": "true", "access_token": token},
-                timeout=45,
-            )
-            response.raise_for_status()
-            child_id = response.json()["id"]
-            wait_until_ready(child_id)
-            child_ids.append(child_id)
-        parent = requests.post(
-            f"{base}/{ig_user_id}/media",
-            data={"media_type": "CAROUSEL", "children": ",".join(child_ids),
-                  "caption": caption[:2200], "access_token": token},
-            timeout=45,
-        )
-        parent.raise_for_status()
-        creation_id = parent.json()["id"]
-        wait_until_ready(creation_id)
-        published = requests.post(
-            f"{base}/{ig_user_id}/media_publish",
-            data={"creation_id": creation_id, "access_token": token},
-            timeout=60,
-        )
-        published.raise_for_status()
-        media_id = published.json()["id"]
-        return True, f"Instagram gönderisi yayınlandı. Media ID: {media_id}"
-    except requests.HTTPError as exc:
-        detail = ""
-        try:
-            detail = exc.response.text[:800]
-        except Exception:
-            pass
-        return False, f"Instagram Graph API hatası: {detail or str(exc)}"
-    except Exception as exc:
-        return False, f"Yayınlama hatası: {type(exc).__name__}: {str(exc)[:500]}"
 
 
 def db_save_product(client, item):
@@ -498,7 +444,7 @@ with st.sidebar:
     page = st.radio("ÇALIŞMA ALANI", ["Ofis Panosu", "Görev Merkezi", "Ürün Araştırma", "Aday Havuzu", "Karşılaştırma & İçerik", "Yayın Merkezi", "Marka Havuzu", "Görev Günlüğü"])
     st.divider()
     st.caption("Daily Scope AI Office · Araştırma, içerik ve yayın yönetimi")
-    st.success("Instagram yayın altyapısı hazır olduğunda Yayın Merkezi üzerinden paylaşım yapılabilir.")
+    st.info("Instagram otomatik yayınlama kapalı. Yayın Merkezi içerik paketini hazırlar; paylaşım Instagram uygulamasından manuel yapılır.")
 
 st.markdown('<div class="ds-kicker">AI RESEARCH & MEDIA OFFICE</div>', unsafe_allow_html=True)
 st.title("Daily Scope")
@@ -707,16 +653,11 @@ elif page == "Karşılaştırma & İçerik":
 
 elif page == "Yayın Merkezi":
     st.subheader("Instagram yayın merkezi")
-    st.caption("Daily Scope için özgün tasarlanmış ürün carousel görsellerini Instagram Graph API üzerinden yayınlar.")
-    token_ready = bool(str(st.secrets.get("INSTAGRAM_ACCESS_TOKEN", "")).strip())
-    ig_id = str(st.secrets.get("INSTAGRAM_USER_ID", "17841411996389216"))
+    st.caption("Meta Graph API ve üçüncü taraf yayınlama servisleri kullanılmaz. Daily Scope carousel paketini hazırlar; son paylaşımı Instagram uygulamasından sen yaparsın.")
     c1, c2 = st.columns(2)
     c1.metric("Instagram hesabı", "@dailyscope.world")
-    c2.metric("API bağlantısı", "Bağlı" if token_ready else "Token gerekli")
-    if not token_ready:
-        st.warning("Tek eksik bağlantı: Instagram erişim token'ı. Token değerini sohbete veya GitHub'a yazma. Streamlit Cloud → App settings → Secrets alanına şu satırları güvenli biçimde ekle:")
-        st.code('INSTAGRAM_ACCESS_TOKEN = "META_LONG_LIVED_ACCESS_TOKEN"\nINSTAGRAM_USER_ID = "17841411996389216"\nMETA_GRAPH_VERSION = "v24.0"', language="toml")
-        st.caption("Meta uygulamasında instagram_basic ve instagram_content_publish izinleri bulunan, süresi geçmemiş uzun ömürlü token kullanılmalı.")
+    c2.metric("Otomatik yayın", "Kapalı")
+    st.info("Meta erişimi devre dışı bırakıldı. Bu nedenle uygulama Instagram'a doğrudan gönderi atmaz ve erişim tokenı istemez.")
     eligible = [p for p in products if p.get("url", "").startswith("https://") and p.get("price") and p.get("currency") == "TRY"]
     if len(eligible) < 2:
         st.info("Carousel için en az iki fiyatlı ve ürün bağlantılı kayıt gerekli.")
@@ -726,14 +667,27 @@ elif page == "Yayın Merkezi":
         chosen = [options[label] for label in chosen_labels]
         default_caption = "🔎 Daily Scope ürün radarı\n\nSenin için araştırdık, fiyatları kontrol ettik. Fiyatlar değişebilir; satın almadan önce mağaza sayfasını kontrol et.\n\nSee More. Spend Smarter.\n\n#DailyScope #ÜrünKeşfi #FiyatKarşılaştırma"
         caption = st.text_area("Gönderi açıklaması", value=default_caption, height=150)
-        if st.button("Instagram'da şimdi yayınla", type="primary", disabled=(not token_ready or len(chosen) < 2 or len(chosen) > 10)):
-            ok, message = instagram_publish_carousel(db, chosen, caption)
-            if ok:
-                st.success(message)
-                db_log_activity(db, "Publisher Agent", "Instagram carousel yayınlandı", message)
-            else:
-                st.error(message)
-                db_log_activity(db, "Publisher Agent", "Instagram yayınlama hatası", message)
+        if st.button("✓ Onayla ve paylaşım paketini hazırla", type="primary", disabled=(len(chosen) < 2 or len(chosen) > 10)):
+            try:
+                package = build_instagram_package(chosen, caption)
+                st.session_state["ds_instagram_package"] = package
+                st.session_state["ds_instagram_caption"] = caption
+                st.session_state["ds_instagram_count"] = len(chosen)
+                db_log_activity(db, "Publisher Agent", "Instagram paketi hazırlandı", f"{len(chosen)} slayt · Manuel paylaşım")
+                st.success("Paket hazır. ZIP dosyasını indirip Instagram uygulamasından carousel olarak paylaşabilirsin.")
+            except Exception as exc:
+                st.error(f"Paket oluşturulamadı: {type(exc).__name__}: {exc}")
+        if st.session_state.get("ds_instagram_package"):
+            st.download_button(
+                "⬇ Instagram carousel ZIP dosyasını indir",
+                data=st.session_state["ds_instagram_package"],
+                file_name=f"dailyscope-instagram-{datetime.now(timezone.utc).strftime('%Y%m%d-%H%M')}.zip",
+                mime="application/zip",
+                type="primary",
+            )
+            st.text_area("Kopyalanacak gönderi açıklaması", value=st.session_state.get("ds_instagram_caption", ""), height=130)
+            st.caption(f"Paket içeriği: {st.session_state.get('ds_instagram_count', 0)} adet 1080×1350 JPG slayt, caption.txt ve manifest.json.")
+            st.markdown("**Instagram'da paylaşım:** ZIP dosyasını aç → görselleri sırayla seç → gönderi açıklamasını kopyala → paylaş.")
 
 elif page == "Marka Havuzu":
     st.subheader("İzlenecek marka havuzu")
