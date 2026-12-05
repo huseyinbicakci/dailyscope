@@ -5,8 +5,8 @@ import requests
 from supabase import create_client
 
 TOKEN = os.environ["INSTAGRAM_ACCESS_TOKEN"].strip()
-IG_ID = os.environ.get("INSTAGRAM_USER_ID", "17841411996389216").strip()
-VERSION = os.environ.get("META_GRAPH_VERSION", "v24.0").strip()
+IG_ID = os.environ.get("INSTAGRAM_USER_ID", "").strip() or "17841411996389216"
+VERSION = os.environ.get("META_GRAPH_VERSION", "").strip() or "v24.0"
 SUPABASE_URL = os.environ["SUPABASE_URL"].strip()
 SUPABASE_KEY = os.environ["SUPABASE_KEY"].strip()
 BUCKET = "ds-social-media"
