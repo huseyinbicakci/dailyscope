@@ -283,7 +283,7 @@ def render_content_studio(db, news):
                                     "status":"PUBLISHING","human_approval":True,
                                     "approved_at":datetime.now(timezone.utc).isoformat(),
                                     "editor_note":note or row.get("editor_note","")
-                                }).eq("id",row["id"]).eq("status","PENDING_APPROVAL").execute()
+                                }).eq("id",row["id"]).eq("status","PENDING_APPROVAL").select("id,status").execute()
                                 if not claimed.data:
                                     raise RuntimeError("Taslak başka bir işlem tarafından alınmış veya artık onay beklemiyor.")
                                 result=publish_instagram_carousel(row)
