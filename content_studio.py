@@ -1,4 +1,5 @@
 import io, json, os, uuid, zipfile
+from json_repair import repair_json
 from datetime import datetime, timezone
 import requests
 import streamlit as st
@@ -69,7 +70,14 @@ def ai_draft(article):
     raw=str(raw).strip()
     a,b=raw.find("{"),raw.rfind("}")
     if a<0 or b<=a: raise RuntimeError("AI JSON yanıtı okunamadı: "+raw[:400])
-    draft=json.loads(raw[a:b+1])
+    candidate=raw[a:b+1]
+    try:
+        draft=json.loads(candidate)
+    except json.JSONDecodeError:
+        # Repair common almost-JSON output from the language model.
+        draft=repair_json(candidate, return_objects=True)
+    if not isinstance(draft,dict):
+        raise RuntimeError("AI yanıtı JSON nesnesine dönüştürülemedi: "+raw[:500])
     if not isinstance(draft.get("slides"),list) or len(draft["slides"])!=5: raise RuntimeError("AI tam olarak 5 slayt üretmedi.")
     for slide in draft["slides"]:
         if not slide.get("title") or not slide.get("text"): raise RuntimeError("Eksik slayt metni.")
