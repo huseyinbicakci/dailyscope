@@ -52,39 +52,82 @@ def make_slide(slide, n, category):
 def ai_draft(article):
     token, account = secret("CLOUDFLARE_API_TOKEN"), secret("CLOUDFLARE_ACCOUNT_ID")
     if not token or not account:
-        raise RuntimeError("Streamlit Secrets içine CLOUDFLARE_API_TOKEN ve CLOUDFLARE_ACCOUNT_ID eklenmeli.")
-    endpoint="https://api.cloudflare.com/client/v4/accounts/"+account+"/ai/run/"+MODEL
-    prompt=("Create an English five-slide Instagram news carousel. Use ONLY facts in source; invent no facts, figures, quotes or context. "
-      "Slide 1 hook, slides 2-4 verified details, slide 5 cautious takeaway. Each slide title concise, text 25-45 words. "
-      "Return JSON only: "+'{"headline":"...","caption":"...","slides":[{"title":"...","text":"..."}],"editor_note":"..."}'
-      +". Exactly five slides. Source: "+str(article.get("source",""))+". Category: "+str(article.get("category","WORLD"))
-      +". Headline: "+str(article.get("title",""))+". Date: "+str(article.get("published_at",""))
-      +". URL: "+str(article.get("url",""))+". Source summary: "+str(article.get("summary","")))
-    r=requests.post(endpoint,headers={"Authorization":"Bearer "+token,"Content-Type":"application/json"},
-      json={"messages":[{"role":"system","content":"Strict fact-checking news editor. Return valid JSON only."},{"role":"user","content":prompt}],
-      "max_tokens":1800,"temperature":0.2},timeout=120)
-    r.raise_for_status()
-    result=r.json().get("result") or {}
-    raw=result.get("response") or ""
-    if not raw and result.get("choices"): raw=result["choices"][0].get("message",{}).get("content","")
-    raw=str(raw).strip()
-    a,b=raw.find("{"),raw.rfind("}")
-    if a<0 or b<=a: raise RuntimeError("AI JSON yanıtı okunamadı: "+raw[:400])
-    candidate=raw[a:b+1]
-    try:
-        draft=json.loads(candidate)
-    except json.JSONDecodeError:
-        # Repair common almost-JSON output from the language model.
-        draft=repair_json(candidate, return_objects=True)
-    if not isinstance(draft,dict):
-        raise RuntimeError("AI yanıtı JSON nesnesine dönüştürülemedi: "+raw[:500])
-    if not isinstance(draft.get("slides"),list) or len(draft["slides"])!=5: raise RuntimeError("AI tam olarak 5 slayt üretmedi.")
-    for slide in draft["slides"]:
-        if not slide.get("title") or not slide.get("text"): raise RuntimeError("Eksik slayt metni.")
-    draft["headline"]=draft.get("headline") or article.get("title","")
-    draft["caption"]=draft.get("caption") or ""
-    draft["editor_note"]=draft.get("editor_note") or ""
-    return draft
+        raise RuntimeError("GitHub Actions secrets CLOUDFLARE_API_TOKEN / CLOUDFLARE_ACCOUNT_ID missing.")
+    endpoint = "https://api.cloudflare.com/client/v4/accounts/" + account + "/ai/run/" + MODEL
+    source = (
+        "SOURCE: " + str(article.get("source", "")) +
+        "\nCATEGORY: " + str(article.get("category", "WORLD")) +
+        "\nHEADLINE: " + str(article.get("title", "")) +
+        "\nDATE: " + str(article.get("published_at", "")) +
+        "\nURL: " + str(article.get("url", "")) +
+        "\nSOURCE SUMMARY: " + str(article.get("summary", ""))
+    )
+    system = (
+        "You are a strict fact-checking news editor. Output one valid JSON object only. "
+        "Never use markdown fences. Never invent facts. The slides array MUST contain exactly "
+        "five objects. Each object must have non-empty string fields title and text."
+    )
+    user_prompt = (
+        "Create an English Instagram news carousel based ONLY on the source below. "
+        "Return exactly this JSON schema: "
+        '{"headline":"string","caption":"string","slides":['
+        '{"title":"string","text":"string"},'
+        '{"title":"string","text":"string"},'
+        '{"title":"string","text":"string"},'
+        '{"title":"string","text":"string"},'
+        '{"title":"string","text":"string"}],"editor_note":"string"}. '
+        "There must be exactly FIVE slide objects, not one and not a summary. "
+        "Slide 1: hook. Slides 2-4: distinct verified details. Slide 5: cautious takeaway. "
+        "Each slide text should be 25-45 words.\n\n" + source
+    )
+    last_problem = "no response"
+    for attempt in range(1, 4):
+        prompt = user_prompt
+        if attempt > 1:
+            prompt += (
+                "\n\nCORRECTION REQUIRED: Your previous answer did not contain exactly five valid slides. "
+                "Regenerate the COMPLETE JSON object. Count the five slide objects before responding. "
+                "Do not return an explanation or fewer than five slides.\nPrevious output:\n" + raw[:5000]
+            )
+        response = requests.post(
+            endpoint,
+            headers={"Authorization": "Bearer " + token, "Content-Type": "application/json"},
+            json={"messages": [
+                {"role": "system", "content": system},
+                {"role": "user", "content": prompt}
+            ], "max_tokens": 2600, "temperature": 0.1},
+            timeout=120
+        )
+        response.raise_for_status()
+        result = response.json().get("result") or {}
+        raw = result.get("response") or ""
+        if not raw and result.get("choices"):
+            raw = result["choices"][0].get("message", {}).get("content", "")
+        raw = str(raw).strip()
+        a, b = raw.find("{"), raw.rfind("}")
+        if a < 0 or b <= a:
+            last_problem = "AI response did not contain a JSON object"
+            continue
+        candidate = raw[a:b+1]
+        try:
+            draft = json.loads(candidate)
+        except json.JSONDecodeError:
+            draft = repair_json(candidate, return_objects=True)
+        if not isinstance(draft, dict):
+            last_problem = "AI response could not be repaired to a JSON object"
+            continue
+        slides = draft.get("slides")
+        if not isinstance(slides, list) or len(slides) != 5:
+            last_problem = "AI returned " + str(len(slides) if isinstance(slides, list) else 0) + " slides; expected 5"
+            continue
+        if any(not isinstance(slide, dict) or not slide.get("title") or not slide.get("text") for slide in slides):
+            last_problem = "one or more slides had missing title/text"
+            continue
+        draft["headline"] = draft.get("headline") or article.get("title", "")
+        draft["caption"] = draft.get("caption") or ""
+        draft["editor_note"] = draft.get("editor_note") or ""
+        return draft
+    raise RuntimeError("AI could not produce a valid five-slide carousel after 3 attempts: " + last_problem)
 
 def save_draft(db, article, draft):
     item_id=str(uuid.uuid4()); urls=[]
