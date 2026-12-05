@@ -1,11 +1,6 @@
 name: Daily Scope Approval Drafts
 
 on:
-  push:
-    paths:
-      - 'content_studio.py'
-      - 'requirements.txt'
-      - 'scripts/generate_approval_draft.py'
   schedule:
     # 08:00, 13:00 and 18:00 Istanbul time (UTC+3)
     - cron: "0 5,10,15 * * *"
