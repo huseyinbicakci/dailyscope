@@ -24,6 +24,20 @@ NOISE = [
     "courteney cox","rhea durham","nicolas raskin","gökyüzü","hangi gün",
     "seçim","siyaset","bakan","cumhurbaşkanı","deprem","hava durumu"
 ]
+PRODUCT_TERMS = [
+    "serum", "nemlendirici", "güneş kremi", "maskara", "ruj", "allık",
+    "far paleti", "makyaj paleti", "parfüm", "saç parfümü", "şampuan",
+    "saç maskesi", "saç bakım", "advent takvimi", "robot süpürge",
+    "kahve makinesi", "airfryer", "blender", "kulaklık", "akıllı saat",
+    "sneaker", "spor ayakkabı", "çanta", "mont", "elbise", "epilatör",
+    "diş fırçası", "tıraş makinesi", "saç şekillendirici"
+]
+NEWS_NOISE = [
+    "uzmanından", "uzmandan", "uyarı", "uyarısı", "hikâyesi", "hikayesi",
+    "mağazasıyla", "büyümesini sürdürüyor", "sanatsal", "sanat tarihi",
+    "kaç milyon", "nedir?", "tarihi", "forbes dünyası", "kutlama ruhu",
+    "egzama", "kırışıklık", "ince çizgi", "istenmeyen tüy", "nasır"
+]
 CATEGORY_TERMS = {
     "beauty":"cilt bakımı kozmetik",
     "fashion":"moda aksesuar",
@@ -46,8 +60,14 @@ def is_relevant(item):
     if not categories or categories == ["general_shopping"]:
         return False
     if item.get("signal_type") == "trending_search":
-        return any(cat in CATEGORY_TERMS for cat in categories) or item.get("buying_intent_hint", False)
-    return True
+        return any(cat in CATEGORY_TERMS for cat in categories) and (
+            item.get("buying_intent_hint", False) or any(term in low for term in PRODUCT_TERMS)
+        )
+    # News headlines are useful only when they name a concrete, searchable product type.
+    # Broad beauty/fashion coverage is not automatically a product opportunity.
+    return any(term in low for term in PRODUCT_TERMS) and not any(
+        term in low for term in NEWS_NOISE
+    )
 
 def main():
     radar = json.loads(RADAR.read_text(encoding="utf-8")) if RADAR.exists() else {}
