@@ -35,7 +35,6 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git pull --rebase origin main
           git add virtual_office/data/radar_results.json virtual_office/data/search_results.json
           if ! git diff --cached --quiet; then
             git commit -m "Update Daily Scope radar results"
