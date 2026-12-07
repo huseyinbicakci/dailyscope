@@ -43,7 +43,7 @@ agents = read_json(AGENTS_FILE, [])
 approvals = read_json(APPROVALS_FILE, [])
 radar = read_json(RADAR_FILE, {"status": "waiting", "shopping_signals": []})
 search_data = read_json(DATA / "search_results.json", {"status": "waiting_for_radar", "candidates": []})
-search_data = read_json(DATA / "search_results.json", {"status": "waiting_for_radar", "candidates": []})\nsearch_data = read_json(SEARCH_FILE, {"status": "waiting_for_radar", "candidates": []})
+search_data = read_json(SEARCH_FILE, {"status": "waiting_for_radar", "candidates": []})
 
 st.title("🔷 Daily Scope — Virtual Office")
 st.caption("AI ekip merkezi · Araştırma, doğrulama, tasarım ve yayın onayı")
