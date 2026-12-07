@@ -68,6 +68,8 @@ def main():
         records, count = parse_feed(fetch(TRENDS_URL), "Google Trends Türkiye", TRENDS_URL, signal_type="trending_search")
         # Ignore unrelated trending searches: popularity alone is not shopping demand.
         records = [r for r in records if r["categories"] != ["general_shopping"] or r["buying_intent_hint"]]
+        # Ignore unrelated trending searches: popularity alone is not shopping demand.
+        records = [r for r in records if r["categories"] != ["general_shopping"] or r["buying_intent_hint"]]
         all_records.extend(records); total_feed_items += count
         source_status.append({"source":"Google Trends Türkiye","status":"ok","items":count})
     except Exception as exc:
