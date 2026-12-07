@@ -1,0 +1,95 @@
+import json
+from pathlib import Path
+import streamlit as st
+import streamlit.components.v1 as components
+
+ROOT = Path(__file__).parent
+DATA = ROOT / "data"
+AGENTS_FILE = DATA / "agents.json"
+APPROVALS_FILE = DATA / "approvals.json"
+
+st.set_page_config(page_title="Daily Scope | Virtual Office", page_icon="💗", layout="wide")
+
+st.markdown("""
+<style>
+.stApp { background: linear-gradient(135deg,#fff8f8 0%,#f8e7eb 55%,#f3dce3 100%); }
+.block-container { padding-top: 1.5rem; max-width: 1500px; }
+h1,h2,h3,p,div { color: #542c3a; }
+[data-testid="stMetric"] { background:rgba(255,255,255,.7); padding:14px; border-radius:16px; border:1px solid #ead0d8; }
+</style>
+""", unsafe_allow_html=True)
+
+def read_json(path, fallback):
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except Exception:
+        return fallback
+
+agents = read_json(AGENTS_FILE, [])
+approvals = read_json(APPROVALS_FILE, [])
+
+st.title("💗 Daily Scope — Virtual Office")
+st.caption("AI ekip merkezi · Araştırma, doğrulama, tasarım ve yayın onayı")
+m1,m2,m3 = st.columns(3)
+m1.metric("Ajan", len(agents))
+m2.metric("Onay bekleyen içerik", len([x for x in approvals if x.get("status") == "pending"]))
+m3.metric("Yayın modu", "Manuel onay")
+
+st.subheader("Sanal ofis")
+office_html = r"""
+<div id="office" style="height:480px;border-radius:22px;overflow:hidden;background:radial-gradient(circle at 50% 35%,#fff7fa,#e9cbd5 75%);position:relative">
+<div style="position:absolute;z-index:2;left:18px;top:14px;color:#66394a;font:600 13px Arial">DAILYSCOPE · AGENT FLOOR</div>
+<div id="hint" style="position:absolute;z-index:2;right:18px;top:14px;color:#805666;font:12px Arial">3D çalışma alanı · Masalara tıkla</div>
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+const host=document.getElementById('office');
+const scene=new THREE.Scene(); scene.background=new THREE.Color('#f5e4e9');
+scene.fog=new THREE.Fog('#f5e4e9',18,36);
+const camera=new THREE.PerspectiveCamera(42,host.clientWidth/host.clientHeight,.1,100);
+camera.position.set(10,10,14); camera.lookAt(0,0,0);
+const renderer=new THREE.WebGLRenderer({antialias:true}); renderer.setPixelRatio(Math.min(devicePixelRatio,2)); renderer.setSize(host.clientWidth,host.clientHeight); renderer.shadowMap.enabled=true; host.appendChild(renderer.domElement);
+scene.add(new THREE.HemisphereLight(0xffffff,0xb98b9d,2));
+const light=new THREE.DirectionalLight(0xffffff,2.2); light.position.set(5,10,7); light.castShadow=true; scene.add(light);
+const floor=new THREE.Mesh(new THREE.BoxGeometry(15,.25,10),new THREE.MeshStandardMaterial({color:'#ead2da',roughness:.8})); floor.position.y=-.2; floor.receiveShadow=true; scene.add(floor);
+const mat=(color,roughness=.55)=>new THREE.MeshStandardMaterial({color,roughness});
+const names=['RADAR','SEARCH','CONTROL','DESIGN','TEXT','MANAGER','REPORT'];
+const colors=['#d98ba5','#c88b9b','#b9788d','#e4a8b7','#bd8798','#96566d','#d5a1ae'];
+const desks=[];
+names.forEach((name,i)=>{
+ const x=(i%4)*3.4-5.1, z=Math.floor(i/4)*3.2-1.4;
+ const desk=new THREE.Mesh(new THREE.BoxGeometry(2.35,.22,1.35),mat('#fff8fa')); desk.position.set(x,.65,z); desk.castShadow=true; scene.add(desk);
+ const legmat=mat('#9e6a7c'); [[-1,-.45],[-1,.45],[1,-.45],[1,.45]].forEach(([a,b])=>{const leg=new THREE.Mesh(new THREE.BoxGeometry(.09,.75,.09),legmat);leg.position.set(x+a,.22,z+b);scene.add(leg)});
+ const screen=new THREE.Mesh(new THREE.BoxGeometry(.95,.62,.08),mat(colors[i]));screen.position.set(x,.99,z-.35);screen.rotation.x=-.15;scene.add(screen);
+ const glow=new THREE.Mesh(new THREE.BoxGeometry(.72,.38,.025),mat('#fff1f5'));glow.position.set(x,.99,z-.295);glow.rotation.x=-.15;scene.add(glow);
+ const chair=new THREE.Mesh(new THREE.BoxGeometry(.75,.75,.65),mat('#b98294'));chair.position.set(x,.42,z+1.05);scene.add(chair);
+ const label=document.createElement('div'); label.textContent=name; label.style.cssText='position:absolute;display:none;background:#fff;color:#65394a;padding:6px 10px;border-radius:9px;font:12px Arial;pointer-events:none'; host.appendChild(label);
+ desks.push({desk,name});
+});
+const ray=new THREE.Raycaster(),mouse=new THREE.Vector2();
+renderer.domElement.addEventListener('click',e=>{const r=renderer.domElement.getBoundingClientRect();mouse.x=((e.clientX-r.left)/r.width)*2-1;mouse.y=-((e.clientY-r.top)/r.height)*2+1;ray.setFromCamera(mouse,camera);const hit=ray.intersectObjects(desks.map(d=>d.desk));if(hit.length){const d=desks.find(x=>x.desk===hit[0].object);document.getElementById('hint').textContent='Seçilen ekip: '+d.name;}});
+let drag=false,lastX=0; renderer.domElement.addEventListener('pointerdown',e=>{drag=true;lastX=e.clientX});window.addEventListener('pointerup',()=>drag=false);window.addEventListener('pointermove',e=>{if(drag){camera.position.applyAxisAngle(new THREE.Vector3(0,1,0),(e.clientX-lastX)*.004);lastX=e.clientX;camera.lookAt(0,0,0)}});
+function animate(){requestAnimationFrame(animate);renderer.render(scene,camera)} animate();
+new ResizeObserver(()=>{camera.aspect=host.clientWidth/host.clientHeight;camera.updateProjectionMatrix();renderer.setSize(host.clientWidth,host.clientHeight)}).observe(host);
+</script></div>
+"""
+components.html(office_html, height=500, scrolling=False)
+
+left,right = st.columns([1,1])
+with left:
+    st.subheader("Ajan ekibi")
+    for agent in agents:
+        st.markdown(f"**{agent['emoji']} {agent['name']}**  ·  {agent['role']}  \n<small>{agent['description']}</small>", unsafe_allow_html=True)
+with right:
+    st.subheader("Yayın onay merkezi")
+    if not approvals:
+        st.info("Henüz onaya gönderilmiş içerik yok. Ajan iş akışı tamamlandığında taslaklar burada görünecek.")
+    for item in approvals:
+        st.markdown(f"**{item.get('title','İçerik taslağı')}**")
+        st.write(item.get("caption",""))
+        if item.get("image"):
+            st.image(item["image"], use_container_width=True)
+        c1,c2=st.columns(2)
+        c1.button("OK · Onayla", key=f"ok_{item.get('id')}", disabled=True, help="Yayın entegrasyonu henüz etkin değil.")
+        c2.button("Reddet", key=f"no_{item.get('id')}", disabled=True)
+
+st.caption("İlk sürüm: 3D ofis arayüzü ve ekip panosu. Ajanların gerçek web araştırması, içerik üretimi ve güvenli yayın entegrasyonu sonraki geliştirme aşamalarıdır.")
