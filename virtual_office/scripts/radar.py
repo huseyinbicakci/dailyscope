@@ -24,7 +24,7 @@ SHOPPING_TERMS = {
 SHOPPING_HINTS = ["fiyat", "indirim", "kampanya", "en iyi", "karşılaştırma", "satın al", "yorumları"]
 
 def clean(value):
-    return re.sub(r"\\s+", " ", value or "").strip()
+    return re.sub(r"\s+", " ", value or "").strip()
 
 def main():
     request = urllib.request.Request(FEED_URL, headers=HEADERS)
