@@ -1,4 +1,4 @@
-name: Virtual Office Scheduler
+name: Daily Scope Virtual Office
 
 on:
   workflow_dispatch:
@@ -6,10 +6,10 @@ on:
     - cron: "17 */6 * * *"
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
-  heartbeat:
+  radar:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -18,5 +18,14 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Run scheduler heartbeat
-        run: python virtual_office/scripts/heartbeat.py
+      - name: Run Social Media Radar
+        run: python virtual_office/scripts/radar.py
+      - name: Save radar results
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add virtual_office/data/radar_results.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Update Daily Scope radar results"
+            git push
+          fi
