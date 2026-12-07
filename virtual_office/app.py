@@ -8,14 +8,14 @@ DATA = ROOT / "data"
 AGENTS_FILE = DATA / "agents.json"
 APPROVALS_FILE = DATA / "approvals.json"
 
-st.set_page_config(page_title="Daily Scope | Virtual Office", page_icon="💗", layout="wide")
+st.set_page_config(page_title="Daily Scope | Virtual Office", page_icon="🔷", layout="wide")
 
 st.markdown("""
 <style>
-.stApp { background: linear-gradient(135deg,#fff8f8 0%,#f8e7eb 55%,#f3dce3 100%); }
+.stApp { background: linear-gradient(135deg,#f3f7fc 0%,#e3ebf6 55%,#d3deed 100%); }
 .block-container { padding-top: 1.5rem; max-width: 1500px; }
-h1,h2,h3,p,div { color: #542c3a; }
-[data-testid="stMetric"] { background:rgba(255,255,255,.7); padding:14px; border-radius:16px; border:1px solid #ead0d8; }
+h1,h2,h3,p,div { color: #172b4d; }
+[data-testid="stMetric"] { background:rgba(255,255,255,.78); padding:14px; border-radius:16px; border:1px solid #cbd8e8; }
 </style>
 """, unsafe_allow_html=True)
 
@@ -28,7 +28,7 @@ def read_json(path, fallback):
 agents = read_json(AGENTS_FILE, [])
 approvals = read_json(APPROVALS_FILE, [])
 
-st.title("💗 Daily Scope — Virtual Office")
+st.title("🔷 Daily Scope — Virtual Office")
 st.caption("AI ekip merkezi · Araştırma, doğrulama, tasarım ve yayın onayı")
 m1,m2,m3 = st.columns(3)
 m1.metric("Ajan", len(agents))
@@ -37,32 +37,32 @@ m3.metric("Yayın modu", "Manuel onay")
 
 st.subheader("Sanal ofis")
 office_html = r"""
-<div id="office" style="height:480px;border-radius:22px;overflow:hidden;background:radial-gradient(circle at 50% 35%,#fff7fa,#e9cbd5 75%);position:relative">
-<div style="position:absolute;z-index:2;left:18px;top:14px;color:#66394a;font:600 13px Arial">DAILYSCOPE · AGENT FLOOR</div>
-<div id="hint" style="position:absolute;z-index:2;right:18px;top:14px;color:#805666;font:12px Arial">3D çalışma alanı · Masalara tıkla</div>
+<div id="office" style="height:480px;border-radius:22px;overflow:hidden;background:radial-gradient(circle at 50% 35%,#f5f8fd,#b9cbe2 78%);position:relative">
+<div style="position:absolute;z-index:2;left:18px;top:14px;color:#203b63;font:600 13px Arial">DAILYSCOPE · AGENT FLOOR</div>
+<div id="hint" style="position:absolute;z-index:2;right:18px;top:14px;color:#48658a;font:12px Arial">3D çalışma alanı · Masalara tıkla</div>
 <script type="module">
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
 const host=document.getElementById('office');
-const scene=new THREE.Scene(); scene.background=new THREE.Color('#f5e4e9');
-scene.fog=new THREE.Fog('#f5e4e9',18,36);
+const scene=new THREE.Scene(); scene.background=new THREE.Color('#dce6f2');
+scene.fog=new THREE.Fog('#dce6f2',18,36);
 const camera=new THREE.PerspectiveCamera(42,host.clientWidth/host.clientHeight,.1,100);
 camera.position.set(10,10,14); camera.lookAt(0,0,0);
 const renderer=new THREE.WebGLRenderer({antialias:true}); renderer.setPixelRatio(Math.min(devicePixelRatio,2)); renderer.setSize(host.clientWidth,host.clientHeight); renderer.shadowMap.enabled=true; host.appendChild(renderer.domElement);
-scene.add(new THREE.HemisphereLight(0xffffff,0xb98b9d,2));
+scene.add(new THREE.HemisphereLight(0xffffff,0x7189aa,2));
 const light=new THREE.DirectionalLight(0xffffff,2.2); light.position.set(5,10,7); light.castShadow=true; scene.add(light);
-const floor=new THREE.Mesh(new THREE.BoxGeometry(15,.25,10),new THREE.MeshStandardMaterial({color:'#ead2da',roughness:.8})); floor.position.y=-.2; floor.receiveShadow=true; scene.add(floor);
+const floor=new THREE.Mesh(new THREE.BoxGeometry(15,.25,10),new THREE.MeshStandardMaterial({color:'#c5d3e5',roughness:.8})); floor.position.y=-.2; floor.receiveShadow=true; scene.add(floor);
 const mat=(color,roughness=.55)=>new THREE.MeshStandardMaterial({color,roughness});
 const names=['RADAR','SEARCH','CONTROL','DESIGN','TEXT','MANAGER','REPORT'];
-const colors=['#d98ba5','#c88b9b','#b9788d','#e4a8b7','#bd8798','#96566d','#d5a1ae'];
+const colors=['#4f78a8','#587fae','#365d8c','#7397c0','#456b9b','#263f67','#668bb5'];
 const desks=[];
 names.forEach((name,i)=>{
  const x=(i%4)*3.4-5.1, z=Math.floor(i/4)*3.2-1.4;
- const desk=new THREE.Mesh(new THREE.BoxGeometry(2.35,.22,1.35),mat('#fff8fa')); desk.position.set(x,.65,z); desk.castShadow=true; scene.add(desk);
- const legmat=mat('#9e6a7c'); [[-1,-.45],[-1,.45],[1,-.45],[1,.45]].forEach(([a,b])=>{const leg=new THREE.Mesh(new THREE.BoxGeometry(.09,.75,.09),legmat);leg.position.set(x+a,.22,z+b);scene.add(leg)});
+ const desk=new THREE.Mesh(new THREE.BoxGeometry(2.35,.22,1.35),mat('#f4f7fb')); desk.position.set(x,.65,z); desk.castShadow=true; scene.add(desk);
+ const legmat=mat('#526b8c'); [[-1,-.45],[-1,.45],[1,-.45],[1,.45]].forEach(([a,b])=>{const leg=new THREE.Mesh(new THREE.BoxGeometry(.09,.75,.09),legmat);leg.position.set(x+a,.22,z+b);scene.add(leg)});
  const screen=new THREE.Mesh(new THREE.BoxGeometry(.95,.62,.08),mat(colors[i]));screen.position.set(x,.99,z-.35);screen.rotation.x=-.15;scene.add(screen);
- const glow=new THREE.Mesh(new THREE.BoxGeometry(.72,.38,.025),mat('#fff1f5'));glow.position.set(x,.99,z-.295);glow.rotation.x=-.15;scene.add(glow);
- const chair=new THREE.Mesh(new THREE.BoxGeometry(.75,.75,.65),mat('#b98294'));chair.position.set(x,.42,z+1.05);scene.add(chair);
- const label=document.createElement('div'); label.textContent=name; label.style.cssText='position:absolute;display:none;background:#fff;color:#65394a;padding:6px 10px;border-radius:9px;font:12px Arial;pointer-events:none'; host.appendChild(label);
+ const glow=new THREE.Mesh(new THREE.BoxGeometry(.72,.38,.025),mat('#e5edf7'));glow.position.set(x,.99,z-.295);glow.rotation.x=-.15;scene.add(glow);
+ const chair=new THREE.Mesh(new THREE.BoxGeometry(.75,.75,.65),mat('#7892b4'));chair.position.set(x,.42,z+1.05);scene.add(chair);
+ const label=document.createElement('div'); label.textContent=name; label.style.cssText='position:absolute;display:none;background:#fff;color:#203b63;padding:6px 10px;border-radius:9px;font:12px Arial;pointer-events:none'; host.appendChild(label);
  desks.push({desk,name});
 });
 const ray=new THREE.Raycaster(),mouse=new THREE.Vector2();
