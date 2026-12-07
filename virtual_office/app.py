@@ -7,7 +7,8 @@ ROOT = Path(__file__).parent
 DATA = ROOT / "data"
 AGENTS_FILE = DATA / "agents.json"
 APPROVALS_FILE = DATA / "approvals.json"
-RADAR_FILE = DATA / "radar_results.json"\nSEARCH_FILE = DATA / "search_results.json"
+RADAR_FILE = DATA / "radar_results.json"
+SEARCH_FILE = DATA / "search_results.json"
 
 st.set_page_config(page_title="Daily Scope | Virtual Office", page_icon="🔷", layout="wide")
 
@@ -41,6 +42,7 @@ def read_json(path, fallback):
 agents = read_json(AGENTS_FILE, [])
 approvals = read_json(APPROVALS_FILE, [])
 radar = read_json(RADAR_FILE, {"status": "waiting", "shopping_signals": []})
+search_data = read_json(DATA / "search_results.json", {"status": "waiting_for_radar", "candidates": []})
 search_data = read_json(DATA / "search_results.json", {"status": "waiting_for_radar", "candidates": []})\nsearch_data = read_json(SEARCH_FILE, {"status": "waiting_for_radar", "candidates": []})
 
 st.title("🔷 Daily Scope — Virtual Office")
