@@ -7,7 +7,7 @@ ROOT = Path(__file__).parent
 DATA = ROOT / "data"
 AGENTS_FILE = DATA / "agents.json"
 APPROVALS_FILE = DATA / "approvals.json"
-RADAR_FILE = DATA / "radar_results.json"
+RADAR_FILE = DATA / "radar_results.json"\nSEARCH_FILE = DATA / "search_results.json"
 
 st.set_page_config(page_title="Daily Scope | Virtual Office", page_icon="🔷", layout="wide")
 
@@ -40,7 +40,7 @@ def read_json(path, fallback):
 
 agents = read_json(AGENTS_FILE, [])
 approvals = read_json(APPROVALS_FILE, [])
-radar = read_json(RADAR_FILE, {"status": "waiting", "shopping_signals": []})
+radar = read_json(RADAR_FILE, {"status": "waiting", "shopping_signals": []})\nsearch_data = read_json(SEARCH_FILE, {"status": "waiting_for_radar", "candidates": []})
 
 st.title("🔷 Daily Scope — Virtual Office")
 st.caption("AI ekip merkezi · Araştırma, doğrulama, tasarım ve yayın onayı")
@@ -76,6 +76,22 @@ if radar.get("status") == "ok":
 else:
     st.warning("Radar kaynaklarına erişilemedi. GitHub Actions çalışma kayıtlarını kontrol et.")
 st.caption(radar.get("limitations", "Trend ve haber sinyalleri ürün fiyatı, stok veya satış hacmi doğrulaması değildir."))
+
+st.subheader("Search · Ürün araştırma kuyruğu")
+if search_data.get("status") == "ok":
+    st.caption(f"Son hazırlama (UTC): {search_data.get('checked_at_utc', '—')} · Aday: {search_data.get('candidate_count', 0)}")
+    for i, item in enumerate(search_data.get("candidates", []), start=1):
+        with st.expander(f"{i}. {item.get('query', 'Ürün adayı')} · {', '.join(item.get('categories', []))}"):
+            st.write(f"Keşif kaynağı: {item.get('discovery_source', '—')}")
+            st.write(item.get("verification_status", "Doğrulama bekliyor"))
+            if item.get("discovery_url"):
+                st.markdown(f"[Keşif kaynağını aç]({item['discovery_url']})")
+            st.markdown("**Mağazalarda ara**")
+            for retailer in item.get("retailer_searches", []):
+                st.markdown(f"- [{retailer['retailer']}]({retailer['url']})")
+else:
+    st.info("Search ajanı ilk ürün araştırma kuyruğunu hazırlıyor. GitHub Actions iş akışını yeniden çalıştır.")
+st.caption(search_data.get("limitations", "Mağaza arama bağlantıları fiyat veya stok doğrulaması anlamına gelmez."))
 
 
 st.subheader("Sanal ofis")
