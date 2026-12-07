@@ -13,10 +13,22 @@ st.set_page_config(page_title="Daily Scope | Virtual Office", page_icon="🔷", 
 
 st.markdown("""
 <style>
-.stApp { background: linear-gradient(135deg,#f3f7fc 0%,#e3ebf6 55%,#d3deed 100%); }
-.block-container { padding-top: 1.5rem; max-width: 1500px; }
-h1,h2,h3,p,div { color: #172b4d; }
-[data-testid="stMetric"] { background:rgba(255,255,255,.78); padding:14px; border-radius:16px; border:1px solid #cbd8e8; }
+:root { color-scheme: dark; }
+.stApp { background: linear-gradient(145deg,#071426 0%,#0b1d36 55%,#10294a 100%); color:#eef4ff; }
+.block-container { padding-top:1.5rem; max-width:1500px; }
+html, body, [class*="css"], [data-testid="stMarkdownContainer"] { color:#eaf1ff !important; }
+h1,h2,h3,h4,h5,h6,p,li,label,small { color:#eaf1ff !important; }
+[data-testid="stCaptionContainer"], .stCaption { color:#b7c8e2 !important; }
+[data-testid="stMetric"] { background:#122b4b; border:1px solid #28466d; border-radius:16px; padding:14px; }
+[data-testid="stMetricLabel"], [data-testid="stMetricValue"], [data-testid="stMetricDelta"] { color:#f2f6ff !important; }
+.stAlert, [data-testid="stAlert"] { background:#142f50 !important; border:1px solid #35577f !important; color:#edf4ff !important; }
+.stAlert p, [data-testid="stAlert"] p { color:#edf4ff !important; }
+[data-testid="stDataFrame"], [data-testid="stTable"] { background:#102744; border:1px solid #29476c; border-radius:12px; }
+.stTextInput input, .stTextArea textarea, .stSelectbox div[data-baseweb="select"] > div { background:#102744 !important; color:#f4f7ff !important; border-color:#45658d !important; }
+.stButton button { background:#1b4778; color:#fff !important; border:1px solid #5478a3; border-radius:10px; }
+.stButton button:hover { background:#285b91; border-color:#86a9d2; }
+a { color:#8fc5ff !important; }
+hr { border-color:#29476c !important; }
 </style>
 """, unsafe_allow_html=True)
 
@@ -37,21 +49,34 @@ m1.metric("Ajan", len(agents))
 m2.metric("Onay bekleyen içerik", len([x for x in approvals if x.get("status") == "pending"]))
 m3.metric("Yayın modu", "Manuel onay")
 
-st.subheader("Radar · Türkiye'de alışveriş sinyalleri")
+st.subheader("Radar · Çok kaynaklı Türkiye keşfi")
 if radar.get("status") == "ok":
-    st.caption(f"Son kontrol (UTC): {radar.get('checked_at_utc', '—')} · Kaynak: Google Trends Türkiye")
+    st.caption(f"Son tarama (UTC): {radar.get('checked_at_utc', '—')} · Başarılı kaynak: {radar.get('source_count_ok', 0)}")
+    source_rows = [{"Kaynak": s.get("source"), "Durum": "Başarılı" if s.get("status") == "ok" else "Erişim hatası", "Kayıt": s.get("items", 0)} for s in radar.get("source_status", [])]
+    if source_rows:
+        with st.expander("Kaynak durumu ve kapsam", expanded=False):
+            st.dataframe(source_rows, use_container_width=True, hide_index=True)
     signals = radar.get("shopping_signals", [])
     if signals:
+        categories = sorted({cat for item in signals for cat in item.get("categories", [])})
+        selected = st.multiselect("Kategori filtresi", categories, default=categories)
+        filtered = [item for item in signals if set(item.get("categories", [])) & set(selected)]
+        st.caption(f"{len(filtered)} keşif sinyali · Bu liste ürün satış sıralaması değildir.")
         st.dataframe([{
-            "Arama": item.get("query", ""),
+            "Keşif başlığı": item.get("query", ""),
             "Kategori": ", ".join(item.get("categories", [])),
-            "Yaklaşık trafik": item.get("traffic", "—"),
+            "Sinyal": "Trend araması" if item.get("signal_type") == "trending_search" else "Haber keşfi",
+            "Alışveriş ipucu": "Var" if item.get("buying_intent_hint") else "Yok",
+            "Öncelik": item.get("opportunity_score", 0),
             "Tarih": item.get("published", "")
-        } for item in signals], use_container_width=True, hide_index=True)
+        } for item in filtered], use_container_width=True, hide_index=True)
+        st.caption(radar.get("methodology", ""))
     else:
-        st.info("Son taramada alışveriş anahtar kelimeleriyle eşleşen trend bulunmadı. Bu, kategorilerde talep olmadığı anlamına gelmez.")
+        st.info("Kaynaklar tarandı ancak gösterilecek keşif sinyali bulunamadı. Kaynak durumlarını kontrol edebilirsin.")
 else:
-    st.info("Radar ilk taramasını bekliyor. GitHub Actions bölümünden 'Daily Scope Virtual Office' iş akışını Run workflow ile başlatabilirsin.")
+    st.warning("Radar kaynaklarına erişilemedi. GitHub Actions çalışma kayıtlarını kontrol et.")
+st.caption(radar.get("limitations", "Trend ve haber sinyalleri ürün fiyatı, stok veya satış hacmi doğrulaması değildir."))
+
 
 st.subheader("Sanal ofis")
 office_html = r"""
