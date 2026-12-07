@@ -7,6 +7,7 @@ ROOT = Path(__file__).parent
 DATA = ROOT / "data"
 AGENTS_FILE = DATA / "agents.json"
 APPROVALS_FILE = DATA / "approvals.json"
+RADAR_FILE = DATA / "radar_results.json"
 
 st.set_page_config(page_title="Daily Scope | Virtual Office", page_icon="🔷", layout="wide")
 
@@ -27,6 +28,7 @@ def read_json(path, fallback):
 
 agents = read_json(AGENTS_FILE, [])
 approvals = read_json(APPROVALS_FILE, [])
+radar = read_json(RADAR_FILE, {"status": "waiting", "shopping_signals": []})
 
 st.title("🔷 Daily Scope — Virtual Office")
 st.caption("AI ekip merkezi · Araştırma, doğrulama, tasarım ve yayın onayı")
@@ -34,6 +36,22 @@ m1,m2,m3 = st.columns(3)
 m1.metric("Ajan", len(agents))
 m2.metric("Onay bekleyen içerik", len([x for x in approvals if x.get("status") == "pending"]))
 m3.metric("Yayın modu", "Manuel onay")
+
+st.subheader("Radar · Türkiye'de alışveriş sinyalleri")
+if radar.get("status") == "ok":
+    st.caption(f"Son kontrol (UTC): {radar.get('checked_at_utc', '—')} · Kaynak: Google Trends Türkiye")
+    signals = radar.get("shopping_signals", [])
+    if signals:
+        st.dataframe([{
+            "Arama": item.get("query", ""),
+            "Kategori": ", ".join(item.get("categories", [])),
+            "Yaklaşık trafik": item.get("traffic", "—"),
+            "Tarih": item.get("published", "")
+        } for item in signals], use_container_width=True, hide_index=True)
+    else:
+        st.info("Son taramada alışveriş anahtar kelimeleriyle eşleşen trend bulunmadı. Bu, kategorilerde talep olmadığı anlamına gelmez.")
+else:
+    st.info("Radar ilk taramasını bekliyor. GitHub Actions bölümünden 'Daily Scope Virtual Office' iş akışını Run workflow ile başlatabilirsin.")
 
 st.subheader("Sanal ofis")
 office_html = r"""
@@ -92,4 +110,4 @@ with right:
         c1.button("OK · Onayla", key=f"ok_{item.get('id')}", disabled=True, help="Yayın entegrasyonu henüz etkin değil.")
         c2.button("Reddet", key=f"no_{item.get('id')}", disabled=True)
 
-st.caption("İlk sürüm: 3D ofis arayüzü ve ekip panosu. Ajanların gerçek web araştırması, içerik üretimi ve güvenli yayın entegrasyonu sonraki geliştirme aşamalarıdır.")
+st.caption("Radar şu anda Google Trends Türkiye RSS akışındaki alışverişle ilişkili aramaları sınıflandırır. Bu sinyaller satış verisi değildir; fiyat araştırması ve içerik üretimi sonraki aşamalardır.")
