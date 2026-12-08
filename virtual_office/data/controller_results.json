@@ -1,13 +1,71 @@
 {
   "status": "ok",
-  "checked_at_utc": "2026-12-08T15:03:39.718459+00:00",
-  "task_count": 1,
-  "fetch_count": 1,
-  "retailer_count_checked": 1,
+  "checked_at_utc": "2026-12-08T15:10:48.868485+00:00",
+  "task_count": 2,
+  "fetch_count": 4,
+  "retailer_count_checked": 3,
   "verified_count": 0,
   "tasks": [
     {
       "id": "DS-001",
+      "query": "Gliss Aqua Revive Nemlendirici Şampuan",
+      "category": "Kozmetik ve kişisel bakım",
+      "discovery_source": "Editorial product exact-page verification",
+      "discovery_url": "https://www.migros.com.tr/gliss-aqua-revive-sampuan-400-ml-p-20a9d80",
+      "retailer_searches": [
+        {
+          "retailer": "Migros",
+          "url": "https://www.migros.com.tr/gliss-aqua-revive-sampuan-400-ml-p-20a9d80"
+        },
+        {
+          "retailer": "Watsons",
+          "url": "https://www.watsons.com.tr/gliss-aqua-revive-nemlendirici-sampuan-hyaluron-ve-deniz-yosunu-ozu-ile-400-ml/p/BP_1368976"
+        },
+        {
+          "retailer": "Trendyol",
+          "url": "https://www.trendyol.com/gliss/sac-bakimi-aqua-revive-nemlendirici-sampuan-400-ml-p-764148491"
+        }
+      ],
+      "automated_checks": [
+        {
+          "retailer": "Migros",
+          "search_url": "https://www.migros.com.tr/gliss-aqua-revive-sampuan-400-ml-p-20a9d80",
+          "fetch_status": "ok",
+          "products_found": 1,
+          "checked_at_utc": "2026-12-08T15:10:42.613415+00:00"
+        },
+        {
+          "retailer": "Watsons",
+          "search_url": "https://www.watsons.com.tr/gliss-aqua-revive-nemlendirici-sampuan-hyaluron-ve-deniz-yosunu-ozu-ile-400-ml/p/BP_1368976",
+          "fetch_status": "robots_http_403",
+          "products_found": 0,
+          "checked_at_utc": "2026-12-08T15:10:44.258516+00:00"
+        },
+        {
+          "retailer": "Trendyol",
+          "search_url": "https://www.trendyol.com/gliss/sac-bakimi-aqua-revive-nemlendirici-sampuan-400-ml-p-764148491",
+          "fetch_status": "ok",
+          "products_found": 1,
+          "checked_at_utc": "2026-12-08T15:10:46.361524+00:00"
+        }
+      ],
+      "verified_offers": [],
+      "verification": {
+        "product_url": "",
+        "product_name": "",
+        "variant": "",
+        "seller": "",
+        "price_try": null,
+        "currency": "",
+        "availability": "not_verified",
+        "checked_at_utc": "",
+        "evidence_note": "Doğrudan mağaza sayfasında eksiksiz yapılandırılmış ürün/fiyat/stok kanıtı bulunamadı."
+      },
+      "status": "needs_manual_verification",
+      "rule": "Aynı ürün ve varyant; ürün URL'si, ürün adı, SKU/model, satıcı, TRY fiyatı ve InStock birlikte doğrulanmalıdır."
+    },
+    {
+      "id": "DS-002",
       "query": "Şampuan 400 ml",
       "category": "personal_care",
       "discovery_source": "Watsons public product category",
@@ -24,22 +82,24 @@
           "search_url": "https://www.watsons.com.tr/sac-bakim/sampuanlar/sampuan/c/1062",
           "fetch_status": "robots_http_403",
           "products_found": 0,
-          "checked_at_utc": "2026-12-08T15:03:38.518256+00:00"
+          "checked_at_utc": "2026-12-08T15:10:47.868381+00:00"
         }
       ],
+      "verified_offers": [],
       "verification": {
         "product_url": "",
         "product_name": "",
         "variant": "",
         "seller": "",
         "price_try": null,
+        "currency": "",
         "availability": "not_verified",
         "checked_at_utc": "",
-        "evidence_note": "Mağaza erişimi veya eksiksiz yapılandırılmış ürün verisi bulunamadı."
+        "evidence_note": "Doğrudan mağaza sayfasında eksiksiz yapılandırılmış ürün/fiyat/stok kanıtı bulunamadı."
       },
       "status": "needs_manual_verification",
-      "rule": "Ürün, varyant/SKU, satıcı, TRY fiyatı ve stokta bilgisi birlikte doğrulanmadan ürün onaylanmaz."
+      "rule": "Aynı ürün ve varyant; ürün URL'si, ürün adı, SKU/model, satıcı, TRY fiyatı ve InStock birlikte doğrulanmalıdır."
     }
   ],
-  "limitations": "Trendyol, Hepsiburada ve Amazon Türkiye herkese açık arama sayfaları anonim HTTP ile kontrol edilir. robots.txt kuralları ve mağaza erişim yanıtları dikkate alınır; 403/503, CAPTCHA veya engeller aşılmaz. Yalnızca tüm zorunlu alanları sağlayan JSON-LD ürün verisi doğrulanmış sayılır."
+  "limitations": "Yalnızca izin verilen herkese açık mağaza sayfaları kontrol edilir. robots.txt, 403/503, CAPTCHA veya erişim engelleri aşılmaz. Fiyat/stok doğrulaması için eksiksiz JSON-LD Product/Offer kanıtı gerekir. Bir mağazanın tek teklifi en düşük fiyat iddiası oluşturmaz."
 }
