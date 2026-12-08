@@ -28,7 +28,9 @@ GitHub Actions iş akışı `.github/workflows/virtual-office-scheduler.yml` 6 s
 - Trendyol robots.txt, Hepsiburada 403 ve Amazon Türkiye 503 gibi erişim engelleri aşılmaz. Otomatik doğrulama bu nedenle sıfır ürün döndürebilir.
 - Mağaza arama bağlantısı fiyat veya stok kanıtı değildir.
 - Ürün fotoğrafı mağazalardan otomatik çekilmez; manuel yükleme gerekir.
-- Manager onayları şu an uygulamanın yerel dosyasına yazılır. Streamlit yeniden başlatma/yeniden dağıtımında kalıcılık garantisi yoktur. Kalıcı onay ve ürün arşivi için kalıcı veritabanı veya güvenli GitHub entegrasyonu yapılandırılmalıdır.
+- Manager onayları, Streamlit Community Cloud Secrets içine `GITHUB_TOKEN` eklendiğinde GitHub deposundaki `virtual_office/data/approvals.json` dosyasına kalıcı yazılır. Token için yalnızca bu depoda Contents: Read and write izni ver. Secret tanımlı değilse yerel dosyaya geçici kayıt yapılır.
+- Kalıcı onay için Streamlit Community Cloud → App settings → Secrets alanına `GITHUB_TOKEN = "github_pat_..."` ekle. Token'ı sohbetten paylaşma ve herkese açık dosyaya koyma.
+- Manuel CSV/fotoğraf yüklemeleri hâlâ oturum kapsamındadır; kalıcı ürün arşivi henüz yapılandırılmamıştır.
 - Instagram otomatik paylaşımı kapalıdır. Onay, Instagram'da yayınlama anlamına gelmez.
 - 3D ofis etkileşimli görsel arayüzdür; ajanların gerçek çalışma durumu ilgili menü sekmelerinde gösterilir.
 - Canlı Streamlit dağıtımının tarayıcı testi ayrıca yapılmalıdır.
