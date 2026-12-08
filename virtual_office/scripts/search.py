@@ -60,7 +60,7 @@ CATEGORY_TERMS = {
 
 def normalize(text):
     text = re.sub(r"<[^>]+>", " ", text or "")
-    return re.sub(r"\\s+", " ", text).strip(" -|")
+    return re.sub(r"\s+", " ", text).strip(" -|")
 
 def is_relevant(item):
     title = normalize(item.get("query", ""))
@@ -88,8 +88,8 @@ def main():
             continue
         title = normalize(item.get("query", ""))
         # Remove publisher suffixes while preserving the actual product/model name.
-        query = re.split(r"\\s[-–|]\\s", title, maxsplit=1)[0].strip()
-        query = re.sub(r"^(yeni|işte|bu)\\s+", "", query, flags=re.IGNORECASE)
+        query = re.split(r"\s[-–|]\s", title, maxsplit=1)[0].strip()
+        query = re.sub(r"^(yeni|işte|bu)\s+", "", query, flags=re.IGNORECASE)
         if len(query) > 90:
             query = query[:90].rsplit(" ", 1)[0]
         key = query.casefold()
