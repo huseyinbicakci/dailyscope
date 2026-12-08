@@ -131,7 +131,7 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
 const host=document.getElementById('ds-office');
 const scene=new THREE.Scene(); scene.background=new THREE.Color('#09182a'); scene.fog=new THREE.Fog('#09182a',24,48);
 const camera=new THREE.PerspectiveCamera(43,host.clientWidth/host.clientHeight,.1,100);
-camera.position.set(18,15,21); camera.lookAt(0,2,0);
+camera.position.set(19,21,24); camera.lookAt(0,1.6,0);
 const renderer=new THREE.WebGLRenderer({antialias:true}); renderer.setPixelRatio(Math.min(devicePixelRatio,2)); renderer.setSize(host.clientWidth,host.clientHeight); renderer.shadowMap.enabled=true; renderer.shadowMap.type=THREE.PCFSoftShadowMap; renderer.outputColorSpace=THREE.SRGBColorSpace; host.appendChild(renderer.domElement);
 scene.add(new THREE.HemisphereLight(0xd9eaff,0x26384d,2.0));
 const key=new THREE.DirectionalLight(0xffe7cc,3.0); key.position.set(-8,18,10); key.castShadow=true; key.shadow.mapSize.set(2048,2048); scene.add(key);
@@ -140,14 +140,21 @@ const mat=(color,roughness=.65,metalness=0)=>new THREE.MeshStandardMaterial({col
 const wood=mat('#8d684d'), dark=mat('#23364b'), steel=mat('#687d91',.35,.7), glass=new THREE.MeshPhysicalMaterial({color:'#6fa8d4',roughness:.15,metalness:.1,transparent:true,opacity:.25});
 function box(w,h,d,m,x,y,z){const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;scene.add(o);return o;}
 function cyl(rt,rb,h,m,x,y,z){const o=new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,20),m);o.position.set(x,y,z);o.castShadow=true;scene.add(o);return o;}
-// room shell
-box(30,.5,22,mat('#26384a'),0,-.35,0);
-box(30,.35,22,mat('#182a3e'),0,9.2,0);
-box(30,9,.35,mat('#20364e'),0,4.2,-11);
-box(.35,9,22,mat('#1a2c41'),-15,4.2,0);
-box(.35,9,22,mat('#1a2c41'),15,4.2,0);
-// rear glass wall + framed windows
-for(let x=-11;x<=11;x+=5.5){box(4.8,4.2,.12,glass,x,5.7,-10.78);box(4.9,.12,.18,steel,x,3.6,-10.68);box(.12,4.3,.18,steel,x,5.7,-10.68);}
+// open-top architectural shell: no roof or ceiling, so every agent remains visible
+box(30,.55,22,mat('#b8c7d3'),0,-.35,0);
+box(30,.12,22,mat('#dce5ec'),0,-.03,0);
+// low perimeter walls keep the studio defined without hiding the team
+box(30,2.7,.32,mat('#28445f'),0,1.25,-11);
+box(.32,2.7,22,mat('#28445f'),-15,1.25,0);
+box(.32,2.7,22,mat('#28445f'),15,1.25,0);
+// rear panoramic glass, slim dark frames and warm architectural fins
+for(let x=-11;x<=11;x+=5.5){
+ box(4.8,2.35,.10,glass,x,2.0,-10.78);
+ box(4.9,.10,.16,steel,x,0.88,-10.68);
+ box(.10,2.4,.16,steel,x,2.0,-10.68);
+ box(.10,2.8,.12,wood,x+2.52,1.3,-10.55);
+}
+for(let x=-13;x<=13;x+=2.6){box(.10,2.5,.14,mat('#9bb2c5'),x,1.25,-10.45);}
 for(let x=-10;x<=10;x+=5){box(3,.08,1.1,mat('#e6edf5'),x,9,0);cyl(.05,.05,.35,mat('#d5e5f6'),x,8.65,0);}
 // central aisle runner
 box(4,.035,17,mat('#344b61'),0,.0,0);
@@ -196,7 +203,12 @@ box(8,.5,1.2,mat('#315779'),0,.4,9);
 box(5,1.4,.16,mat('#0f2238'),0,1.35,8.35);
 const sign=document.createElement('div'); sign.textContent='DAILY SCOPE'; sign.style.cssText='position:absolute;z-index:2;left:50%;top:55%;transform:translate(-50%,-50%);color:#e7f4ff;font:bold 22px Arial;letter-spacing:5px;pointer-events:none';host.appendChild(sign);
 // light fixtures
-for(const x of [-9,-3,3,9])for(const z of [-7,0,7]){box(2.2,.08,.45,mat('#dcecff'),x,8.7,z);const l=new THREE.PointLight(0xc6e2ff,8,9);l.position.set(x,8,z);scene.add(l);}
+// suspended linear lights float above the open studio (no ceiling geometry)
+for(const x of [-9,-3,3,9])for(const z of [-7,0,7]){
+ const cable=new THREE.Mesh(new THREE.CylinderGeometry(.012,.012,2.0,8),steel);cable.position.set(x,6.9,z);scene.add(cable);
+ box(2.4,.10,.42,mat('#f0f5fa'),x,5.85,z);
+ const l=new THREE.PointLight(0xd9eaff,10,10);l.position.set(x,5.5,z);scene.add(l);
+}
 // floor grid subtle
 const grid=new THREE.GridHelper(30,30,0x38536d,0x263e55);grid.position.y=-.08;scene.add(grid);
 const ray=new THREE.Raycaster(),mouse=new THREE.Vector2();
@@ -232,7 +244,7 @@ m3.metric("Doğrulanan ürün", len(verified))
 m4.metric("Onay bekleyen", len(pending))
 st.caption("Araştırma otomasyonu 6 saatte bir çalışır · Instagram yayını manuel onaylıdır.")
 
-tab_names = ["🏢 Ofis", "📡 Radar", "🔎 Search", "🛡️ Controller", "🎨 Designer", "✍️ Content", "🧭 Manager", "📊 Reporting"]
+tab_names = ["🏢 Ofis", "📡 Radar", "🔎 Search", "🛡️ Controller", "🎨 Designer", "✍️ Content", "📥 Onay Merkezi", "📊 Reporting"]
 tabs = st.tabs(tab_names)
 
 with tabs[0]:
@@ -410,15 +422,25 @@ with tabs[5]:
         st.info("Henüz otomatik doğrulanmış ürün için caption oluşturulmadı. Manuel ürün hazırlığı Controller sekmesinde.")
 
 with tabs[6]:
-    st.subheader("Manager · Onay merkezi")
+    st.subheader("Onay Merkezi · İçerik inceleme ve karar")
+    st.write("Yayınlanmaya hazır taslakları burada görseli, açıklaması ve ürün bağlantısıyla inceleyip onaylayabilir veya reddedebilirsin.")
     st.warning("Onay, Instagram'da yayınlama anlamına gelmez. Bu ekran yalnızca taslağı onaylar veya reddeder.")
+    status_filter = st.selectbox("Gösterilecekler", ["Tümü", "Onay bekleyenler", "Onaylananlar", "Reddedilenler"], key="approval_filter")
     if drafts:
         for draft in drafts:
             did=draft.get("id")
             current=next((a.get("status") for a in approvals if a.get("id")==did),"pending")
+            if status_filter == "Onay bekleyenler" and current != "pending": continue
+            if status_filter == "Onaylananlar" and current != "approved": continue
+            if status_filter == "Reddedilenler" and current != "rejected": continue
             with st.container(border=True):
                 st.markdown(f"**{draft.get('title','İçerik')}**")
-                st.caption(f"Durum: {current} · {did}")
+                st.caption(f"Durum: { {'pending':'Onay bekliyor','approved':'Onaylandı','rejected':'Reddedildi'}.get(current,current) } · {did}")
+                preview_path = DATA / draft.get("image_file_png", "")
+                if preview_path.exists():
+                    st.image(preview_path.read_bytes(), caption="İncelenecek paylaşım görseli", width=420)
+                st.text_area("Paylaşım açıklaması", draft.get("caption", ""), height=150, key=f"approval_caption_{did}")
+                if draft.get("product_url"): st.markdown(f"[Ürün sayfasını aç]({draft['product_url']})")
                 if current=="pending":
                     left,right=st.columns(2)
                     if left.button("Taslağı onayla",key=f"approve_{did}",type="primary"):
