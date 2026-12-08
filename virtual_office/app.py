@@ -160,8 +160,16 @@ if designs:
         image_path = DATA / design.get("image_file", "")
         if image_path.exists():
             with st.expander(design.get("title", "Görsel taslağı")):
-                components.html(image_path.read_text(encoding="utf-8"), height=540, scrolling=True)
-                st.caption("Görsel taslağı — yayınlanmadı.")
+                svg_content = image_path.read_text(encoding="utf-8")
+                components.html(svg_content, height=540, scrolling=True)
+                st.download_button(
+                    "Görseli indir (SVG)",
+                    data=svg_content.encode("utf-8"),
+                    file_name=image_path.name,
+                    mime="image/svg+xml",
+                    key=f"download_design_{design.get('id')}"
+                )
+                st.caption("Görsel taslağı — henüz yayınlanmadı.")
 else:
     st.info("Görsel tasarımı, Controller doğrulamasından geçen ürünler için otomatik hazırlanır.")
 st.caption(design_data.get("limitations", "Doğrulanmamış ürünler için görsel üretilmez."))
@@ -172,10 +180,26 @@ drafts = content_data.get("drafts", [])
 if drafts:
     for draft in drafts:
         with st.expander(draft.get("title", "İçerik taslağı")):
-            st.text(draft.get("caption", ""))
+            caption_text = draft.get("caption", "")
+            st.text(caption_text)
+            st.download_button(
+                "Açıklamayı indir",
+                data=caption_text.encode("utf-8"),
+                file_name=f"{draft.get('id', 'daily-scope')}_caption.txt",
+                mime="text/plain",
+                key=f"download_caption_{draft.get('id')}"
+            )
             image_path = DATA / draft.get("image_file", "")
             if draft.get("image_file") and image_path.exists():
-                components.html(image_path.read_text(encoding="utf-8"), height=540, scrolling=True)
+                svg_content = image_path.read_text(encoding="utf-8")
+                components.html(svg_content, height=540, scrolling=True)
+                st.download_button(
+                    "Paylaşım görselini indir (SVG)",
+                    data=svg_content.encode("utf-8"),
+                    file_name=image_path.name,
+                    mime="image/svg+xml",
+                    key=f"download_post_{draft.get('id')}"
+                )
             st.caption(draft.get("note", ""))
 else:
     st.info("Henüz tüm alanları doğrulanmış ve stokta görünen ürün yok. Bu nedenle paylaşım taslağı oluşturulmadı.")
@@ -233,16 +257,10 @@ with left:
     for agent in agents:
         st.markdown(f"**{agent['emoji']} {agent['name']}**  ·  {agent['role']}  \n<small>{agent['description']}</small>", unsafe_allow_html=True)
 with right:
-    st.subheader("Yayın onay merkezi")
-    if not approvals:
-        st.info("Henüz onaya gönderilmiş içerik yok. Ajan iş akışı tamamlandığında taslaklar burada görünecek.")
-    for item in approvals:
-        st.markdown(f"**{item.get('title','İçerik taslağı')}**")
-        st.write(item.get("caption",""))
-        if item.get("image"):
-            st.image(item["image"], use_container_width=True)
-        c1,c2=st.columns(2)
-        c1.button("OK · Onayla", key=f"ok_{item.get('id')}", disabled=True, help="Yayın entegrasyonu henüz etkin değil.")
-        c2.button("Reddet", key=f"no_{item.get('id')}", disabled=True)
+    st.subheader("Yayın güvenliği")
+    st.success("Instagram otomatik yayınlama kapalı.")
+    st.write("Bu panel içerik hazırlama ve indirme içindir. Instagram'a otomatik gönderim yapılmaz.")
+    st.write("Yayın kararı ve paylaşım, senin manuel kontrolünden sonra Instagram uygulamasında yapılır.")
+    st.caption("Onay butonu veya yayın entegrasyonu şu anda etkin değildir; sistem yayınlandı gibi bir durum göstermez.")
 
 st.caption("Radar şu anda Google Trends Türkiye RSS akışındaki alışverişle ilişkili aramaları sınıflandırır. Bu sinyaller satış verisi değildir; fiyat araştırması ve içerik üretimi sonraki aşamalardır.")
