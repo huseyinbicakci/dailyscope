@@ -4,48 +4,48 @@
     "emoji": "📡",
     "name": "Social Media Radar",
     "role": "Trend & talep analizi",
-    "description": "Ürün ve kategori fırsatlarını araştırır."
+    "description": "Türkiye'de trend ve haber sinyallerinden ürün fırsatları keşfeder; satış verisi iddiasında bulunmaz."
   },
   {
     "id": "search",
     "emoji": "🔎",
     "name": "Search",
     "role": "Ürün & fiyat araştırması",
-    "description": "Aday ürünlerin mağaza ve fiyatlarını bulur."
+    "description": "Alışverişle ilgili somut ürün adaylarını filtreler ve mağaza arama bağlantıları oluşturur."
   },
   {
     "id": "controller",
     "emoji": "🛡️",
     "name": "Controller",
     "role": "Doğrulama",
-    "description": "Ürün, varyant, satıcı, fiyat ve stok bilgilerini kontrol eder."
+    "description": "Her aday için ürün sayfası, varyant, satıcı, fiyat ve stok doğrulama kontrol listesi hazırlar; doğrulanmamış veriyi boş bırakır."
   },
   {
     "id": "designer",
     "emoji": "🎨",
     "name": "Designer",
     "role": "Görsel üretimi",
-    "description": "Post, carousel ve Story taslakları hazırlar."
+    "description": "Yalnızca doğrulanmış ürün bilgisi ve ürün görseli sağlandığında sosyal medya görsel taslağı hazırlar."
   },
   {
     "id": "text",
     "emoji": "✍️",
     "name": "Text",
     "role": "Caption & hashtag",
-    "description": "Paylaşıma hazır metin ve hashtag üretir."
+    "description": "Yalnızca Controller tarafından doğrulanmış ürünler için caption ve hashtag taslağı üretir."
   },
   {
     "id": "manager",
     "emoji": "🧭",
     "name": "Manager",
     "role": "İş akışı & onay",
-    "description": "Ajanları koordine eder ve içerikleri onaya sunar."
+    "description": "Ajan aşamalarını koordine eder; insan onayı olmadan hiçbir içeriği yayımlamaz."
   },
   {
     "id": "reporting",
     "emoji": "📊",
     "name": "Reporting",
     "role": "Raporlama",
-    "description": "Araştırma ve içerik performansını Excel'e aktarır."
+    "description": "Araştırma, doğrulama ve içerik kuyruğunun CSV raporunu üretir."
   }
 ]
