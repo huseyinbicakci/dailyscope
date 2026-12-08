@@ -96,33 +96,62 @@ else:
 st.caption(search_data.get("limitations", "Mağaza arama bağlantıları fiyat veya stok doğrulaması anlamına gelmez."))
 
 
-st.subheader("Controller · Ürün doğrulama")
+st.subheader("Controller · Otomatik ürün kontrolü")
 controller_data = read_json(DATA / "controller_results.json", {"status":"waiting", "tasks":[]})
 tasks = controller_data.get("tasks", [])
-st.caption(f"Kontrol kuyruğu: {len(tasks)} ürün · Doğrulanmış: {controller_data.get('verified_count', 0)}")
+verified_tasks = [t for t in tasks if t.get("status") == "verified"]
+needs_check = [t for t in tasks if t.get("status") != "verified"]
+k1,k2,k3 = st.columns(3)
+k1.metric("Kontrol edilen aday", len(tasks))
+k2.metric("Yapılandırılmış veriden doğrulanan", len(verified_tasks))
+k3.metric("Manuel kontrol gereken", len(needs_check))
 if tasks:
     for task in tasks:
-        with st.expander(f"{task.get('id')} · {task.get('query','Ürün adayı')}"):
-            st.write(task.get("rule", ""))
-            if task.get("discovery_url"):
-                st.markdown(f"[Keşif kaynağı]({task['discovery_url']})")
+        label = "Doğrulandı" if task.get("status") == "verified" else "Manuel kontrol gerekli"
+        with st.expander(f"{task.get('id')} · {task.get('query','Ürün adayı')} · {label}"):
+            v = task.get("verification", {})
+            if task.get("status") == "verified":
+                st.write(f"**Ürün:** {v.get('product_name')}")
+                st.write(f"**Varyant:** {v.get('variant')} · **Satıcı:** {v.get('seller')}")
+                st.write(f"**Fiyat:** {v.get('price_try')} TL · **Stok:** {v.get('availability')}")
+                st.markdown(f"[Ürün sayfasını aç]({v.get('product_url')})")
+            else:
+                st.caption(v.get("evidence_note", "Yeterli ürün verisi bulunamadı."))
+            for check in task.get("automated_checks", []):
+                st.write(f"{check.get('retailer')}: {check.get('fetch_status')} · Yapılandırılmış ürün: {check.get('products_found',0)}")
             for retailer in task.get("retailer_searches", []):
                 st.markdown(f"- [{retailer.get('retailer')}]({retailer.get('url')})")
-            st.caption("Ürün sayfası, satıcı, varyant, fiyat ve stok bilgisi henüz otomatik doğrulanmıyor.")
 else:
-    st.info("Controller, Search adayları geldikten sonra doğrulama görevlerini oluşturacak.")
+    st.info("Controller henüz ürün adayı almadı.")
 st.caption(controller_data.get("limitations", ""))
 
-st.subheader("Content Studio · Taslaklar")
+st.subheader("Designer · 4:5 ürün görselleri")
+design_data = read_json(DATA / "design_results.json", {"designs":[]})
+designs = {d.get("id"): d for d in design_data.get("designs", [])}
+if designs:
+    for design in design_data.get("designs", []):
+        image_path = DATA / design.get("image_file", "")
+        if image_path.exists():
+            with st.expander(design.get("title", "Görsel taslağı")):
+                components.html(image_path.read_text(encoding="utf-8"), height=540, scrolling=True)
+                st.caption("Görsel taslağı — yayınlanmadı.")
+else:
+    st.info("Görsel tasarımı, Controller doğrulamasından geçen ürünler için otomatik hazırlanır.")
+st.caption(design_data.get("limitations", "Doğrulanmamış ürünler için görsel üretilmez."))
+
+st.subheader("Content Studio · Paylaşım taslakları")
 content_data = read_json(DATA / "content_drafts.json", {"drafts":[]})
 drafts = content_data.get("drafts", [])
 if drafts:
     for draft in drafts:
         with st.expander(draft.get("title", "İçerik taslağı")):
             st.text(draft.get("caption", ""))
+            image_path = DATA / draft.get("image_file", "")
+            if draft.get("image_file") and image_path.exists():
+                components.html(image_path.read_text(encoding="utf-8"), height=540, scrolling=True)
             st.caption(draft.get("note", ""))
 else:
-    st.info("Henüz doğrulanmış ürün olmadığı için paylaşım taslağı oluşturulmadı. Bu, yanlış fiyatla paylaşım yapılmasını önler.")
+    st.info("Henüz tüm alanları doğrulanmış ve stokta görünen ürün yok. Bu nedenle paylaşım taslağı oluşturulmadı.")
 st.caption(content_data.get("limitations", ""))
 
 st.subheader("Reporting · Günlük rapor")
