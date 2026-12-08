@@ -32,7 +32,7 @@ jobs:
         run: pip install -r virtual_office/requirements.txt
       - name: Check Python syntax and image dependency
         run: |
-          python -m py_compile virtual_office/app.py virtual_office/scripts/radar.py virtual_office/scripts/search.py virtual_office/scripts/controller.py virtual_office/scripts/content.py virtual_office/scripts/reporting.py virtual_office/scripts/designer.py virtual_office/scripts/smoke_test.py
+          python -m py_compile virtual_office/app.py virtual_office/scripts/radar.py virtual_office/scripts/search.py virtual_office/scripts/controller.py virtual_office/scripts/content.py virtual_office/scripts/reporting.py virtual_office/scripts/designer.py virtual_office/scripts/smoke_test.py virtual_office/scripts/editorial_pipeline.py
           python -c "from PIL import Image, ImageDraw, ImageFont; print('Pillow image generation ready')"
       - name: Run offline content smoke tests
         run: python virtual_office/scripts/smoke_test.py
@@ -60,13 +60,15 @@ jobs:
         run: python virtual_office/scripts/designer.py
       - name: Run content draft manager
         run: python virtual_office/scripts/content.py
+      - name: Build sourced editorial product posts
+        run: python virtual_office/scripts/editorial_pipeline.py
       - name: Generate report
         run: python virtual_office/scripts/reporting.py
       - name: Save radar and search results
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add virtual_office/data/radar_results.json virtual_office/data/search_results.json virtual_office/data/controller_results.json virtual_office/data/design_results.json virtual_office/data/content_drafts.json virtual_office/data/daily_scope_report.csv virtual_office/data/generated_posts/ virtual_office/data/manual_verification_template.csv
+          git add virtual_office/data/radar_results.json virtual_office/data/search_results.json virtual_office/data/controller_results.json virtual_office/data/design_results.json virtual_office/data/content_drafts.json virtual_office/data/daily_scope_report.csv virtual_office/data/generated_posts/ virtual_office/data/manual_drafts.json virtual_office/data/manual_verification_template.csv
           if ! git diff --cached --quiet; then
             git commit -m "Update Daily Scope research results"
             # Reconcile overlapping scheduled/manual runs before saving outputs.
