@@ -75,9 +75,14 @@ def is_relevant(item):
         return False
     if item.get("signal_type") == "trending_search":
         return True
-    # News results require a concrete product term. Commercial wording boosts
-    # priority but is not mandatory, since useful product reviews often omit it.
-    return True
+    # News headlines must show shopping intent, not merely mention a product
+    # in a local event, lifestyle story or general editorial article.
+    intent_signals = COMMERCIAL_SIGNALS + [
+        "en iyi", "en çok tercih edilen", "favori", "önerilen",
+        "karşılaştırma", "satın alma rehberi", "ürün rehberi",
+        "tavsiye", "alternatifleri"
+    ]
+    return any(term in low for term in intent_signals)
 
 def main():
     radar = json.loads(RADAR.read_text(encoding="utf-8")) if RADAR.exists() else {}
