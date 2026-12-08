@@ -1,32 +1,40 @@
 # Daily Scope — Virtual Office
 
-Daily Scope, Türkiye odaklı ürün keşfi ve Instagram paylaşım taslağı hazırlamak için Streamlit tabanlı bir araştırma panelidir.
+Türkiye odaklı ürün keşfi, doğrulama ve Instagram içerik hazırlığı için Streamlit tabanlı sanal ofis.
 
-## Uygulama
-- Panel: https://dailyscope.streamlit.app/
+## Panel
+- Canlı adres: https://dailyscope.streamlit.app/
 - Streamlit ana dosyası: `virtual_office/app.py`
-- Ajanlar ve veriler: `virtual_office/data/`
-- Zamanlanmış iş akışı: `.github/workflows/virtual-office-scheduler.yml` (6 saatte bir)
+- Her ajan için ayrı menü: Ofis, Radar, Search, Controller, Designer, Content, Manager, Reporting.
+- 3D açık ofis: sürükleyerek döndürme, tekerlekle yakınlaştırma ve masa seçimi.
+- Streamlit Community Cloud ayarında ana dosya `virtual_office/app.py` olmalıdır.
 
-## İş akışı
-1. **Radar:** Google Trends Türkiye ve Google News RSS üzerinden keşif sinyalleri toplar. Bunlar satış sıralaması veya satın alma verisi değildir.
-2. **Search:** Ürün adı içeren sinyallerde açık satın alma/fiyat/inceleme niyeti arar ve Trendyol, Amazon Türkiye, Hepsiburada arama bağlantıları üretir.
-3. **Controller:** En fazla 4 adayı üç mağazanın herkese açık yapılandırılmış ürün verisinden kontrol eder. Ürün adı, varyant, satıcı, TRY fiyatı ve stok bilgisi birlikte doğrulanmadan ürün onaylanmaz.
-4. **Designer / Content:** Doğrulanan ürün için 1080×1350 PNG/SVG ve açıklama/hashtag taslağı üretir. Ürün fotoğrafı bu otomatik akışta alınmaz.
-5. **Manuel doğrulama:** Panelde CSV şablonu indirilebilir. Kullanıcı mağazada kontrol ettiği ürün bilgilerini CSV ile yükleyebilir; ürün fotoğrafını ayrıca yükleyerek 4:5 görsel oluşturabilir.
-6. **Reporting:** Araştırma ve doğrulama sonuçlarını CSV raporuna aktarır.
+## Ajan akışı
+1. Radar: Google Trends Türkiye ve Google News RSS keşif sinyalleri.
+2. Search: alışveriş niyeti bulunan somut ürün adaylarını filtreler ve mağaza arama bağlantıları üretir.
+3. Controller: herkese açık ürün yapılandırılmış verisini kontrol eder; ürün adı, varyant, satıcı, TRY fiyatı ve stok bilgisi birlikte bulunmadan doğrulamaz.
+4. Designer: doğrulanmış ürünler için 1080×1350 PNG/SVG taslağı üretir.
+5. Content: caption ve hashtag taslağı üretir.
+6. Manager: taslakları onaylama/reddetme ekranı sağlar.
+7. Reporting: CSV operasyon raporu üretir.
 
-## Panel kullanımı
-- Radar ve Search bölümlerinden keşifleri incele.
-- Controller bölümünde mağaza erişim durumlarını ve manuel kontrol bağlantılarını gör.
-- Manuel doğrulama CSV şablonunu indir; ürün adı, varyant, satıcı, fiyat, stok ve kontrol zamanını doldur.
-- Doldurulmuş CSV'yi yükle. İstersen her ürün için ürün fotoğrafı da ekle.
-- Görseli PNG, açıklamayı TXT olarak indir. Yüklenen CSV ve fotoğraflar mevcut Streamlit oturumu içindir; kalıcı arşiv garantisi yoktur.
+## Manuel doğrulama
+Controller menüsünden CSV şablonunu indir, ürün sayfasında kontrol ettiğin alanları doldur ve tekrar yükle. Ürün fotoğrafını da ekleyerek 4:5 PNG oluşturabilirsin. Bu manuel dosyalar Streamlit oturumu içinde işlenir; kalıcı ürün arşivi değildir.
 
-## Bilinen sınırlar
-- Son doğrulama denemesinde Trendyol robots.txt erişimi engelledi, Hepsiburada robots.txt 403 döndürdü, Amazon Türkiye'de 503 ve boş yapılandırılmış sonuçlar görüldü. Bu engeller aşılmaz.
-- Mağaza arama bağlantısı fiyat veya stok kanıtı değildir. Otomatik doğrulama ancak tüm zorunlu bilgiler yapılandırılmış veride bulunduğunda başarılı olur.
-- Haber başlıkları ürün satış verisi değildir. Arama filtresi zayıf/editoryal adayları azaltmak için satın alma niyeti şartını sıkılaştırır.
-- Instagram otomatik yayınlama kapalıdır. Kullanıcı içeriği indirip kendi hesabında manuel paylaşır.
-- GitHub Actions araştırmayı 6 saatte bir çalıştırır; kesintisiz tarayıcı veya sürekli açık ajan değildir.
-- Streamlit panelinin canlı ortam testi ayrıca yapılmalıdır.
+## Zamanlama
+GitHub Actions iş akışı `.github/workflows/virtual-office-scheduler.yml` 6 saatte bir çalışır; ayrıca kod değişikliklerinde ve manuel tetiklemede çalışabilir.
+
+## Sınırlar ve açık işler
+- Trendyol robots.txt, Hepsiburada 403 ve Amazon Türkiye 503 gibi erişim engelleri aşılmaz. Otomatik doğrulama bu nedenle sıfır ürün döndürebilir.
+- Mağaza arama bağlantısı fiyat veya stok kanıtı değildir.
+- Ürün fotoğrafı mağazalardan otomatik çekilmez; manuel yükleme gerekir.
+- Manager onayları şu an uygulamanın yerel dosyasına yazılır. Streamlit yeniden başlatma/yeniden dağıtımında kalıcılık garantisi yoktur. Kalıcı onay ve ürün arşivi için kalıcı veritabanı veya güvenli GitHub entegrasyonu yapılandırılmalıdır.
+- Instagram otomatik paylaşımı kapalıdır. Onay, Instagram'da yayınlama anlamına gelmez.
+- 3D ofis etkileşimli görsel arayüzdür; ajanların gerçek çalışma durumu ilgili menü sekmelerinde gösterilir.
+- Canlı Streamlit dağıtımının tarayıcı testi ayrıca yapılmalıdır.
+
+## Yerel çalıştırma
+```bash
+pip install -r virtual_office/requirements.txt
+streamlit run virtual_office/app.py
+```
