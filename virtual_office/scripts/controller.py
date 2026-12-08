@@ -16,8 +16,8 @@ DATA = ROOT / "data"
 SEARCH = DATA / "search_results.json"
 OUT = DATA / "controller_results.json"
 TEMPLATE = DATA / "manual_verification_template.csv"
-MAX_CANDIDATES = 8
-MAX_RETAILERS_PER_CANDIDATE = 3
+MAX_CANDIDATES = 4
+MAX_RETAILERS_PER_CANDIDATE = 2
 TIMEOUT = 10
 USER_AGENT = "DailyScopeResearchBot/1.0 (+https://github.com/huseyinbicakci/dailyscope)"
 
