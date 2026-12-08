@@ -226,24 +226,36 @@ if uploaded_checks is not None:
 
 st.subheader("Designer · 4:5 ürün görselleri")
 design_data = read_json(DATA / "design_results.json", {"designs":[]})
-designs = {d.get("id"): d for d in design_data.get("designs", [])}
+designs = design_data.get("designs", [])
 if designs:
-    for design in design_data.get("designs", []):
-        image_path = DATA / design.get("image_file", "")
-        if image_path.exists():
-            with st.expander(design.get("title", "Görsel taslağı")):
-                svg_content = image_path.read_text(encoding="utf-8")
+    for design in designs:
+        png_path = DATA / design.get("image_file_png", "")
+        svg_path = DATA / design.get("image_file", "")
+        with st.expander(design.get("title", "Görsel taslağı")):
+            if png_path.exists():
+                st.image(png_path.read_bytes(), caption="1080 × 1350 PNG · Yayın öncesi ürün fotoğrafı eklenmeli")
+                st.download_button(
+                    "Instagram görselini indir (PNG)",
+                    data=png_path.read_bytes(),
+                    file_name=png_path.name,
+                    mime="image/png",
+                    key=f"download_design_png_{design.get('id')}"
+                )
+            elif svg_path.exists():
+                svg_content = svg_path.read_text(encoding="utf-8")
                 components.html(svg_content, height=540, scrolling=True)
                 st.download_button(
                     "Görseli indir (SVG)",
                     data=svg_content.encode("utf-8"),
-                    file_name=image_path.name,
+                    file_name=svg_path.name,
                     mime="image/svg+xml",
-                    key=f"download_design_{design.get('id')}"
+                    key=f"download_design_svg_{design.get('id')}"
                 )
-                st.caption("Görsel taslağı — henüz yayınlanmadı.")
+            else:
+                st.warning("Görsel dosyası henüz bulunamadı.")
+            st.caption("Taslak görsel otomatik yayınlanmaz. Ürün fotoğrafı yer tutucudur.")
 else:
-    st.info("Görsel tasarımı, Controller doğrulamasından geçen ürünler için otomatik hazırlanır.")
+    st.info("Görsel tasarımı, Controller doğrulamasından geçen ürünler için hazırlanır.")
 st.caption(design_data.get("limitations", "Doğrulanmamış ürünler için görsel üretilmez."))
 
 st.subheader("Content Studio · Paylaşım taslakları")
@@ -253,28 +265,27 @@ if drafts:
     for draft in drafts:
         with st.expander(draft.get("title", "İçerik taslağı")):
             caption_text = draft.get("caption", "")
-            st.text(caption_text)
+            st.text_area("Paylaşım açıklaması", caption_text, height=190, key=f"caption_view_{draft.get('id')}")
             st.download_button(
-                "Açıklamayı indir",
+                "Açıklamayı indir (TXT)",
                 data=caption_text.encode("utf-8"),
                 file_name=f"{draft.get('id', 'daily-scope')}_caption.txt",
                 mime="text/plain",
                 key=f"download_caption_{draft.get('id')}"
             )
-            image_path = DATA / draft.get("image_file", "")
-            if draft.get("image_file") and image_path.exists():
-                svg_content = image_path.read_text(encoding="utf-8")
-                components.html(svg_content, height=540, scrolling=True)
+            png_path = DATA / draft.get("image_file_png", "")
+            if png_path.exists():
+                st.image(png_path.read_bytes(), caption="1080 × 1350 PNG taslağı")
                 st.download_button(
-                    "Paylaşım görselini indir (SVG)",
-                    data=svg_content.encode("utf-8"),
-                    file_name=image_path.name,
-                    mime="image/svg+xml",
-                    key=f"download_post_{draft.get('id')}"
+                    "Paylaşım görselini indir (PNG)",
+                    data=png_path.read_bytes(),
+                    file_name=png_path.name,
+                    mime="image/png",
+                    key=f"download_post_png_{draft.get('id')}"
                 )
             st.caption(draft.get("note", ""))
 else:
-    st.info("Henüz tüm alanları doğrulanmış ve stokta görünen ürün yok. Bu nedenle paylaşım taslağı oluşturulmadı.")
+    st.info("Henüz tüm alanları doğrulanmış ve stokta görünen ürün yok. Manuel doğrulama CSV'si yükleyerek oturum içinde görsel ve açıklama taslağı hazırlayabilirsin.")
 st.caption(content_data.get("limitations", ""))
 
 st.subheader("Reporting · Günlük rapor")
