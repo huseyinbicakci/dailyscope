@@ -416,8 +416,11 @@ with tabs[4]:
             svg=DATA / design.get("image_file","")
             with st.expander(design.get("title","Görsel taslağı")):
                 if png.is_file():
-                    st.image(png.read_bytes(),caption="1080 × 1350 PNG · Otomatik ürün fotoğrafı içermez")
-                    st.download_button("PNG indir",png.read_bytes(),file_name=png.name,mime="image/png",key=f"designer_png_{design.get('id')}")
+                    image_bytes = png.read_bytes()
+                    st.image(image_bytes, caption="Küçük önizleme · 1080 × 1350", width=220)
+                    with st.expander("Görseli büyüt"):
+                        st.image(image_bytes, caption="Designer tarafından oluşturulan tam boy görsel", use_container_width=True)
+                    st.download_button("PNG indir",image_bytes,file_name=png.name,mime="image/png",key=f"designer_png_{design.get('id')}")
                 elif svg.is_file():
                     st.code(svg.read_text(encoding="utf-8"),language="xml")
                 else: st.warning("Görsel dosyası bulunamadı.")
@@ -437,7 +440,9 @@ with tabs[5]:
                 image_path=DATA / draft.get("image_file_png","")
                 if image_path.is_file():
                     image_bytes = image_path.read_bytes()
-                    st.image(image_bytes,caption="Hazır görsel taslağı")
+                    st.image(image_bytes,caption="Küçük önizleme · 1080 × 1350",width=220)
+                    with st.expander("Görseli büyüt"):
+                        st.image(image_bytes,caption="Designer tarafından oluşturulan tam boy görsel",use_container_width=True)
                     st.download_button("PNG indir",image_bytes,file_name=image_path.name,mime="image/png",key=f"content_png_{draft.get('id')}")
                 elif draft.get("image_base64"):
                     image_bytes = base64.b64decode(draft["image_base64"])
@@ -466,15 +471,21 @@ with tabs[6]:
                 st.markdown(f"**{draft.get('title','İçerik')}**")
                 st.caption(f"Durum: { {'pending':'Onay bekliyor','approved':'Onaylandı','rejected':'Reddedildi'}.get(current,current) } · {did}")
                 if draft.get("image_base64"):
-                    st.image(base64.b64decode(draft["image_base64"]), caption="İncelenecek paylaşım görseli", width=420)
+                    image_bytes = base64.b64decode(draft["image_base64"])
+                    st.image(image_bytes, caption="Küçük önizleme", width=220)
+                    with st.expander("Görseli büyüt"):
+                        st.image(image_bytes, caption="Tam boy paylaşım görseli", use_container_width=True)
                 elif draft.get("image_svg"):
                     st.markdown(draft["image_svg"], unsafe_allow_html=True)
                 else:
                     preview_path = DATA / draft.get("image_file_png", "")
                     if preview_path.is_file():
-                        st.image(preview_path.read_bytes(), caption="İncelenecek paylaşım görseli", width=420)
+                        image_bytes = preview_path.read_bytes()
+                        st.image(image_bytes, caption="Küçük önizleme", width=220)
+                        with st.expander("Görseli büyüt"):
+                            st.image(image_bytes, caption="Tam boy paylaşım görseli", use_container_width=True)
                     else:
-                        st.caption("Görsel dosyası bu taslağa henüz eklenmedi.")
+                        st.caption("Designer görseli henüz bulunamadı; görsel olmadan onay verilemez.")
                 st.text_area("Paylaşım açıklaması", draft.get("caption", ""), height=150, key=f"approval_caption_{did}")
                 if draft.get("product_url"): st.markdown(f"[Ürün sayfasını aç]({draft['product_url']})")
                 if current=="pending":
