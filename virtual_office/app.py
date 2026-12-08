@@ -311,8 +311,9 @@ search_data = read_json(FILES["search"], {"status": "waiting", "candidates": []}
 controller = read_json(FILES["controller"], {"status": "waiting", "tasks": []})
 design_data = read_json(FILES["design"], {"designs": []})
 content_data = read_json(FILES["content"], {"drafts": []})
+manual_drafts, _, manual_drafts_remote = github_read_json("virtual_office/data/manual_drafts.json", [])
 approvals, approvals_sha, approvals_remote = load_approvals()
-drafts = content_data.get("drafts", [])
+drafts = content_data.get("drafts", []) + (manual_drafts if isinstance(manual_drafts, list) else [])
 tasks = controller.get("tasks", [])
 verified = [x for x in tasks if x.get("status") == "verified"]
 pending = [x for x in drafts if next((a.get("status") for a in approvals if a.get("id") == x.get("id")), "pending") == "pending"]
@@ -457,9 +458,12 @@ with tabs[6]:
             with st.container(border=True):
                 st.markdown(f"**{draft.get('title','İçerik')}**")
                 st.caption(f"Durum: { {'pending':'Onay bekliyor','approved':'Onaylandı','rejected':'Reddedildi'}.get(current,current) } · {did}")
-                preview_path = DATA / draft.get("image_file_png", "")
-                if preview_path.exists():
-                    st.image(preview_path.read_bytes(), caption="İncelenecek paylaşım görseli", width=420)
+                if draft.get("image_base64"):
+                    st.image(base64.b64decode(draft["image_base64"]), caption="İncelenecek paylaşım görseli", width=420)
+                else:
+                    preview_path = DATA / draft.get("image_file_png", "")
+                    if preview_path.exists():
+                        st.image(preview_path.read_bytes(), caption="İncelenecek paylaşım görseli", width=420)
                 st.text_area("Paylaşım açıklaması", draft.get("caption", ""), height=150, key=f"approval_caption_{did}")
                 if draft.get("product_url"): st.markdown(f"[Ürün sayfasını aç]({draft['product_url']})")
                 if current=="pending":
