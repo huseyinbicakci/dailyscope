@@ -25,6 +25,10 @@
         {
           "name": "Trendyol ürün sayfası",
           "url": "https://www.trendyol.com/gliss/sac-bakimi-aqua-revive-nemlendirici-sampuan-400-ml-p-764148491"
+        },
+        {
+          "name": "Kozmetre fiyat karşılaştırması",
+          "url": "https://kozmetre.com/urun/gliss-aqua-revive-sampuan/"
         }
       ],
       "claims": [
@@ -33,8 +37,36 @@
         "Normal ve kuru saçlar için konumlandırılmıştır"
       ],
       "price_try": null,
-      "price_status": "Bu gönderide fiyat iddiası kullanılmıyor; mağaza fiyatları aynı anda doğrulanmadı.",
-      "research_note": "Ürün kimliği ve ambalaj görseli birden fazla ürün sayfasında eşleşiyor. Bu ilk pilot, fiyat fırsatı değil ürün keşfi gönderisidir."
+      "price_status": "08.12.2026 kontrolü: Trendyol 170 TL; Gratis 229 TL; Rossmann 280 TL (Rossmann Card 229 TL). Fiyat ve stok mağazada değişebilir.",
+      "research_note": "Ürün kimliği ve ambalaj görseli birden fazla ürün sayfasında eşleşiyor. Bu ilk pilot, fiyat fırsatı değil ürün keşfi gönderisidir.",
+      "prices": [
+        {
+          "store": "Trendyol",
+          "price_try": 170,
+          "member_price_try": null,
+          "url": "https://www.trendyol.com/gliss-aqua-revive-y-s60947",
+          "checked_at": "2026-12-08",
+          "source": "Trendyol result; exact 400 ml single bottle"
+        },
+        {
+          "store": "Gratis",
+          "price_try": 229,
+          "member_price_try": null,
+          "url": "https://www.gratis.com/sampuan/gliss-aqua-revive-sampuan-400-ml-p-10200711",
+          "checked_at": "2026-12-08",
+          "source": "Kozmetre comparison, checked 08.12.2026 00:09"
+        },
+        {
+          "store": "Rossmann",
+          "price_try": 280,
+          "member_price_try": 229,
+          "url": "https://www.rossmann.com.tr/kisisel-bakim/gliss-sampuan-aqua-revive-400-ml-p-st24030483",
+          "checked_at": "2026-12-08",
+          "source": "Rossmann official page 280 TL; Kozmetre Rossmann Card 229 TL, checked 07.12.2026 22:28"
+        }
+      ],
+      "price_source": "Kozmetre karşılaştırması ve mağaza sayfaları",
+      "price_reference": "https://kozmetre.com/urun/gliss-aqua-revive-sampuan/"
     }
   ]
 }
