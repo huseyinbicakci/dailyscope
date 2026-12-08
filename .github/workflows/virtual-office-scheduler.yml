@@ -32,8 +32,10 @@ jobs:
         run: pip install -r virtual_office/requirements.txt
       - name: Check Python syntax and image dependency
         run: |
-          python -m py_compile virtual_office/app.py virtual_office/scripts/radar.py virtual_office/scripts/search.py virtual_office/scripts/controller.py virtual_office/scripts/content.py virtual_office/scripts/reporting.py virtual_office/scripts/designer.py
+          python -m py_compile virtual_office/app.py virtual_office/scripts/radar.py virtual_office/scripts/search.py virtual_office/scripts/controller.py virtual_office/scripts/content.py virtual_office/scripts/reporting.py virtual_office/scripts/designer.py virtual_office/scripts/smoke_test.py
           python -c "from PIL import Image, ImageDraw, ImageFont; print('Pillow image generation ready')"
+      - name: Run offline content smoke tests
+        run: python virtual_office/scripts/smoke_test.py
       - name: Run Social Media Radar
         run: python virtual_office/scripts/radar.py
       - name: Run Search agent
