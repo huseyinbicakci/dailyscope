@@ -1,6 +1,6 @@
 {
   "status": "ok",
-  "checked_at_utc": "2026-12-08T05:09:07.131923+00:00",
+  "checked_at_utc": "2026-12-08T05:09:57.276374+00:00",
   "task_count": 4,
   "fetch_count": 12,
   "retailer_count_checked": 3,
@@ -8,118 +8,6 @@
   "tasks": [
     {
       "id": "DS-001",
-      "query": "Sezonun En Favori 22 Advent Takvimi",
-      "category": "beauty",
-      "discovery_source": "Google News RSS",
-      "discovery_url": "https://news.google.com/rss/articles/CBMickFVX3lxTE9ZaU1rb1NuWXQ1S1gza01sVlluYnljWW5RVlY3UWZIS2g5R1NzX1cwQmtaNkNOVEpheTJ3bVVDNVdaZzFXUkFJZDVqSVdZMC1KUEVOODRJWkZ1MVMtVkJoV0RhZldPT004cU1xMFhxNGRldw?oc=5",
-      "retailer_searches": [
-        {
-          "retailer": "Trendyol",
-          "url": "https://www.trendyol.com/sr?q=Sezonun+En+Favori+22+Advent+Takvimi+cilt+bak%C4%B1m%C4%B1+kozmetik"
-        },
-        {
-          "retailer": "Amazon Türkiye",
-          "url": "https://www.amazon.com.tr/s?k=Sezonun+En+Favori+22+Advent+Takvimi+cilt+bak%C4%B1m%C4%B1+kozmetik"
-        },
-        {
-          "retailer": "Hepsiburada",
-          "url": "https://www.hepsiburada.com/ara?q=Sezonun+En+Favori+22+Advent+Takvimi+cilt+bak%C4%B1m%C4%B1+kozmetik"
-        }
-      ],
-      "automated_checks": [
-        {
-          "retailer": "Trendyol",
-          "search_url": "https://www.trendyol.com/sr?q=Sezonun+En+Favori+22+Advent+Takvimi+cilt+bak%C4%B1m%C4%B1+kozmetik",
-          "fetch_status": "robots_disallowed",
-          "products_found": 0,
-          "checked_at_utc": "2026-12-08T05:08:47.975055+00:00"
-        },
-        {
-          "retailer": "Amazon Türkiye",
-          "search_url": "https://www.amazon.com.tr/s?k=Sezonun+En+Favori+22+Advent+Takvimi+cilt+bak%C4%B1m%C4%B1+kozmetik",
-          "fetch_status": "ok",
-          "products_found": 0,
-          "checked_at_utc": "2026-12-08T05:08:50.247699+00:00"
-        },
-        {
-          "retailer": "Hepsiburada",
-          "search_url": "https://www.hepsiburada.com/ara?q=Sezonun+En+Favori+22+Advent+Takvimi+cilt+bak%C4%B1m%C4%B1+kozmetik",
-          "fetch_status": "robots_http_403",
-          "products_found": 0,
-          "checked_at_utc": "2026-12-08T05:08:51.627234+00:00"
-        }
-      ],
-      "verification": {
-        "product_url": "",
-        "product_name": "",
-        "variant": "",
-        "seller": "",
-        "price_try": null,
-        "availability": "not_verified",
-        "checked_at_utc": "",
-        "evidence_note": "Mağaza erişimi veya eksiksiz yapılandırılmış ürün verisi bulunamadı."
-      },
-      "status": "needs_manual_verification",
-      "rule": "Ürün, varyant/SKU, satıcı, TRY fiyatı ve stokta bilgisi birlikte doğrulanmadan ürün onaylanmaz."
-    },
-    {
-      "id": "DS-002",
-      "query": "2027 yılbaşı elbise modelleri! Mini, midi ve uzun elbiselerde öne çıkan trendler",
-      "category": "fashion",
-      "discovery_source": "Google News RSS",
-      "discovery_url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOZ2pQOXB4c0J6MFNacjdNN21mUXdRekNnTTdaTGlLbzJfM2hidndMcTZCcGRIYzEzVndwc0xrNkhGdXRyeGJDV3B6SFNVcjZ1T3QzbkRJdEJ0Wm5MNkNfQi1UNDVNMERod1lWNjNoSDYyM2FNZFJrNGoxYXJIa2lYdmY4RmZqTDVmTUFKVHRUOEMzNTBLcVpjX21LRmlEYlVrWXc?oc=5",
-      "retailer_searches": [
-        {
-          "retailer": "Trendyol",
-          "url": "https://www.trendyol.com/sr?q=2027+y%C4%B1lba%C5%9F%C4%B1+elbise+modelleri%21+Mini%2C+midi+ve+uzun+elbiselerde+%C3%B6ne+%C3%A7%C4%B1kan+trendler+moda+aksesuar"
-        },
-        {
-          "retailer": "Amazon Türkiye",
-          "url": "https://www.amazon.com.tr/s?k=2027+y%C4%B1lba%C5%9F%C4%B1+elbise+modelleri%21+Mini%2C+midi+ve+uzun+elbiselerde+%C3%B6ne+%C3%A7%C4%B1kan+trendler+moda+aksesuar"
-        },
-        {
-          "retailer": "Hepsiburada",
-          "url": "https://www.hepsiburada.com/ara?q=2027+y%C4%B1lba%C5%9F%C4%B1+elbise+modelleri%21+Mini%2C+midi+ve+uzun+elbiselerde+%C3%B6ne+%C3%A7%C4%B1kan+trendler+moda+aksesuar"
-        }
-      ],
-      "automated_checks": [
-        {
-          "retailer": "Trendyol",
-          "search_url": "https://www.trendyol.com/sr?q=2027+y%C4%B1lba%C5%9F%C4%B1+elbise+modelleri%21+Mini%2C+midi+ve+uzun+elbiselerde+%C3%B6ne+%C3%A7%C4%B1kan+trendler+moda+aksesuar",
-          "fetch_status": "robots_disallowed",
-          "products_found": 0,
-          "checked_at_utc": "2026-12-08T05:08:53.074268+00:00"
-        },
-        {
-          "retailer": "Amazon Türkiye",
-          "search_url": "https://www.amazon.com.tr/s?k=2027+y%C4%B1lba%C5%9F%C4%B1+elbise+modelleri%21+Mini%2C+midi+ve+uzun+elbiselerde+%C3%B6ne+%C3%A7%C4%B1kan+trendler+moda+aksesuar",
-          "fetch_status": "ok",
-          "products_found": 0,
-          "checked_at_utc": "2026-12-08T05:08:55.173092+00:00"
-        },
-        {
-          "retailer": "Hepsiburada",
-          "search_url": "https://www.hepsiburada.com/ara?q=2027+y%C4%B1lba%C5%9F%C4%B1+elbise+modelleri%21+Mini%2C+midi+ve+uzun+elbiselerde+%C3%B6ne+%C3%A7%C4%B1kan+trendler+moda+aksesuar",
-          "fetch_status": "robots_http_403",
-          "products_found": 0,
-          "checked_at_utc": "2026-12-08T05:08:56.498529+00:00"
-        }
-      ],
-      "verification": {
-        "product_url": "",
-        "product_name": "",
-        "variant": "",
-        "seller": "",
-        "price_try": null,
-        "availability": "not_verified",
-        "checked_at_utc": "",
-        "evidence_note": "Mağaza erişimi veya eksiksiz yapılandırılmış ürün verisi bulunamadı."
-      },
-      "status": "needs_manual_verification",
-      "rule": "Ürün, varyant/SKU, satıcı, TRY fiyatı ve stokta bilgisi birlikte doğrulanmadan ürün onaylanmaz."
-    },
-    {
-      "id": "DS-003",
       "query": "Telefon alacaklar dikkat! Fiyatlara zam kapıda: Ucuz modeller piyasadan silinebilir!",
       "category": "tech",
       "discovery_source": "Google News RSS",
@@ -144,21 +32,133 @@
           "search_url": "https://www.trendyol.com/sr?q=Telefon+alacaklar+dikkat%21+Fiyatlara+zam+kap%C4%B1da%3A+Ucuz+modeller+piyasadan+silinebilir%21+teknoloji+aksesuar",
           "fetch_status": "robots_disallowed",
           "products_found": 0,
-          "checked_at_utc": "2026-12-08T05:08:57.943106+00:00"
+          "checked_at_utc": "2026-12-08T05:09:38.787588+00:00"
         },
         {
           "retailer": "Amazon Türkiye",
           "search_url": "https://www.amazon.com.tr/s?k=Telefon+alacaklar+dikkat%21+Fiyatlara+zam+kap%C4%B1da%3A+Ucuz+modeller+piyasadan+silinebilir%21+teknoloji+aksesuar",
           "fetch_status": "ok",
           "products_found": 0,
-          "checked_at_utc": "2026-12-08T05:08:59.932150+00:00"
+          "checked_at_utc": "2026-12-08T05:09:40.385468+00:00"
         },
         {
           "retailer": "Hepsiburada",
           "search_url": "https://www.hepsiburada.com/ara?q=Telefon+alacaklar+dikkat%21+Fiyatlara+zam+kap%C4%B1da%3A+Ucuz+modeller+piyasadan+silinebilir%21+teknoloji+aksesuar",
           "fetch_status": "robots_http_403",
           "products_found": 0,
-          "checked_at_utc": "2026-12-08T05:09:01.239012+00:00"
+          "checked_at_utc": "2026-12-08T05:09:41.697298+00:00"
+        }
+      ],
+      "verification": {
+        "product_url": "",
+        "product_name": "",
+        "variant": "",
+        "seller": "",
+        "price_try": null,
+        "availability": "not_verified",
+        "checked_at_utc": "",
+        "evidence_note": "Mağaza erişimi veya eksiksiz yapılandırılmış ürün verisi bulunamadı."
+      },
+      "status": "needs_manual_verification",
+      "rule": "Ürün, varyant/SKU, satıcı, TRY fiyatı ve stokta bilgisi birlikte doğrulanmadan ürün onaylanmaz."
+    },
+    {
+      "id": "DS-002",
+      "query": "HMD'den çok ucuz telefon geliyor: Akıllı saat kadar ekranı var!",
+      "category": "tech",
+      "discovery_source": "Google News RSS",
+      "discovery_url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPa3BNTGdRQW9FV0thUnl1ZS0wbHFFOXcxVmJ5a2d2QXg5aVZSNW52akJxdFVQSmtVcTBsUTdQWFRXaFlyZW5raHM2U2dLYnhvdmZuVktyRHlYb09GdGNiOHJ2ZktYbUE0enhnZk9mclhCRkpjbUNPcWpHOEF5Uk5BWU5OTG84Y1Z1T2JDcXNmUXlZUDhmMm82d3lIdUZkMFZHRVJ1Vl9CODQxaS1ZUjdDWlkwOGVBdm1LTTVOUW5sMW9MdnEtQnRpbA?oc=5",
+      "retailer_searches": [
+        {
+          "retailer": "Trendyol",
+          "url": "https://www.trendyol.com/sr?q=HMD%27den+%C3%A7ok+ucuz+telefon+geliyor%3A+Ak%C4%B1ll%C4%B1+saat+kadar+ekran%C4%B1+var%21+teknoloji+aksesuar"
+        },
+        {
+          "retailer": "Amazon Türkiye",
+          "url": "https://www.amazon.com.tr/s?k=HMD%27den+%C3%A7ok+ucuz+telefon+geliyor%3A+Ak%C4%B1ll%C4%B1+saat+kadar+ekran%C4%B1+var%21+teknoloji+aksesuar"
+        },
+        {
+          "retailer": "Hepsiburada",
+          "url": "https://www.hepsiburada.com/ara?q=HMD%27den+%C3%A7ok+ucuz+telefon+geliyor%3A+Ak%C4%B1ll%C4%B1+saat+kadar+ekran%C4%B1+var%21+teknoloji+aksesuar"
+        }
+      ],
+      "automated_checks": [
+        {
+          "retailer": "Trendyol",
+          "search_url": "https://www.trendyol.com/sr?q=HMD%27den+%C3%A7ok+ucuz+telefon+geliyor%3A+Ak%C4%B1ll%C4%B1+saat+kadar+ekran%C4%B1+var%21+teknoloji+aksesuar",
+          "fetch_status": "robots_disallowed",
+          "products_found": 0,
+          "checked_at_utc": "2026-12-08T05:09:43.133916+00:00"
+        },
+        {
+          "retailer": "Amazon Türkiye",
+          "search_url": "https://www.amazon.com.tr/s?k=HMD%27den+%C3%A7ok+ucuz+telefon+geliyor%3A+Ak%C4%B1ll%C4%B1+saat+kadar+ekran%C4%B1+var%21+teknoloji+aksesuar",
+          "fetch_status": "ok",
+          "products_found": 0,
+          "checked_at_utc": "2026-12-08T05:09:45.172528+00:00"
+        },
+        {
+          "retailer": "Hepsiburada",
+          "search_url": "https://www.hepsiburada.com/ara?q=HMD%27den+%C3%A7ok+ucuz+telefon+geliyor%3A+Ak%C4%B1ll%C4%B1+saat+kadar+ekran%C4%B1+var%21+teknoloji+aksesuar",
+          "fetch_status": "robots_http_403",
+          "products_found": 0,
+          "checked_at_utc": "2026-12-08T05:09:46.432550+00:00"
+        }
+      ],
+      "verification": {
+        "product_url": "",
+        "product_name": "",
+        "variant": "",
+        "seller": "",
+        "price_try": null,
+        "availability": "not_verified",
+        "checked_at_utc": "",
+        "evidence_note": "Mağaza erişimi veya eksiksiz yapılandırılmış ürün verisi bulunamadı."
+      },
+      "status": "needs_manual_verification",
+      "rule": "Ürün, varyant/SKU, satıcı, TRY fiyatı ve stokta bilgisi birlikte doğrulanmadan ürün onaylanmaz."
+    },
+    {
+      "id": "DS-003",
+      "query": "Uygun fiyatlı dayanıklı akıllı saat tanıtıldı: 100 gün bekleme süresi, GPS rota takibi ve",
+      "category": "tech",
+      "discovery_source": "Google News RSS",
+      "discovery_url": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxONjhHM0oteVBTUGNZZVRXc0Zob1pqMDg4amJJQmtQNzRRSU9uWk15YXNBMmJqcXBxdngtNzVNUUZMakRmOU9DTmhUSDI5YTVKQXNPU2lVUVNNRVAzMUxXR1pEZDVUdjNiNmVXc2M1dzdFWXdKNHNrNzREanFHRFFkZ3ZzX2dJUEJqa3Eta1RqRFNxNndoYUtidHVoRXg0ZFlrSFVtVEx5eWRTbzJBdHRIYmljMV9fLWlLSGJJbDVnNkRMeHhTZTdGRU8tZTBEaXFma1JheUtZWUJnSDJBT1BLMG1oVzNhbGF3SjM2eUpQMktXLUlhM1E?oc=5",
+      "retailer_searches": [
+        {
+          "retailer": "Trendyol",
+          "url": "https://www.trendyol.com/sr?q=Uygun+fiyatl%C4%B1+dayan%C4%B1kl%C4%B1+ak%C4%B1ll%C4%B1+saat+tan%C4%B1t%C4%B1ld%C4%B1%3A+100+g%C3%BCn+bekleme+s%C3%BCresi%2C+GPS+rota+takibi+ve+teknoloji+aksesuar"
+        },
+        {
+          "retailer": "Amazon Türkiye",
+          "url": "https://www.amazon.com.tr/s?k=Uygun+fiyatl%C4%B1+dayan%C4%B1kl%C4%B1+ak%C4%B1ll%C4%B1+saat+tan%C4%B1t%C4%B1ld%C4%B1%3A+100+g%C3%BCn+bekleme+s%C3%BCresi%2C+GPS+rota+takibi+ve+teknoloji+aksesuar"
+        },
+        {
+          "retailer": "Hepsiburada",
+          "url": "https://www.hepsiburada.com/ara?q=Uygun+fiyatl%C4%B1+dayan%C4%B1kl%C4%B1+ak%C4%B1ll%C4%B1+saat+tan%C4%B1t%C4%B1ld%C4%B1%3A+100+g%C3%BCn+bekleme+s%C3%BCresi%2C+GPS+rota+takibi+ve+teknoloji+aksesuar"
+        }
+      ],
+      "automated_checks": [
+        {
+          "retailer": "Trendyol",
+          "search_url": "https://www.trendyol.com/sr?q=Uygun+fiyatl%C4%B1+dayan%C4%B1kl%C4%B1+ak%C4%B1ll%C4%B1+saat+tan%C4%B1t%C4%B1ld%C4%B1%3A+100+g%C3%BCn+bekleme+s%C3%BCresi%2C+GPS+rota+takibi+ve+teknoloji+aksesuar",
+          "fetch_status": "robots_disallowed",
+          "products_found": 0,
+          "checked_at_utc": "2026-12-08T05:09:48.267460+00:00"
+        },
+        {
+          "retailer": "Amazon Türkiye",
+          "search_url": "https://www.amazon.com.tr/s?k=Uygun+fiyatl%C4%B1+dayan%C4%B1kl%C4%B1+ak%C4%B1ll%C4%B1+saat+tan%C4%B1t%C4%B1ld%C4%B1%3A+100+g%C3%BCn+bekleme+s%C3%BCresi%2C+GPS+rota+takibi+ve+teknoloji+aksesuar",
+          "fetch_status": "ok",
+          "products_found": 0,
+          "checked_at_utc": "2026-12-08T05:09:50.184081+00:00"
+        },
+        {
+          "retailer": "Hepsiburada",
+          "search_url": "https://www.hepsiburada.com/ara?q=Uygun+fiyatl%C4%B1+dayan%C4%B1kl%C4%B1+ak%C4%B1ll%C4%B1+saat+tan%C4%B1t%C4%B1ld%C4%B1%3A+100+g%C3%BCn+bekleme+s%C3%BCresi%2C+GPS+rota+takibi+ve+teknoloji+aksesuar",
+          "fetch_status": "robots_http_403",
+          "products_found": 0,
+          "checked_at_utc": "2026-12-08T05:09:51.436647+00:00"
         }
       ],
       "verification": {
@@ -176,45 +176,45 @@
     },
     {
       "id": "DS-004",
-      "query": "Telefonunuz listede mi? Samsung bu 7 modeli 2033 yılına kadar güncel tutacak",
+      "query": "Uygun Fiyatlı ve Dayanıklı Akıllı Saat Hero D1 Neler Sunuyor?",
       "category": "tech",
       "discovery_source": "Google News RSS",
-      "discovery_url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPbUlOd3FmaVlHSDN1anRSZUNiXzBENTJTU0dzOEY2eC1BMDZBWVg4U1FQZ3YtX3FBa29xeTlRbzVHVTV0bG51RTdfX3NkZWxhOFk1di14cjVRbFUyNmNLLUc5RFljSHdDdllicnBpdkljSm96OUgzMkUtM3VyM2huTE9XX3RqVGo1Vk9KWW5EbmRaSlVfdndRZGQ0TW9IU2l5Z3BoZm54T1JRYkc3bUl3dUdzc0JFZ0pTaDJZ?oc=5",
+      "discovery_url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPeVpsT2tNU1RSdVFDWEJ1bDBlazQ3OGFJUHFDQ09GSmxZSzlkZTdfTk8tUHBNVVhzMktRc050U3JPV2lLcExWRWhYSnBfbHI2UDN4TVpaNFNvU1BFQnozd2RKc3BROEkyQy16LXdveDRRTUE3Y3RnbFpJMTZyN0F1bHdmczJjX2I4NWRJa1IyR1R1ODM3LUM4eFhhLVg4Q3liRXJIUVVB?oc=5",
       "retailer_searches": [
         {
           "retailer": "Trendyol",
-          "url": "https://www.trendyol.com/sr?q=Telefonunuz+listede+mi%3F+Samsung+bu+7+modeli+2033+y%C4%B1l%C4%B1na+kadar+g%C3%BCncel+tutacak+teknoloji+aksesuar"
+          "url": "https://www.trendyol.com/sr?q=Uygun+Fiyatl%C4%B1+ve+Dayan%C4%B1kl%C4%B1+Ak%C4%B1ll%C4%B1+Saat+Hero+D1+Neler+Sunuyor%3F+teknoloji+aksesuar"
         },
         {
           "retailer": "Amazon Türkiye",
-          "url": "https://www.amazon.com.tr/s?k=Telefonunuz+listede+mi%3F+Samsung+bu+7+modeli+2033+y%C4%B1l%C4%B1na+kadar+g%C3%BCncel+tutacak+teknoloji+aksesuar"
+          "url": "https://www.amazon.com.tr/s?k=Uygun+Fiyatl%C4%B1+ve+Dayan%C4%B1kl%C4%B1+Ak%C4%B1ll%C4%B1+Saat+Hero+D1+Neler+Sunuyor%3F+teknoloji+aksesuar"
         },
         {
           "retailer": "Hepsiburada",
-          "url": "https://www.hepsiburada.com/ara?q=Telefonunuz+listede+mi%3F+Samsung+bu+7+modeli+2033+y%C4%B1l%C4%B1na+kadar+g%C3%BCncel+tutacak+teknoloji+aksesuar"
+          "url": "https://www.hepsiburada.com/ara?q=Uygun+Fiyatl%C4%B1+ve+Dayan%C4%B1kl%C4%B1+Ak%C4%B1ll%C4%B1+Saat+Hero+D1+Neler+Sunuyor%3F+teknoloji+aksesuar"
         }
       ],
       "automated_checks": [
         {
           "retailer": "Trendyol",
-          "search_url": "https://www.trendyol.com/sr?q=Telefonunuz+listede+mi%3F+Samsung+bu+7+modeli+2033+y%C4%B1l%C4%B1na+kadar+g%C3%BCncel+tutacak+teknoloji+aksesuar",
+          "search_url": "https://www.trendyol.com/sr?q=Uygun+Fiyatl%C4%B1+ve+Dayan%C4%B1kl%C4%B1+Ak%C4%B1ll%C4%B1+Saat+Hero+D1+Neler+Sunuyor%3F+teknoloji+aksesuar",
           "fetch_status": "robots_disallowed",
           "products_found": 0,
-          "checked_at_utc": "2026-12-08T05:09:02.743215+00:00"
+          "checked_at_utc": "2026-12-08T05:09:52.891158+00:00"
         },
         {
           "retailer": "Amazon Türkiye",
-          "search_url": "https://www.amazon.com.tr/s?k=Telefonunuz+listede+mi%3F+Samsung+bu+7+modeli+2033+y%C4%B1l%C4%B1na+kadar+g%C3%BCncel+tutacak+teknoloji+aksesuar",
+          "search_url": "https://www.amazon.com.tr/s?k=Uygun+Fiyatl%C4%B1+ve+Dayan%C4%B1kl%C4%B1+Ak%C4%B1ll%C4%B1+Saat+Hero+D1+Neler+Sunuyor%3F+teknoloji+aksesuar",
           "fetch_status": "ok",
           "products_found": 0,
-          "checked_at_utc": "2026-12-08T05:09:04.636545+00:00"
+          "checked_at_utc": "2026-12-08T05:09:54.820888+00:00"
         },
         {
           "retailer": "Hepsiburada",
-          "search_url": "https://www.hepsiburada.com/ara?q=Telefonunuz+listede+mi%3F+Samsung+bu+7+modeli+2033+y%C4%B1l%C4%B1na+kadar+g%C3%BCncel+tutacak+teknoloji+aksesuar",
+          "search_url": "https://www.hepsiburada.com/ara?q=Uygun+Fiyatl%C4%B1+ve+Dayan%C4%B1kl%C4%B1+Ak%C4%B1ll%C4%B1+Saat+Hero+D1+Neler+Sunuyor%3F+teknoloji+aksesuar",
           "fetch_status": "robots_http_403",
           "products_found": 0,
-          "checked_at_utc": "2026-12-08T05:09:05.931754+00:00"
+          "checked_at_utc": "2026-12-08T05:09:56.076213+00:00"
         }
       ],
       "verification": {
