@@ -1,5 +1,6 @@
 """Content Manager: create caption drafts only from Controller-verified products."""
 from datetime import datetime, timezone
+import math
 from pathlib import Path
 from urllib.parse import urlparse
 import json
@@ -22,7 +23,7 @@ def valid_product(v):
     return all([
         host_ok, v.get("product_name"), v.get("seller"), v.get("variant"),
         v.get("availability") == "in_stock", v.get("checked_at_utc"),
-        price > 0
+        math.isfinite(price), price > 0
     ])
 
 def main():
