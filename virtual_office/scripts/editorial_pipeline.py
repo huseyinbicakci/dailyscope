@@ -111,10 +111,38 @@ def make_post(p, output):
     image.save(output,format='PNG',optimize=True); return output
 def main():
     source=load(SOURCE,{"products":[]}); designs=load(DESIGNS,{"designs":[]}); drafts=load(DRAFTS,{"drafts":[]})
+    controller=load(DATA / "controller_results.json",{"tasks":[]})
+    # Fail closed: a researched seed or a populated price field is NOT verification.
+    # Require Controller to verify this exact product URL, exact variant, seller,
+    # live TRY price and in-stock state before any image/caption enters the queue.
+    verified_by_url={}
+    for task in controller.get("tasks",[]):
+        verification=task.get("verification",{})
+        if task.get("status")=="verified" and all([
+            verification.get("product_url"), verification.get("product_name"),
+            verification.get("variant"), verification.get("seller"),
+            isinstance(verification.get("price_try"),(int,float)),
+            verification.get("availability")=="in_stock",
+            verification.get("currency")=="TRY",
+            verification.get("checked_at_utc")
+        ]):
+            verified_by_url[verification["product_url"]]=verification
     design_items=[x for x in designs.get("designs",[]) if not str(x.get("id","")).startswith("DS-GLISS-")]
     draft_items=[x for x in drafts.get("drafts",[]) if not str(x.get("id","")).startswith("DS-GLISS-")]
     POSTS.mkdir(parents=True,exist_ok=True); created=[]
-    for p in source.get("products",[]):
+    eligible=[]
+    for product in source.get("products",[]):
+        proof=verified_by_url.get(product.get("product_url"))
+        if not proof:
+            continue
+        if str(proof.get("variant","")).casefold()!=str(product.get("variant","")).casefold():
+            continue
+        eligible.append((product,proof))
+    for p, proof in eligible:
+        # Never use cached/editorial price arrays; only the Controller's live proof.
+        p=dict(p)
+        p["prices"]=[{"store":proof.get("seller",""),"price_try":proof.get("price_try"),"checked_at":proof.get("checked_at_utc","")}]
+        p["variant"]=proof.get("variant","")
         if not all([p.get("id"),p.get("title"),p.get("image_url"),p.get("product_url"),p.get("identity_sources")]): continue
         stem=safe_name(p["id"]); make_post(p,POSTS/f"{stem}.png")
         with Image.open(POSTS/f"{stem}.png") as check:
@@ -128,6 +156,6 @@ def main():
     drafts.update({"drafts":draft_items,"checked_at_utc":datetime.now(timezone.utc).isoformat(),"draft_count":len(draft_items),"editorial_pipeline":"enabled"})
     DESIGNS.write_text(json.dumps(designs,ensure_ascii=False,indent=2),encoding="utf-8")
     DRAFTS.write_text(json.dumps(drafts,ensure_ascii=False,indent=2),encoding="utf-8")
-    print(json.dumps({"editorial_posts_created":created,"design_count":len(design_items),"draft_count":len(draft_items),"size":"1080x1350"},ensure_ascii=False))
+    print(json.dumps({"editorial_posts_created":created,"verified_seed_count":len(eligible),"design_count":len(design_items),"draft_count":len(draft_items),"size":"1080x1350","gate":"exact Controller proof required"},ensure_ascii=False))
 
 if __name__=="__main__": main()
