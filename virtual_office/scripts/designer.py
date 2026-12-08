@@ -2,7 +2,10 @@
 from datetime import datetime, timezone
 from pathlib import Path
 from xml.sax.saxutils import escape
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageFont, ImageOps
+from io import BytesIO
+from urllib.request import Request, urlopen
+from urllib.parse import urlparse
 import json, re
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -35,7 +38,7 @@ def wrap_text(draw, text, font, max_width):
         lines.append(current)
     return lines
 
-def make_png(path, name, variant, seller, price, checked_at):
+def make_png(path, name, variant, seller, price, checked_at, image_url=''):
     image = Image.new("RGB", SIZE, "#F7E7EB")
     draw = ImageDraw.Draw(image)
     brand, heading = get_font(42, True), get_font(28)
@@ -44,8 +47,23 @@ def make_png(path, name, variant, seller, price, checked_at):
     draw.text((92, 95), "DAILY SCOPE", font=brand, fill="#71384F")
     draw.text((92, 168), "GÜNÜN ÜRÜN KEŞFİ", font=heading, fill="#956779")
     draw.rounded_rectangle((92, 238, 988, 760), radius=34, fill="#F4DDE4")
-    draw.text((540, 410), "ÜRÜN GÖRSELİ", anchor="mm", font=get_font(36, True), fill="#956779")
-    draw.text((540, 475), "ürün fotoğrafı eklenebilir", anchor="mm", font=small, fill="#956779")
+    photo_loaded = False
+    if image_url and urlparse(image_url).scheme == "https":
+        try:
+            request = Request(image_url, headers={"User-Agent": "DailyScopeImage/1.0", "Accept": "image/*"})
+            with urlopen(request, timeout=8) as response:
+                content_type = response.headers.get("Content-Type", "").lower()
+                raw = response.read(6_000_001)
+            if content_type.startswith("image/") and len(raw) <= 6_000_000:
+                with Image.open(BytesIO(raw)) as source:
+                    source = ImageOps.fit(source.convert("RGB"), (860, 500), method=Image.Resampling.LANCZOS)
+                    image.paste(source, (110, 250))
+                    photo_loaded = True
+        except Exception:
+            photo_loaded = False
+    if not photo_loaded:
+        draw.text((540, 410), "ÜRÜN GÖRSELİ", anchor="mm", font=get_font(36, True), fill="#956779")
+        draw.text((540, 475), "görsel kaynağına erişilemedi", anchor="mm", font=small, fill="#956779")
     y = 815
     for line in wrap_text(draw, name, title, 880)[:2]:
         draw.text((92, y), line, font=title, fill="#54283B")
@@ -90,7 +108,7 @@ def main():
         stem = safe_name(task.get("id", "product"))
         svg_path, png_path = POSTS / f"{stem}.svg", POSTS / f"{stem}.png"
         svg_path.write_text(svg, encoding="utf-8")
-        make_png(png_path, name, variant, seller, price, checked)
+        make_png(png_path, name, variant, seller, price, checked, v.get('image_url', ''))
         with Image.open(png_path) as check:
             if check.size != SIZE or check.format != "PNG":
                 raise RuntimeError(f"Invalid PNG output: {png_path}")
@@ -104,7 +122,7 @@ def main():
     payload = {
         "status": "ok", "checked_at_utc": datetime.now(timezone.utc).isoformat(),
         "design_count": len(designs), "designs": designs,
-        "limitations": "PNG ve SVG taslakları yalnızca Controller tarafından doğrulanmış ürünler için üretilir. Ürün fotoğrafı otomatik alınmaz; taslakta fotoğraf alanı yer tutucudur."
+        "limitations": "PNG ve SVG taslakları yalnızca Controller tarafından doğrulanmış ürünler için üretilir. Ürün görseli yalnızca herkese açık yapılandırılmış veride image URL varsa alınır; erişilemiyorsa yer tutucu gösterilir."
     }
     OUT.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
     print(json.dumps({"designs": len(designs), "pngs": len(designs), "size": "1080x1350"}, ensure_ascii=False))
