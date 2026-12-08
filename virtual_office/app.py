@@ -329,7 +329,7 @@ m1.metric("Ajan", len(agents))
 m2.metric("Ürün adayı", len(search_data.get("candidates", [])))
 m3.metric("Doğrulanan ürün", len(verified))
 m4.metric("Onay bekleyen", len(pending))
-st.caption("Araştırma otomasyonu saatlik çalışır · Yayın yalnızca insan onayıyla ilerler.")
+st.caption("Otomatik saatlik paylaşım kapalı · İçerik yalnızca talep edildiğinde hazırlanır · Yayın öncesi açık onayın gerekir.")
 
 tab_names = ["🏢 Ofis", "📡 Radar", "🔎 Search", "🛡️ Controller", "🎨 Designer", "✍️ Content", "📥 Onay Merkezi", "📊 Reporting"]
 tabs = st.tabs(tab_names)
@@ -461,8 +461,8 @@ with tabs[5]:
 with tabs[6]:
     st.subheader("Onay Merkezi · İçerik inceleme ve karar")
     st.write("Yayınlanmaya hazır taslakları burada görseli, açıklaması ve ürün bağlantısıyla inceleyip onaylayabilir veya reddedebilirsin.")
-    st.info("Senin yapacağın tek işlem: hazır gönderiyi incelemek ve Paylaş demek. Yayın entegrasyonu etkinleşene kadar Instagram'a gönderim yapılmaz.")
-    st.caption("Bu kuyruğa ajan taslakları ve manuel olarak onaya sunulan içerikler gelir.")
+    st.info("Gönderiyi incele. Sen onaylamadan hiçbir paylaşım yapılmaz. Onaydan sonra ayrıca Yayınla talimatını vermeni bekleriz.")
+    st.caption("Bu alanda yalnızca senin incelemen için hazırlanmış taslaklar gösterilir; otomatik saatlik üretim ve yayın kapalıdır.")
     status_filter = st.selectbox("Gösterilecekler", ["Tümü", "Onay bekleyenler", "Onaylananlar", "Reddedilenler"], key="approval_filter")
     if drafts:
         for draft in drafts:
@@ -512,8 +512,8 @@ with tabs[6]:
                         st.rerun()
                 else:
                     if current == "approved":
-                        st.success("Gönderi onaylandı ve yayın kuyruğuna alındı.")
-                        st.warning("Yayın servisi henüz bağlanmadı. Bu aşamada Instagram'a otomatik gönderim yapılmaz.")
+                        st.success("Gönderi onaylandı. Henüz yayınlanmadı; ayrıca yayın talimatın bekleniyor.")
+                        st.warning("Instagram yayın bağlantısı şu anda etkin değil. Onay kaydedilir; yayın için ayrıca bağlantı kurulması gerekir.")
                     if st.button("Durumu sıfırla",key=f"reset_{did}"):
                         approvals=[a for a in approvals if a.get("id")!=did]
                         approvals_remote, approvals_sha = save_approvals(approvals, approvals_sha)
