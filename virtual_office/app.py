@@ -1,17 +1,11 @@
 import base64
-import csv
-import io
 import json
-import math
 import urllib.error
 import urllib.request
-import time
 from pathlib import Path
-from urllib.parse import urlparse
 
 import streamlit as st
 import streamlit.components.v1 as components
-from PIL import Image, ImageDraw, ImageFont, ImageOps
 
 ROOT = Path(__file__).parent
 DATA = ROOT / "data"
@@ -389,103 +383,6 @@ with tabs[3]:
     else:
         st.info("Kontrol kuyruğu henüz boş.")
     st.caption(controller.get("limitations",""))
-    st.divider()
-    st.markdown("**Manuel doğrulama ile içerik üret**")
-    st.write("Mağazada bizzat kontrol ettiğin ürünün bilgilerini CSV şablonuna yaz. Yalnızca izin verilen mağaza alan adları ve stokta olan ürünler kabul edilir.")
-    if FILES["template"].exists():
-        st.download_button("CSV şablonunu indir",FILES["template"].read_bytes(),file_name="daily_scope_manual_verification.csv",mime="text/csv")
-    uploaded = st.file_uploader("Doldurulmuş CSV'yi yükle",type=["csv"],key="manual_csv")
-    if uploaded:
-        try:
-            rows = list(csv.DictReader(io.StringIO(uploaded.getvalue().decode("utf-8-sig"))))
-            valid, rejected = [], []
-            allowed = ("trendyol.com","amazon.com.tr","hepsiburada.com")
-            for row in rows:
-                required = ["product_url","product_name","variant","seller","price_try","availability","checked_at_utc"]
-                url = (row.get("product_url") or "").strip()
-                parsed = urlparse(url)
-                host = (parsed.hostname or "").lower()
-                host_ok = parsed.scheme=="https" and any(host==d or host.endswith("."+d) for d in allowed)
-                raw = (row.get("price_try") or "").strip().replace(" ","")
-                if "," in raw and "." in raw:
-                    raw = raw.replace(".","").replace(",",".") if raw.rfind(",")>raw.rfind(".") else raw.replace(",","")
-                elif "," in raw: raw=raw.replace(",",".")
-                try: price=float(raw)
-                except ValueError: price=-1
-                if any(not (row.get(k) or "").strip() for k in required) or not host_ok or not math.isfinite(price) or price<=0 or (row.get("availability") or "").strip().lower()!="in_stock":
-                    rejected.append(row); continue
-                row["_price"]=price
-                valid.append(row)
-            st.caption(f"{len(valid)} uygun · {len(rejected)} reddedilen satır")
-            if rejected: st.warning("Eksik alan, geçersiz fiyat/URL veya stokta olmayan ürün satırları atlandı.")
-            for i,row in enumerate(valid):
-                st.markdown(f"**{row['product_name']}** · {row['variant']} · {money(row['_price'])} TL")
-                photo=st.file_uploader("Ürün fotoğrafı (isteğe bağlı)",type=["png","jpg","jpeg","webp"],key=f"photo_{i}")
-                caption=f"🔎 Günün ürün keşfi: {row['product_name']}\nVaryant: {row['variant']}\nKontrol edilen fiyat: {money(row['_price'])} TL\nSatıcı: {row['seller']}\nKontrol zamanı (UTC): {row['checked_at_utc']}\n\nÜrün bağlantısı: {row['product_url']}\n#ürünkeşfi #alışveriş #fiyataraştırması"
-                st.text_area("Caption",caption,height=150,key=f"manual_caption_{i}")
-                image=Image.new("RGB",(1080,1350),"#F7E7EB"); draw=ImageDraw.Draw(image)
-                try:
-                    fb=ImageFont.truetype("DejaVuSans-Bold.ttf",48); fr=ImageFont.truetype("DejaVuSans.ttf",28); fs=ImageFont.truetype("DejaVuSans.ttf",22); fp=ImageFont.truetype("DejaVuSans-Bold.ttf",76)
-                except OSError: fb=fr=fs=fp=ImageFont.load_default()
-                draw.rounded_rectangle((48,48,1032,1302),radius=42,fill="#FFF9FA")
-                draw.text((90,88),"DAILY SCOPE",font=fb,fill="#71384F")
-                draw.text((90,160),"GÜNÜN ÜRÜN KEŞFİ",font=fr,fill="#956779")
-                draw.rounded_rectangle((90,225,990,690),radius=32,fill="#F4DDE4")
-                if photo:
-                    try:
-                        source=Image.open(photo).convert("RGB")
-                        image.paste(ImageOps.fit(source,(860,425),method=Image.Resampling.LANCZOS),(115,245))
-                    except Exception: draw.text((540,450),"Fotoğraf okunamadı",anchor="mm",font=fr,fill="#956779")
-                else: draw.text((540,450),"ÜRÜN FOTOĞRAFI EKLE",anchor="mm",font=fb,fill="#956779")
-                draw.text((90,745),row["product_name"][:48],font=fb,fill="#54283B")
-                draw.text((90,840),row["variant"][:65],font=fr,fill="#805568")
-                draw.text((90,950),"KONTROL EDİLEN FİYAT",font=fs,fill="#805568")
-                draw.text((90,1000),f"{money(row['_price'])} TL",font=fp,fill="#6F2947")
-                draw.text((90,1165),f"Satıcı: {row['seller'][:55]}",font=fs,fill="#805568")
-                draw.text((90,1220),f"Kontrol: {row['checked_at_utc'][:32]} UTC",font=fs,fill="#805568")
-                buf=io.BytesIO(); image.save(buf,format="PNG",optimize=True)
-                st.image(buf.getvalue(),caption="1080 × 1350 paylaşım taslağı")
-                st.download_button("PNG görselini indir",buf.getvalue(),file_name=f"daily_scope_{i+1}.png",mime="image/png",key=f"manual_png_{i}")
-                st.download_button("Caption TXT indir",caption.encode("utf-8"),file_name=f"daily_scope_{i+1}_caption.txt",mime="text/plain",key=f"manual_txt_{i}")
-                if st.button("Onay merkezine gönder", key=f"submit_manual_{i}", type="primary"):
-                    if not github_token():
-                        st.error("Önce Streamlit Secrets içinde GITHUB_TOKEN tanımlanmalı.")
-                    else:
-                        draft_id = f"DS-MANUAL-{int(time.time())}-{i+1}"
-                        image_name = f"{draft_id.lower()}.png"
-                        image_rel = f"generated_posts/{image_name}"
-                        image_bytes = buf.getvalue()
-                        image_path = DATA / image_rel
-                        image_path.parent.mkdir(parents=True, exist_ok=True)
-                        image_path.write_bytes(image_bytes)
-                        image_ok, _ = github_write_bytes(
-                            f"virtual_office/data/{image_rel}", image_bytes,
-                            f"Add manual Daily Scope image {draft_id}"
-                        )
-                        if image_ok:
-                            new_draft = {
-                                "id": draft_id,
-                                "title": row["product_name"],
-                                "caption": caption,
-                                "product_url": row["product_url"],
-                                "image_file_png": image_rel,
-                                "image_status": "design_ready",
-                                "approval_status": "pending_human_approval",
-                                "note": "Kullanıcı tarafından manuel doğrulandı. Yayından önce fiyat ve stok yeniden kontrol edilmeli."
-                            }
-                            updated = [x for x in manual_drafts if x.get("id") != draft_id] + [new_draft]
-                            saved, new_sha = save_manual_drafts(updated, manual_drafts_sha)
-                            if saved:
-                                st.success("Taslak kalıcı olarak kaydedildi ve Onay Merkezi'ne eklendi.")
-                                st.rerun()
-                            else:
-                                st.error("Görsel GitHub'a kaydedildi ancak taslak listesi kaydedilemedi. Tekrar dene.")
-                        else:
-                            st.error("Görsel GitHub'a kaydedilemedi; taslak onay kuyruğuna eklenmedi.")
-            if valid:
-                st.info("Manuel CSV yüklemeleri mevcut Streamlit oturumunda işlenir; kalıcı ürün arşivi olarak kaydedilmez.")
-        except Exception as exc:
-            st.error(f"CSV okunamadı: {exc}")
 
 with tabs[4]:
     st.subheader("Designer · Görsel stüdyosu")
@@ -503,7 +400,7 @@ with tabs[4]:
                 else: st.warning("Görsel dosyası bulunamadı.")
                 if design.get("product_url"): st.markdown(f"[Ürün sayfası]({design['product_url']})")
     else:
-        st.info("Doğrulanmış ürün olmadığı için otomatik tasarım kuyruğu boş. Controller sekmesindeki manuel CSV akışıyla görsel hazırlayabilirsin.")
+        st.info("Ajanların doğruladığı ürünler otomatik olarak burada tasarıma dönüşür. Manuel ürün girişi kullanılmaz.")
     st.caption(design_data.get("limitations",""))
 
 with tabs[5]:
@@ -520,13 +417,13 @@ with tabs[5]:
                     st.download_button("PNG indir",image_path.read_bytes(),file_name=image_path.name,mime="image/png",key=f"content_png_{draft.get('id')}")
                 st.caption(draft.get("note",""))
     else:
-        st.info("Henüz otomatik doğrulanmış ürün için caption oluşturulmadı. Manuel ürün hazırlığı Controller sekmesinde.")
+        st.info("Henüz doğrulanmış ürün yok. Radar → Search → Controller hattı uygun ürünü bulduğunda açıklama otomatik hazırlanacak.")
 
 with tabs[6]:
     st.subheader("Onay Merkezi · İçerik inceleme ve karar")
     st.write("Yayınlanmaya hazır taslakları burada görseli, açıklaması ve ürün bağlantısıyla inceleyip onaylayabilir veya reddedebilirsin.")
-    st.warning("Onay, Instagram'da yayınlama anlamına gelmez. Bu ekran yalnızca taslağı onaylar veya reddeder.")
-    st.caption("Manuel CSV ürünleri ve otomatik doğrulanmış ürün taslakları bu kuyruğa birlikte gelir.")
+    st.info("Senin yapacağın tek işlem: hazır gönderiyi incelemek ve Paylaş demek. Yayın entegrasyonu etkinleşene kadar Instagram'a gönderim yapılmaz.")
+    st.caption("Bu kuyruğa yalnızca ajanların otomatik doğruladığı ürünler gelir.")
     status_filter = st.selectbox("Gösterilecekler", ["Tümü", "Onay bekleyenler", "Onaylananlar", "Reddedilenler"], key="approval_filter")
     if drafts:
         for draft in drafts:
@@ -563,14 +460,8 @@ with tabs[6]:
                         st.rerun()
                 else:
                     if current == "approved":
-                        st.success("Bu taslak onaylandı. Görsel ve açıklama hazır; Instagram'a manuel yükleme için aşağıdaki bağlantıyı kullan.")
-                        st.link_button("Instagram'ı aç · Paylaşımı manuel yap", "https://www.instagram.com/")
-                        image_for_share = DATA / draft.get("image_file_png", "")
-                        if image_for_share.exists():
-                            st.download_button("Onaylı PNG'yi indir", image_for_share.read_bytes(),
-                                file_name=f"{did}.png", mime="image/png", key=f"approved_png_{did}")
-                        st.download_button("Onaylı açıklamayı indir", draft.get("caption", "").encode("utf-8"),
-                            file_name=f"{did}_caption.txt", mime="text/plain", key=f"approved_caption_{did}")
+                        st.success("Gönderi onaylandı ve yayın kuyruğuna alındı.")
+                        st.warning("Yayın servisi henüz bağlanmadı. Bu aşamada Instagram'a otomatik gönderim yapılmaz.")
                     if st.button("Durumu sıfırla",key=f"reset_{did}"):
                         approvals=[a for a in approvals if a.get("id")!=did]
                         approvals_remote, approvals_sha = save_approvals(approvals, approvals_sha)
@@ -599,4 +490,4 @@ with tabs[7]:
     st.write({"Radar":radar.get("checked_at_utc"),"Search":search_data.get("checked_at_utc"),"Controller":controller.get("checked_at_utc"),"İçerik taslağı":content_data.get("checked_at_utc")})
 
 st.divider()
-st.caption("Daily Scope · Güvenli mod: otomatik Instagram yayını kapalıdır. Ürün fiyatı/stok bilgisi doğrulanmadan paylaşım iddiası oluşturulmaz.")
+st.caption("Daily Scope · Ajanlar araştırır, doğrular ve hazırlar. İnsan onayı olmadan yayın yapılmaz; yayın entegrasyonu etkin değilse paylaşım kuyruğunda bekler.")
