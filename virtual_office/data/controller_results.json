@@ -1,8 +1,8 @@
 {
   "status": "ok",
-  "checked_at_utc": "2026-12-08T04:11:22.574720+00:00",
-  "task_count": 8,
-  "fetch_count": 24,
+  "checked_at_utc": "2026-12-08T04:15:33.921243+00:00",
+  "task_count": 4,
+  "fetch_count": 8,
   "verified_count": 0,
   "tasks": [
     {
@@ -44,12 +44,6 @@
           "retailer": "Hepsiburada",
           "search_url": "https://www.hepsiburada.com/ara?q=Sezonun+En+Favori+22+Advent+Takvimi+cilt+bak%C4%B1m%C4%B1+kozmetik",
           "fetch_status": "http_403",
-          "products_found": 0
-        },
-        {
-          "retailer": "Amazon Türkiye",
-          "search_url": "https://www.amazon.com.tr/s?k=Sezonun+En+Favori+22+Advent+Takvimi+cilt+bak%C4%B1m%C4%B1+kozmetik",
-          "fetch_status": "http_503",
           "products_found": 0
         }
       ],
@@ -106,12 +100,6 @@
           "search_url": "https://www.hepsiburada.com/ara?q=Leke+Serumlar%C4%B1n%C4%B1n+%C3%96ne+%C3%87%C4%B1kan+%C4%B0%C3%A7eri%C4%9Fi%3A+Alpha+Arbutin+cilt+bak%C4%B1m%C4%B1+kozmetik",
           "fetch_status": "http_403",
           "products_found": 0
-        },
-        {
-          "retailer": "Amazon Türkiye",
-          "search_url": "https://www.amazon.com.tr/s?k=Leke+Serumlar%C4%B1n%C4%B1n+%C3%96ne+%C3%87%C4%B1kan+%C4%B0%C3%A7eri%C4%9Fi%3A+Alpha+Arbutin+cilt+bak%C4%B1m%C4%B1+kozmetik",
-          "fetch_status": "http_503",
-          "products_found": 0
         }
       ],
       "verification": {
@@ -129,49 +117,43 @@
     },
     {
       "id": "DS-003",
-      "query": "[Thailand] Standart donanımında ön/arka araç içi kamera ve çanta taşıyıcıları bulunuyor!",
+      "query": "Silivrili kadınlar Çanta’da Sıra Gecesinde buluştu",
       "category": "fashion",
       "discovery_source": "Google News RSS",
-      "discovery_url": "https://news.google.com/rss/articles/CBMirgJBVV95cUxQTE9fNVFGME1BUXdMemx6MFdxMHpyRVoyOVREMldYbWVxeVY0TW5EdkhqYVU2eWZYMWJfSEItdll5bGRBRGFZQlRfX2FmY3FESlg0TUJuV2lUOE9QY2JIV3RLMldVeGdoV2h6UFRVUU0wVUpJNEFEdTZ3RnRSYXN5WHJNU21oV1VCQUVLZC01Qm9FbUN2VHVoejZmZ1hKTEphWldoM0lTc2lGY25kNThwVDFyVGxBNTV4bWgtbGtZS1F1QThPX01fUzY1TWFYX2lNQTlOT2N1aFRMWW5kTkx1bWZWYjI3b3dFTy1SbzRpc1Nzd2xHSW5uZlpNcmZCUlluUHVldlgzam56eFVMQTk5TXJ2TlhNbEdoR25PTjR1Tkp0MUZTcm91cEdTSXY0Zw?oc=5",
+      "discovery_url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQSnFzcWNNdy12bXhta0FJT3FVZFI1c2VZODNEVGZTUzRHS3NkYTV4X3RmT2s5YTZ3SWdYMl95RmdxOWZZa0JYUk05dlZpVEdFQTRRU3FYUU5IVkw5T3JLWDVFNWotOG5SeHkzWHVpeVVCSkNRa2wxVURUY1pMb0JCejg1N3NoMVEteWdKSWFJUi1DWUcxRjZzYUpR?oc=5",
       "retailer_searches": [
         {
           "retailer": "Trendyol",
-          "url": "https://www.trendyol.com/sr?q=%5BThailand%5D+Standart+donan%C4%B1m%C4%B1nda+%C3%B6n%2Farka+ara%C3%A7+i%C3%A7i+kamera+ve+%C3%A7anta+ta%C5%9F%C4%B1y%C4%B1c%C4%B1lar%C4%B1+bulunuyor%21+moda+aksesuar"
+          "url": "https://www.trendyol.com/sr?q=Silivrili+kad%C4%B1nlar+%C3%87anta%E2%80%99da+S%C4%B1ra+Gecesinde+bulu%C5%9Ftu+moda+aksesuar"
         },
         {
           "retailer": "Hepsiburada",
-          "url": "https://www.hepsiburada.com/ara?q=%5BThailand%5D+Standart+donan%C4%B1m%C4%B1nda+%C3%B6n%2Farka+ara%C3%A7+i%C3%A7i+kamera+ve+%C3%A7anta+ta%C5%9F%C4%B1y%C4%B1c%C4%B1lar%C4%B1+bulunuyor%21+moda+aksesuar"
+          "url": "https://www.hepsiburada.com/ara?q=Silivrili+kad%C4%B1nlar+%C3%87anta%E2%80%99da+S%C4%B1ra+Gecesinde+bulu%C5%9Ftu+moda+aksesuar"
         },
         {
           "retailer": "Amazon Türkiye",
-          "url": "https://www.amazon.com.tr/s?k=%5BThailand%5D+Standart+donan%C4%B1m%C4%B1nda+%C3%B6n%2Farka+ara%C3%A7+i%C3%A7i+kamera+ve+%C3%A7anta+ta%C5%9F%C4%B1y%C4%B1c%C4%B1lar%C4%B1+bulunuyor%21+moda+aksesuar"
+          "url": "https://www.amazon.com.tr/s?k=Silivrili+kad%C4%B1nlar+%C3%87anta%E2%80%99da+S%C4%B1ra+Gecesinde+bulu%C5%9Ftu+moda+aksesuar"
         },
         {
           "retailer": "n11",
-          "url": "https://www.n11.com/arama?q=%5BThailand%5D+Standart+donan%C4%B1m%C4%B1nda+%C3%B6n%2Farka+ara%C3%A7+i%C3%A7i+kamera+ve+%C3%A7anta+ta%C5%9F%C4%B1y%C4%B1c%C4%B1lar%C4%B1+bulunuyor%21+moda+aksesuar"
+          "url": "https://www.n11.com/arama?q=Silivrili+kad%C4%B1nlar+%C3%87anta%E2%80%99da+S%C4%B1ra+Gecesinde+bulu%C5%9Ftu+moda+aksesuar"
         },
         {
           "retailer": "Boyner",
-          "url": "https://www.boyner.com.tr/search?q=%5BThailand%5D+Standart+donan%C4%B1m%C4%B1nda+%C3%B6n%2Farka+ara%C3%A7+i%C3%A7i+kamera+ve+%C3%A7anta+ta%C5%9F%C4%B1y%C4%B1c%C4%B1lar%C4%B1+bulunuyor%21+moda+aksesuar"
+          "url": "https://www.boyner.com.tr/search?q=Silivrili+kad%C4%B1nlar+%C3%87anta%E2%80%99da+S%C4%B1ra+Gecesinde+bulu%C5%9Ftu+moda+aksesuar"
         }
       ],
       "automated_checks": [
         {
           "retailer": "Trendyol",
-          "search_url": "https://www.trendyol.com/sr?q=%5BThailand%5D+Standart+donan%C4%B1m%C4%B1nda+%C3%B6n%2Farka+ara%C3%A7+i%C3%A7i+kamera+ve+%C3%A7anta+ta%C5%9F%C4%B1y%C4%B1c%C4%B1lar%C4%B1+bulunuyor%21+moda+aksesuar",
+          "search_url": "https://www.trendyol.com/sr?q=Silivrili+kad%C4%B1nlar+%C3%87anta%E2%80%99da+S%C4%B1ra+Gecesinde+bulu%C5%9Ftu+moda+aksesuar",
           "fetch_status": "http_403",
           "products_found": 0
         },
         {
           "retailer": "Hepsiburada",
-          "search_url": "https://www.hepsiburada.com/ara?q=%5BThailand%5D+Standart+donan%C4%B1m%C4%B1nda+%C3%B6n%2Farka+ara%C3%A7+i%C3%A7i+kamera+ve+%C3%A7anta+ta%C5%9F%C4%B1y%C4%B1c%C4%B1lar%C4%B1+bulunuyor%21+moda+aksesuar",
+          "search_url": "https://www.hepsiburada.com/ara?q=Silivrili+kad%C4%B1nlar+%C3%87anta%E2%80%99da+S%C4%B1ra+Gecesinde+bulu%C5%9Ftu+moda+aksesuar",
           "fetch_status": "http_403",
-          "products_found": 0
-        },
-        {
-          "retailer": "Amazon Türkiye",
-          "search_url": "https://www.amazon.com.tr/s?k=%5BThailand%5D+Standart+donan%C4%B1m%C4%B1nda+%C3%B6n%2Farka+ara%C3%A7+i%C3%A7i+kamera+ve+%C3%A7anta+ta%C5%9F%C4%B1y%C4%B1c%C4%B1lar%C4%B1+bulunuyor%21+moda+aksesuar",
-          "fetch_status": "http_503",
           "products_found": 0
         }
       ],
@@ -227,256 +209,6 @@
           "retailer": "Hepsiburada",
           "search_url": "https://www.hepsiburada.com/ara?q=2027+y%C4%B1lba%C5%9F%C4%B1+elbise+modelleri%21+Mini%2C+midi+ve+uzun+elbiselerde+%C3%B6ne+%C3%A7%C4%B1kan+trendler+moda+aksesuar",
           "fetch_status": "http_403",
-          "products_found": 0
-        },
-        {
-          "retailer": "Amazon Türkiye",
-          "search_url": "https://www.amazon.com.tr/s?k=2027+y%C4%B1lba%C5%9F%C4%B1+elbise+modelleri%21+Mini%2C+midi+ve+uzun+elbiselerde+%C3%B6ne+%C3%A7%C4%B1kan+trendler+moda+aksesuar",
-          "fetch_status": "http_503",
-          "products_found": 0
-        }
-      ],
-      "verification": {
-        "product_url": "",
-        "product_name": "",
-        "variant": "",
-        "seller": "",
-        "price_try": null,
-        "availability": "not_verified",
-        "checked_at_utc": "",
-        "evidence_note": "Yeterli yapılandırılmış ürün verisi bulunamadı."
-      },
-      "status": "needs_manual_verification",
-      "rule": "Yalnızca ürün detay verisinde ürün, varyant, satıcı, TRY fiyatı ve stokta bilgisi birlikte varsa doğrulanır."
-    },
-    {
-      "id": "DS-005",
-      "query": "A101 10-17 Aralık aktüel kataloğu 2026 broşürü: Kurutma makinesi, dik süpürge, hava",
-      "category": "beauty",
-      "discovery_source": "Google News RSS",
-      "discovery_url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPdjJfZjlHRGpPOHB2c2s2VDlaemc4RnVqYWstTDYyeXBPa0NocVhOMEJEcXlQZllPLWw1ZTVhREx6Szk4UkdNU1VvUFlWbUs3YWZsVzNWeTlzM1VodGVqenpqa2s1bE9xTzBySENfUDFlZzZ3by1LemZlT0RKbmxoVTFabElCTXlpdkdXWWpSSE1aZ1o5XzlvZHlITXMwbDdLUk1LVHhDeTR5LXJtX3dUVDdjYVpXd1Q2UkJNSm5Ga3dyQU0?oc=5",
-      "retailer_searches": [
-        {
-          "retailer": "Trendyol",
-          "url": "https://www.trendyol.com/sr?q=A101+10-17+Aral%C4%B1k+akt%C3%BCel+katalo%C4%9Fu+2026+bro%C5%9F%C3%BCr%C3%BC%3A+Kurutma+makinesi%2C+dik+s%C3%BCp%C3%BCrge%2C+hava+cilt+bak%C4%B1m%C4%B1+kozmetik"
-        },
-        {
-          "retailer": "Hepsiburada",
-          "url": "https://www.hepsiburada.com/ara?q=A101+10-17+Aral%C4%B1k+akt%C3%BCel+katalo%C4%9Fu+2026+bro%C5%9F%C3%BCr%C3%BC%3A+Kurutma+makinesi%2C+dik+s%C3%BCp%C3%BCrge%2C+hava+cilt+bak%C4%B1m%C4%B1+kozmetik"
-        },
-        {
-          "retailer": "Amazon Türkiye",
-          "url": "https://www.amazon.com.tr/s?k=A101+10-17+Aral%C4%B1k+akt%C3%BCel+katalo%C4%9Fu+2026+bro%C5%9F%C3%BCr%C3%BC%3A+Kurutma+makinesi%2C+dik+s%C3%BCp%C3%BCrge%2C+hava+cilt+bak%C4%B1m%C4%B1+kozmetik"
-        },
-        {
-          "retailer": "n11",
-          "url": "https://www.n11.com/arama?q=A101+10-17+Aral%C4%B1k+akt%C3%BCel+katalo%C4%9Fu+2026+bro%C5%9F%C3%BCr%C3%BC%3A+Kurutma+makinesi%2C+dik+s%C3%BCp%C3%BCrge%2C+hava+cilt+bak%C4%B1m%C4%B1+kozmetik"
-        },
-        {
-          "retailer": "Boyner",
-          "url": "https://www.boyner.com.tr/search?q=A101+10-17+Aral%C4%B1k+akt%C3%BCel+katalo%C4%9Fu+2026+bro%C5%9F%C3%BCr%C3%BC%3A+Kurutma+makinesi%2C+dik+s%C3%BCp%C3%BCrge%2C+hava+cilt+bak%C4%B1m%C4%B1+kozmetik"
-        }
-      ],
-      "automated_checks": [
-        {
-          "retailer": "Trendyol",
-          "search_url": "https://www.trendyol.com/sr?q=A101+10-17+Aral%C4%B1k+akt%C3%BCel+katalo%C4%9Fu+2026+bro%C5%9F%C3%BCr%C3%BC%3A+Kurutma+makinesi%2C+dik+s%C3%BCp%C3%BCrge%2C+hava+cilt+bak%C4%B1m%C4%B1+kozmetik",
-          "fetch_status": "http_403",
-          "products_found": 0
-        },
-        {
-          "retailer": "Hepsiburada",
-          "search_url": "https://www.hepsiburada.com/ara?q=A101+10-17+Aral%C4%B1k+akt%C3%BCel+katalo%C4%9Fu+2026+bro%C5%9F%C3%BCr%C3%BC%3A+Kurutma+makinesi%2C+dik+s%C3%BCp%C3%BCrge%2C+hava+cilt+bak%C4%B1m%C4%B1+kozmetik",
-          "fetch_status": "http_403",
-          "products_found": 0
-        },
-        {
-          "retailer": "Amazon Türkiye",
-          "search_url": "https://www.amazon.com.tr/s?k=A101+10-17+Aral%C4%B1k+akt%C3%BCel+katalo%C4%9Fu+2026+bro%C5%9F%C3%BCr%C3%BC%3A+Kurutma+makinesi%2C+dik+s%C3%BCp%C3%BCrge%2C+hava+cilt+bak%C4%B1m%C4%B1+kozmetik",
-          "fetch_status": "ok",
-          "products_found": 0
-        }
-      ],
-      "verification": {
-        "product_url": "",
-        "product_name": "",
-        "variant": "",
-        "seller": "",
-        "price_try": null,
-        "availability": "not_verified",
-        "checked_at_utc": "",
-        "evidence_note": "Yeterli yapılandırılmış ürün verisi bulunamadı."
-      },
-      "status": "needs_manual_verification",
-      "rule": "Yalnızca ürün detay verisinde ürün, varyant, satıcı, TRY fiyatı ve stokta bilgisi birlikte varsa doğrulanır."
-    },
-    {
-      "id": "DS-006",
-      "query": "Kablosuz kulaklık pazarında sevkiyat lideri oldu",
-      "category": "tech",
-      "discovery_source": "Google News RSS",
-      "discovery_url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPMm9QOTVSdXhBWjQ1MjFrNUF5MTl1eWNOX1NuQ3dtQURHTU9GaThaVkJTSkZNMjZlVzBNcDlZeTBwX1FtT3NNUmpHdXUzUHh0ejhzSHRoM0s1UVZ0Vm12WXVobUExN1JqM2dvY2twdDkzUkFiZjdXLTZOd3hyRS1WdmRpRVU0bmVhTlVIQXJMT3BzaTJy?oc=5",
-      "retailer_searches": [
-        {
-          "retailer": "Trendyol",
-          "url": "https://www.trendyol.com/sr?q=Kablosuz+kulakl%C4%B1k+pazar%C4%B1nda+sevkiyat+lideri+oldu+teknoloji+aksesuar"
-        },
-        {
-          "retailer": "Hepsiburada",
-          "url": "https://www.hepsiburada.com/ara?q=Kablosuz+kulakl%C4%B1k+pazar%C4%B1nda+sevkiyat+lideri+oldu+teknoloji+aksesuar"
-        },
-        {
-          "retailer": "Amazon Türkiye",
-          "url": "https://www.amazon.com.tr/s?k=Kablosuz+kulakl%C4%B1k+pazar%C4%B1nda+sevkiyat+lideri+oldu+teknoloji+aksesuar"
-        },
-        {
-          "retailer": "n11",
-          "url": "https://www.n11.com/arama?q=Kablosuz+kulakl%C4%B1k+pazar%C4%B1nda+sevkiyat+lideri+oldu+teknoloji+aksesuar"
-        },
-        {
-          "retailer": "Boyner",
-          "url": "https://www.boyner.com.tr/search?q=Kablosuz+kulakl%C4%B1k+pazar%C4%B1nda+sevkiyat+lideri+oldu+teknoloji+aksesuar"
-        }
-      ],
-      "automated_checks": [
-        {
-          "retailer": "Trendyol",
-          "search_url": "https://www.trendyol.com/sr?q=Kablosuz+kulakl%C4%B1k+pazar%C4%B1nda+sevkiyat+lideri+oldu+teknoloji+aksesuar",
-          "fetch_status": "http_403",
-          "products_found": 0
-        },
-        {
-          "retailer": "Hepsiburada",
-          "search_url": "https://www.hepsiburada.com/ara?q=Kablosuz+kulakl%C4%B1k+pazar%C4%B1nda+sevkiyat+lideri+oldu+teknoloji+aksesuar",
-          "fetch_status": "http_403",
-          "products_found": 0
-        },
-        {
-          "retailer": "Amazon Türkiye",
-          "search_url": "https://www.amazon.com.tr/s?k=Kablosuz+kulakl%C4%B1k+pazar%C4%B1nda+sevkiyat+lideri+oldu+teknoloji+aksesuar",
-          "fetch_status": "http_503",
-          "products_found": 0
-        }
-      ],
-      "verification": {
-        "product_url": "",
-        "product_name": "",
-        "variant": "",
-        "seller": "",
-        "price_try": null,
-        "availability": "not_verified",
-        "checked_at_utc": "",
-        "evidence_note": "Yeterli yapılandırılmış ürün verisi bulunamadı."
-      },
-      "status": "needs_manual_verification",
-      "rule": "Yalnızca ürün detay verisinde ürün, varyant, satıcı, TRY fiyatı ve stokta bilgisi birlikte varsa doğrulanır."
-    },
-    {
-      "id": "DS-007",
-      "query": "Akıllı telefon fiyatlarında yapay zeka etkisi: İkinci ele gün doğdu",
-      "category": "tech",
-      "discovery_source": "Google News RSS",
-      "discovery_url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNZmVya0lvTmFPcW1aeElybHFIbnBnUkhKSzU1aENzLVdoLXd1ZEpia1dVVE9SVEJrNHc2eGt0WFUyYWk2WmIyWTFETG5QZlV1QmpYNEpDSnZTQkh2T05Cai1XbWI2RWNHRE43YzVNN1dEdkFWM1pGdFJBbU5SS3FHVThtb3R3Mml2bUp4MmNOM0Y1NXVfcmZSdktHb2hpNV9kb2t4ZHZqVUhKb2lM?oc=5",
-      "retailer_searches": [
-        {
-          "retailer": "Trendyol",
-          "url": "https://www.trendyol.com/sr?q=Ak%C4%B1ll%C4%B1+telefon+fiyatlar%C4%B1nda+yapay+zeka+etkisi%3A+%C4%B0kinci+ele+g%C3%BCn+do%C4%9Fdu+teknoloji+aksesuar"
-        },
-        {
-          "retailer": "Hepsiburada",
-          "url": "https://www.hepsiburada.com/ara?q=Ak%C4%B1ll%C4%B1+telefon+fiyatlar%C4%B1nda+yapay+zeka+etkisi%3A+%C4%B0kinci+ele+g%C3%BCn+do%C4%9Fdu+teknoloji+aksesuar"
-        },
-        {
-          "retailer": "Amazon Türkiye",
-          "url": "https://www.amazon.com.tr/s?k=Ak%C4%B1ll%C4%B1+telefon+fiyatlar%C4%B1nda+yapay+zeka+etkisi%3A+%C4%B0kinci+ele+g%C3%BCn+do%C4%9Fdu+teknoloji+aksesuar"
-        },
-        {
-          "retailer": "n11",
-          "url": "https://www.n11.com/arama?q=Ak%C4%B1ll%C4%B1+telefon+fiyatlar%C4%B1nda+yapay+zeka+etkisi%3A+%C4%B0kinci+ele+g%C3%BCn+do%C4%9Fdu+teknoloji+aksesuar"
-        },
-        {
-          "retailer": "Boyner",
-          "url": "https://www.boyner.com.tr/search?q=Ak%C4%B1ll%C4%B1+telefon+fiyatlar%C4%B1nda+yapay+zeka+etkisi%3A+%C4%B0kinci+ele+g%C3%BCn+do%C4%9Fdu+teknoloji+aksesuar"
-        }
-      ],
-      "automated_checks": [
-        {
-          "retailer": "Trendyol",
-          "search_url": "https://www.trendyol.com/sr?q=Ak%C4%B1ll%C4%B1+telefon+fiyatlar%C4%B1nda+yapay+zeka+etkisi%3A+%C4%B0kinci+ele+g%C3%BCn+do%C4%9Fdu+teknoloji+aksesuar",
-          "fetch_status": "http_403",
-          "products_found": 0
-        },
-        {
-          "retailer": "Hepsiburada",
-          "search_url": "https://www.hepsiburada.com/ara?q=Ak%C4%B1ll%C4%B1+telefon+fiyatlar%C4%B1nda+yapay+zeka+etkisi%3A+%C4%B0kinci+ele+g%C3%BCn+do%C4%9Fdu+teknoloji+aksesuar",
-          "fetch_status": "http_403",
-          "products_found": 0
-        },
-        {
-          "retailer": "Amazon Türkiye",
-          "search_url": "https://www.amazon.com.tr/s?k=Ak%C4%B1ll%C4%B1+telefon+fiyatlar%C4%B1nda+yapay+zeka+etkisi%3A+%C4%B0kinci+ele+g%C3%BCn+do%C4%9Fdu+teknoloji+aksesuar",
-          "fetch_status": "http_503",
-          "products_found": 0
-        }
-      ],
-      "verification": {
-        "product_url": "",
-        "product_name": "",
-        "variant": "",
-        "seller": "",
-        "price_try": null,
-        "availability": "not_verified",
-        "checked_at_utc": "",
-        "evidence_note": "Yeterli yapılandırılmış ürün verisi bulunamadı."
-      },
-      "status": "needs_manual_verification",
-      "rule": "Yalnızca ürün detay verisinde ürün, varyant, satıcı, TRY fiyatı ve stokta bilgisi birlikte varsa doğrulanır."
-    },
-    {
-      "id": "DS-008",
-      "query": "AKILLI TELEFON FİYATLARINDA ZAM GELİYOR",
-      "category": "tech",
-      "discovery_source": "Google News RSS",
-      "discovery_url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOWmZRNVU3dGRYR1BlLTdWeDItNjhuT25BZ29VY1prTW9YUGsyWTM4b3JiamppRnJNbGM2V3VBU0hmMm1oQk8yT3R4clpneE9WekZseTRiVXNXelRqODk0V3A0eDZPOHlERFlPdHVSbjAyczJjeTM3X3R1T3VZR0Q2b2Y1WVdyYUtiUjNxVw?oc=5",
-      "retailer_searches": [
-        {
-          "retailer": "Trendyol",
-          "url": "https://www.trendyol.com/sr?q=AKILLI+TELEFON+F%C4%B0YATLARINDA+ZAM+GEL%C4%B0YOR+teknoloji+aksesuar"
-        },
-        {
-          "retailer": "Hepsiburada",
-          "url": "https://www.hepsiburada.com/ara?q=AKILLI+TELEFON+F%C4%B0YATLARINDA+ZAM+GEL%C4%B0YOR+teknoloji+aksesuar"
-        },
-        {
-          "retailer": "Amazon Türkiye",
-          "url": "https://www.amazon.com.tr/s?k=AKILLI+TELEFON+F%C4%B0YATLARINDA+ZAM+GEL%C4%B0YOR+teknoloji+aksesuar"
-        },
-        {
-          "retailer": "n11",
-          "url": "https://www.n11.com/arama?q=AKILLI+TELEFON+F%C4%B0YATLARINDA+ZAM+GEL%C4%B0YOR+teknoloji+aksesuar"
-        },
-        {
-          "retailer": "Boyner",
-          "url": "https://www.boyner.com.tr/search?q=AKILLI+TELEFON+F%C4%B0YATLARINDA+ZAM+GEL%C4%B0YOR+teknoloji+aksesuar"
-        }
-      ],
-      "automated_checks": [
-        {
-          "retailer": "Trendyol",
-          "search_url": "https://www.trendyol.com/sr?q=AKILLI+TELEFON+F%C4%B0YATLARINDA+ZAM+GEL%C4%B0YOR+teknoloji+aksesuar",
-          "fetch_status": "http_403",
-          "products_found": 0
-        },
-        {
-          "retailer": "Hepsiburada",
-          "search_url": "https://www.hepsiburada.com/ara?q=AKILLI+TELEFON+F%C4%B0YATLARINDA+ZAM+GEL%C4%B0YOR+teknoloji+aksesuar",
-          "fetch_status": "http_403",
-          "products_found": 0
-        },
-        {
-          "retailer": "Amazon Türkiye",
-          "search_url": "https://www.amazon.com.tr/s?k=AKILLI+TELEFON+F%C4%B0YATLARINDA+ZAM+GEL%C4%B0YOR+teknoloji+aksesuar",
-          "fetch_status": "http_503",
           "products_found": 0
         }
       ],
