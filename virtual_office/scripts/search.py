@@ -75,9 +75,9 @@ def is_relevant(item):
         return False
     if item.get("signal_type") == "trending_search":
         return True
-    # News results are accepted only when the headline has both a product and a
-    # clear commercial/product-launch signal; broad editorial articles are rejected.
-    return any(term in low for term in COMMERCIAL_SIGNALS)
+    # News results require a concrete product term. Commercial wording boosts
+    # priority but is not mandatory, since useful product reviews often omit it.
+    return True
 
 def main():
     radar = json.loads(RADAR.read_text(encoding="utf-8")) if RADAR.exists() else {}
