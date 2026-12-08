@@ -1,7 +1,10 @@
+import base64
 import csv
 import io
 import json
 import math
+import urllib.error
+import urllib.request
 from pathlib import Path
 from urllib.parse import urlparse
 
@@ -57,6 +60,63 @@ def money(value):
         return f"{float(value):,.2f}".replace(",", "X").replace(".", ",").replace("X", ".")
     except (TypeError, ValueError):
         return "—"
+
+
+def github_token():
+    try:
+        return str(st.secrets.get("GITHUB_TOKEN", "")).strip()
+    except Exception:
+        return ""
+
+
+def load_approvals():
+    token = github_token()
+    if token:
+        url = "https://api.github.com/repos/huseyinbicakci/dailyscope/contents/virtual_office/data/approvals.json"
+        request = urllib.request.Request(url, headers={
+            "Authorization": f"Bearer {token}",
+            "Accept": "application/vnd.github+json",
+            "X-GitHub-Api-Version": "2022-11-28",
+            "User-Agent": "DailyScope-Streamlit"
+        })
+        try:
+            with urllib.request.urlopen(request, timeout=12) as response:
+                payload = json.loads(response.read().decode("utf-8"))
+            return json.loads(base64.b64decode(payload["content"]).decode("utf-8")), payload.get("sha"), True
+        except Exception:
+            pass
+    return read_json(FILES["approvals"], []), None, False
+
+
+def save_approvals(items, current_sha=None):
+    token = github_token()
+    if token:
+        url = "https://api.github.com/repos/huseyinbicakci/dailyscope/contents/virtual_office/data/approvals.json"
+        body = {
+            "message": "Update Daily Scope content approvals",
+            "content": base64.b64encode(json.dumps(items, ensure_ascii=False, indent=2).encode("utf-8")).decode("ascii"),
+            "branch": "main"
+        }
+        if current_sha:
+            body["sha"] = current_sha
+        request = urllib.request.Request(url, data=json.dumps(body).encode("utf-8"), method="PUT", headers={
+            "Authorization": f"Bearer {token}",
+            "Accept": "application/vnd.github+json",
+            "X-GitHub-Api-Version": "2022-11-28",
+            "User-Agent": "DailyScope-Streamlit",
+            "Content-Type": "application/json"
+        })
+        try:
+            with urllib.request.urlopen(request, timeout=15) as response:
+                result = json.loads(response.read().decode("utf-8"))
+            return True, result.get("content", {}).get("sha")
+        except urllib.error.HTTPError as exc:
+            detail = exc.read().decode("utf-8", errors="replace")[:300]
+            st.error(f"GitHub onay kaydı başarısız: HTTP {exc.code} · {detail}")
+        except Exception as exc:
+            st.error(f"GitHub onay kaydı başarısız: {exc}")
+    write_json(FILES["approvals"], items)
+    return False, current_sha
 
 
 def render_office():
@@ -157,7 +217,7 @@ search_data = read_json(FILES["search"], {"status": "waiting", "candidates": []}
 controller = read_json(FILES["controller"], {"status": "waiting", "tasks": []})
 design_data = read_json(FILES["design"], {"designs": []})
 content_data = read_json(FILES["content"], {"drafts": []})
-approvals = read_json(FILES["approvals"], [])
+approvals, approvals_sha, approvals_remote = load_approvals()
 drafts = content_data.get("drafts", [])
 tasks = controller.get("tasks", [])
 verified = [x for x in tasks if x.get("status") == "verified"]
@@ -363,22 +423,33 @@ with tabs[6]:
                     left,right=st.columns(2)
                     if left.button("Taslağı onayla",key=f"approve_{did}",type="primary"):
                         approvals=[a for a in approvals if a.get("id")!=did]+[{"id":did,"status":"approved"}]
-                        write_json(FILES["approvals"],approvals)
-                        st.success("Taslak onaylandı. Instagram'a gönderilmedi.")
+                        approvals_remote, approvals_sha = save_approvals(approvals, approvals_sha)
+                        if approvals_remote:
+                            st.success("Onay GitHub'a kalıcı olarak kaydedildi. Instagram'a gönderilmedi.")
+                        else:
+                            st.warning("Onay yalnızca uygulama dosyasına kaydedildi. Kalıcı kayıt için GITHUB_TOKEN secret ekle.")
                         st.rerun()
                     if right.button("Taslağı reddet",key=f"reject_{did}"):
                         approvals=[a for a in approvals if a.get("id")!=did]+[{"id":did,"status":"rejected"}]
-                        write_json(FILES["approvals"],approvals)
-                        st.info("Taslak reddedildi.")
+                        approvals_remote, approvals_sha = save_approvals(approvals, approvals_sha)
+                        if approvals_remote:
+                            st.success("Red kararı GitHub'a kaydedildi.")
+                        else:
+                            st.warning("Red kararı yalnızca uygulama dosyasına kaydedildi. Kalıcı kayıt için GITHUB_TOKEN secret ekle.")
                         st.rerun()
                 else:
                     if st.button("Durumu sıfırla",key=f"reset_{did}"):
                         approvals=[a for a in approvals if a.get("id")!=did]
-                        write_json(FILES["approvals"],approvals)
+                        approvals_remote, approvals_sha = save_approvals(approvals, approvals_sha)
+                        if not approvals_remote:
+                            st.warning("Durum sıfırlama yalnızca uygulama dosyasına kaydedildi; kalıcı kayıt için GITHUB_TOKEN secret ekle.")
                         st.rerun()
     else:
         st.info("Onay kuyruğu boş. Otomatik doğrulanan ürünler içerik taslağına dönüştüğünde burada görünecek.")
-    st.caption("Not: Onay kayıtları şu an uygulamanın yerel dosyasına yazılır. Streamlit yeniden dağıtımında/yeniden başlatmasında kalıcılık garantisi yoktur; kalıcı bulut kaydı için ayrıca GitHub/DB bağlantısı gerekir.")
+    if github_token():
+        st.success("GitHub kalıcı onay bağlantısı etkin." if approvals_remote else "GitHub token tanımlı ancak okuma başarısız oldu; erişim izinlerini kontrol et.")
+    else:
+        st.warning("Kalıcı onay kaydı henüz etkin değil. Streamlit Community Cloud → App settings → Secrets bölümüne GITHUB_TOKEN eklenmeli (repo Contents: Read and write).")
 
 with tabs[7]:
     st.subheader("Reporting · Operasyon raporu")
