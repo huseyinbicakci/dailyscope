@@ -288,9 +288,7 @@ controller = read_json(FILES["controller"], {"status": "waiting", "tasks": []})
 design_data = read_json(FILES["design"], {"designs": []})
 content_data = read_json(FILES["content"], {"drafts": []})
 approvals, approvals_sha, approvals_remote = load_approvals()
-manual_drafts, manual_drafts_sha, manual_drafts_remote = github_read_json(
-    "virtual_office/data/manual_drafts.json", [])
-drafts = content_data.get("drafts", []) + manual_drafts
+drafts = content_data.get("drafts", [])
 tasks = controller.get("tasks", [])
 verified = [x for x in tasks if x.get("status") == "verified"]
 pending = [x for x in drafts if next((a.get("status") for a in approvals if a.get("id") == x.get("id")), "pending") == "pending"]
@@ -302,7 +300,7 @@ m1.metric("Ajan", len(agents))
 m2.metric("Ürün adayı", len(search_data.get("candidates", [])))
 m3.metric("Doğrulanan ürün", len(verified))
 m4.metric("Onay bekleyen", len(pending))
-st.caption("Araştırma otomasyonu 6 saatte bir çalışır · Instagram yayını manuel onaylıdır.")
+st.caption("Araştırma otomasyonu saatlik çalışır · Yayın yalnızca insan onayıyla ilerler.")
 
 tab_names = ["🏢 Ofis", "📡 Radar", "🔎 Search", "🛡️ Controller", "🎨 Designer", "✍️ Content", "📥 Onay Merkezi", "📊 Reporting"]
 tabs = st.tabs(tab_names)
