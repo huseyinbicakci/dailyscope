@@ -9,7 +9,7 @@ on:
       - "virtual_office/requirements.txt"
       - ".github/workflows/virtual-office-scheduler.yml"
   schedule:
-    - cron: "17 */6 * * *"
+    - cron: "17 * * * *"
 
 permissions:
   contents: write
