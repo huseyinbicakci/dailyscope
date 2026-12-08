@@ -1,6 +1,6 @@
-"""Search agent: turn shopping discovery signals into retailer-specific research tasks.
+"""Search agent: turn shopping discovery signals into focused retailer research tasks.
 
-This stage creates search links only. It does not scrape prices or claim stock/availability.
+This stage creates retailer search links only. It does not scrape prices or claim stock/availability.
 """
 from datetime import datetime, timezone
 from pathlib import Path
@@ -19,24 +19,36 @@ RETAILERS = [
     {"name":"n11","url":"https://www.n11.com/arama?q={q}"},
     {"name":"Boyner","url":"https://www.boyner.com.tr/search?q={q}"},
 ]
+
+# Clear non-shopping/editorial subjects that previously polluted the queue.
 NOISE = [
     "öcalan","ezan","spor","maç","futbol","basketbol","transfer","lukaku",
     "courteney cox","rhea durham","nicolas raskin","gökyüzü","hangi gün",
-    "seçim","siyaset","bakan","cumhurbaşkanı","deprem","hava durumu"
+    "seçim","siyaset","bakan","cumhurbaşkanı","deprem","hava durumu",
+    "mehmet ali erbil","özgür özel","imamoğlu","prenses diana",
+    "öğretmenlerin yazışmaları","bedenimi sattım","intikam elbisesi",
+    "hediyesi","kızına","doğum günü hediyesi","sanat tarihinden",
+    "uzmanından","uzmandan","uyarı","uyarısı","hikâyesi","hikayesi",
+    "mağazasıyla","büyümesini sürdürüyor","sanatsal","kaç milyon",
+    "nedir?","tarihi","forbes dünyası","kutlama ruhu","egzama",
+    "kırışıklık","ince çizgi","istenmeyen tüy","nasır","reçetesi",
+    "ödevlerle ilgili","kamera görüntüleri"
 ]
 PRODUCT_TERMS = [
-    "serum", "nemlendirici", "güneş kremi", "maskara", "ruj", "allık",
-    "far paleti", "makyaj paleti", "parfüm", "saç parfümü", "şampuan",
-    "saç maskesi", "saç bakım", "advent takvimi", "robot süpürge",
-    "kahve makinesi", "airfryer", "blender", "kulaklık", "akıllı saat",
-    "sneaker", "spor ayakkabı", "çanta", "mont", "elbise", "epilatör",
-    "diş fırçası", "tıraş makinesi", "saç şekillendirici"
+    "serum","nemlendirici","güneş kremi","maskara","ruj","allık",
+    "far paleti","makyaj paleti","parfüm","saç parfümü","şampuan",
+    "saç maskesi","saç bakım","advent takvimi","robot süpürge",
+    "kahve makinesi","airfryer","blender","kulaklık","akıllı saat",
+    "sneaker","spor ayakkabı","çanta","mont","elbise","epilatör",
+    "diş fırçası","tıraş makinesi","saç şekillendirici","telefon",
+    "usb-c adaptör","ses adaptörü","tablet","laptop","hoparlör"
 ]
-NEWS_NOISE = [
-    "uzmanından", "uzmandan", "uyarı", "uyarısı", "hikâyesi", "hikayesi",
-    "mağazasıyla", "büyümesini sürdürüyor", "sanatsal", "sanat tarihi",
-    "kaç milyon", "nedir?", "tarihi", "forbes dünyası", "kutlama ruhu",
-    "egzama", "kırışıklık", "ince çizgi", "istenmeyen tüy", "nasır"
+# A news headline must contain a concrete product term and a product-market signal.
+COMMERCIAL_SIGNALS = [
+    "tanıtıldı","tanıtım","satışa çıktı","satışa sunuldu","ön sipariş",
+    "fiyatı","fiyatıyla","kaç tl","tl'ye","tl’ye","modeli","model",
+    "ürün","stokta","kampanya","indirim","inceleme","özellikleri",
+    "pil ömrü","şarj süresi","ekranı","kapasitesi","seri"
 ]
 CATEGORY_TERMS = {
     "beauty":"cilt bakımı kozmetik",
@@ -48,8 +60,7 @@ CATEGORY_TERMS = {
 
 def normalize(text):
     text = re.sub(r"<[^>]+>", " ", text or "")
-    text = re.sub(r"\s+", " ", text).strip(" -|")
-    return text
+    return re.sub(r"\\s+", " ", text).strip(" -|")
 
 def is_relevant(item):
     title = normalize(item.get("query", ""))
@@ -59,15 +70,14 @@ def is_relevant(item):
     categories = item.get("categories", [])
     if not categories or categories == ["general_shopping"]:
         return False
+    product_match = any(term in low for term in PRODUCT_TERMS)
+    if not product_match:
+        return False
     if item.get("signal_type") == "trending_search":
-        return any(cat in CATEGORY_TERMS for cat in categories) and (
-            item.get("buying_intent_hint", False) or any(term in low for term in PRODUCT_TERMS)
-        )
-    # News headlines are useful only when they name a concrete, searchable product type.
-    # Broad beauty/fashion coverage is not automatically a product opportunity.
-    return any(term in low for term in PRODUCT_TERMS) and not any(
-        term in low for term in NEWS_NOISE
-    )
+        return True
+    # News results are accepted only when the headline has both a product and a
+    # clear commercial/product-launch signal; broad editorial articles are rejected.
+    return any(term in low for term in COMMERCIAL_SIGNALS)
 
 def main():
     radar = json.loads(RADAR.read_text(encoding="utf-8")) if RADAR.exists() else {}
@@ -77,8 +87,9 @@ def main():
         if not is_relevant(item):
             continue
         title = normalize(item.get("query", ""))
-        # Remove common publisher suffix while retaining the subject of the headline.
-        query = re.split(r"\s[-–|]\s", title, maxsplit=1)[0].strip()
+        # Remove publisher suffixes while preserving the actual product/model name.
+        query = re.split(r"\\s[-–|]\\s", title, maxsplit=1)[0].strip()
+        query = re.sub(r"^(yeni|işte|bu)\\s+", "", query, flags=re.IGNORECASE)
         if len(query) > 90:
             query = query[:90].rsplit(" ", 1)[0]
         key = query.casefold()
