@@ -15,6 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
 SEARCH = DATA / "search_results.json"
 OUT = DATA / "controller_results.json"
+TEMPLATE = DATA / "manual_verification_template.csv"
 MAX_CANDIDATES = 8
 MAX_RETAILERS_PER_CANDIDATE = 3
 TIMEOUT = 10
@@ -160,6 +161,12 @@ def main():
         "limitations":"Sadece herkese açık HTML/JSON-LD verisi incelenir. Mağaza engelleri aşılmaz. Yapılandırılmış veride tüm alanlar yoksa ürün doğrulanmış sayılmaz; fiyat ve stok garanti edilmez."
     }
     OUT.write_text(json.dumps(payload,ensure_ascii=False,indent=2),encoding="utf-8")
+    with TEMPLATE.open("w",encoding="utf-8-sig",newline="") as f:
+        writer=csv.writer(f)
+        writer.writerow(["id","query","retailer","search_url","product_url","product_name","variant","seller","price_try","availability","checked_at_utc","evidence_note"])
+        for task in tasks:
+            for check in task.get("automated_checks",[]):
+                writer.writerow([task["id"],task["query"],check.get("retailer",""),check.get("search_url",""),"","","","","","not_checked","",""])
     print(json.dumps({"status":payload["status"],"tasks":len(tasks),"fetches":fetch_count,"verified":verified},ensure_ascii=False))
 
 if __name__ == "__main__":
