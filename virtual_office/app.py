@@ -1,4 +1,6 @@
 import json
+import csv
+import io
 from pathlib import Path
 import streamlit as st
 import streamlit.components.v1 as components
@@ -124,6 +126,31 @@ if tasks:
 else:
     st.info("Controller henüz ürün adayı almadı.")
 st.caption(controller_data.get("limitations", ""))
+
+template_path = DATA / "manual_verification_template.csv"
+if template_path.exists():
+    st.download_button("Manuel doğrulama şablonunu indir (CSV)", template_path.read_bytes(), file_name="daily_scope_manual_verification.csv", mime="text/csv")
+uploaded_checks = st.file_uploader("Doldurulmuş doğrulama CSV dosyasını yükle", type=["csv"], key="manual_verification_upload")
+if uploaded_checks is not None:
+    try:
+        rows = list(csv.DictReader(io.StringIO(uploaded_checks.getvalue().decode("utf-8-sig"))))
+        valid_rows = []
+        for row in rows:
+            required = ["product_url","product_name","variant","seller","price_try","availability","checked_at_utc"]
+            if all((row.get(k) or "").strip() for k in required) and row["availability"].strip().lower() == "in_stock":
+                try:
+                    float(row["price_try"].replace(",", "."))
+                    valid_rows.append(row)
+                except ValueError:
+                    pass
+        st.caption(f"{len(valid_rows)} eksiksiz ve stokta olarak işaretlenmiş satır bulundu. Bu önizleme yalnızca mevcut oturumda geçerlidir.")
+        for row in valid_rows:
+            st.markdown(f"**{row['product_name']}** · {row['variant']}")
+            st.write(f"{row['price_try']} TL · {row['seller']}")
+            st.markdown(f"[Ürün sayfası]({row['product_url']})")
+            st.caption("CSV'deki bilgiler kullanıcı tarafından girilmiştir; bağımsız otomatik doğrulama değildir.")
+    except Exception:
+        st.error("CSV okunamadı. UTF-8 CSV şablonunu kullanarak yeniden yükle.")
 
 st.subheader("Designer · 4:5 ürün görselleri")
 design_data = read_json(DATA / "design_results.json", {"designs":[]})
