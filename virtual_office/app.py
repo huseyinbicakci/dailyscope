@@ -6,7 +6,7 @@ from pathlib import Path
 from urllib.parse import urlparse
 import streamlit as st
 import streamlit.components.v1 as components
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageFont, ImageOps
 
 ROOT = Path(__file__).parent
 DATA = ROOT / "data"
@@ -185,6 +185,11 @@ if uploaded_checks is not None:
             caption_bytes = caption.encode("utf-8")
             st.download_button("Açıklamayı indir (TXT)", caption_bytes, file_name=f"daily_scope_{idx+1}_caption.txt", mime="text/plain", key=f"manual_caption_download_{idx}")
 
+            photo_upload = st.file_uploader(
+                "Ürün fotoğrafını ekle (isteğe bağlı)",
+                type=["png", "jpg", "jpeg", "webp"],
+                key=f"manual_product_photo_{idx}"
+            )
             image = Image.new("RGB", (1080, 1350), "#F7E7EB")
             draw = ImageDraw.Draw(image)
             try:
@@ -197,26 +202,37 @@ if uploaded_checks is not None:
             draw.rounded_rectangle((55,55,1025,1295), radius=42, fill="#FFF9FA")
             draw.text((95,100), "DAILY SCOPE", font=font_bold, fill="#71384F")
             draw.text((95,190), "GÜNÜN ÜRÜN KEŞFİ", font=font_regular, fill="#956779")
-            draw.rounded_rectangle((95,275,985,775), radius=34, fill="#F4DDE4")
+            draw.rounded_rectangle((95,275,985,735), radius=34, fill="#F4DDE4")
+            if photo_upload is not None:
+                try:
+                    source_photo = Image.open(photo_upload).convert("RGB")
+                    fitted_photo = ImageOps.fit(source_photo, (850, 420), method=Image.Resampling.LANCZOS)
+                    image.paste(fitted_photo, (115, 295))
+                    draw.rounded_rectangle((115,295,965,715), radius=24, outline="#E7C6D1", width=3)
+                except Exception:
+                    draw.text((540,500), "Fotoğraf okunamadı", anchor="mm", font=font_regular, fill="#956779")
+            else:
+                draw.text((540,455), "ÜRÜN FOTOĞRAFI EKLE", anchor="mm", font=font_bold, fill="#956779")
+                draw.text((540,515), "Yüklediğinde görsele yerleştirilir", anchor="mm", font=font_small, fill="#956779")
             title_lines = []
             words = product_name.split()
             line = ""
             for word in words:
                 test = (line + " " + word).strip()
-                if draw.textbbox((0,0), test, font=font_bold)[2] > 800 and line:
+                if draw.textbbox((0,0), test, font=font_bold)[2] > 880 and line:
                     title_lines.append(line); line = word
                 else:
                     line = test
             if line: title_lines.append(line)
-            y = 350
-            for title_line in title_lines[:4]:
-                draw.text((140,y), title_line, font=font_bold, fill="#54283B")
-                y += 72
-            draw.text((95,845), variant[:65], font=font_regular, fill="#805568")
-            draw.text((95,970), "KONTROL EDİLEN FİYAT", font=font_small, fill="#805568")
+            y = 765
+            for title_line in title_lines[:2]:
+                draw.text((95,y), title_line, font=font_bold, fill="#54283B")
+                y += 62
+            draw.text((95,900), variant[:65], font=font_regular, fill="#805568")
+            draw.text((95,985), "KONTROL EDİLEN FİYAT", font=font_small, fill="#805568")
             draw.text((95,1035), f"{price_text} TL", font=font_price, fill="#6F2947")
-            draw.text((95,1165), f"Satıcı: {seller[:52]}", font=font_small, fill="#805568")
-            draw.text((95,1220), f"Kontrol: {checked[:32]} UTC", font=font_small, fill="#805568")
+            draw.text((95,1175), f"Satıcı: {seller[:52]}", font=font_small, fill="#805568")
+            draw.text((95,1225), f"Kontrol: {checked[:32]} UTC", font=font_small, fill="#805568")
             png_buffer = io.BytesIO()
             image.save(png_buffer, format="PNG", optimize=True)
             st.image(png_buffer.getvalue(), caption="Manuel kontrol bilgilerine göre oluşturulan 4:5 taslak")
