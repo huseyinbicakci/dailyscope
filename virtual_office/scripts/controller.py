@@ -49,7 +49,7 @@ def walk(obj):
 
 def jsonld_objects(html):
     found = []
-    for raw in re.findall(r'<script[^>]+type=["\\']application/ld\\+json["\\'][^>]*>(.*?)</script>', html, flags=re.I|re.S):
+    for raw in re.findall(r"<script[^>]+type=[\"\']application/ld\\+json[\"\'][^>]*>(.*?)</script>", html, flags=re.I|re.S):
         try:
             found.append(json.loads(raw.strip()))
         except Exception:
