@@ -25,6 +25,8 @@ def main():
         ["Search candidates",search.get("candidate_count",0)],
         ["Controller checks needing manual verification",sum(1 for x in controller.get("tasks",[]) if x.get("status")!="verified")],
         ["Controller retailer fetch attempts",controller.get("fetch_count",0)],
+        ["Retailers checked",controller.get("retailer_count_checked",0)],
+        ["Checks blocked by robots policy",sum(1 for t in controller.get("tasks",[]) for c in t.get("automated_checks",[]) if str(c.get("fetch_status","")).startswith("robots_"))],
         ["Verified products",controller.get("verified_count",0)],
         ["Content drafts",content.get("draft_count",0)],
         ["Instagram publishing","DISABLED — human approval required"]
