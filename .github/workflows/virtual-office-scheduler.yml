@@ -2,11 +2,6 @@ name: Daily Scope Virtual Office
 
 on:
   workflow_dispatch:
-  push:
-    paths:
-      - "virtual_office/scripts/**"
-      - "virtual_office/data/agents.json"
-      - ".github/workflows/virtual-office-scheduler.yml"
   schedule:
     - cron: "17 */6 * * *"
 
