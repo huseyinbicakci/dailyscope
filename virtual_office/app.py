@@ -2,6 +2,7 @@ import json
 import csv
 import io
 from pathlib import Path
+from urllib.parse import urlparse
 import streamlit as st
 import streamlit.components.v1 as components
 from PIL import Image, ImageDraw, ImageFont
@@ -140,10 +141,16 @@ if uploaded_checks is not None:
         for row in rows:
             required = ["product_url","product_name","variant","seller","price_try","availability","checked_at_utc"]
             missing = [key for key in required if not (row.get(key) or "").strip()]
-            url = (row.get("product_url") or "").strip().lower()
-            host_ok = any(url.startswith(("https://" + d, "http://" + d, "https://www." + d, "http://www." + d)) for d in allowed_domains)
+            url = (row.get("product_url") or "").strip()
+            host = (urlparse(url).hostname or "").lower()
+            host_ok = any(host == d or host.endswith("." + d) for d in allowed_domains)
+            raw_price = (row.get("price_try") or "").strip().replace(" ", "")
+            if "," in raw_price and "." in raw_price:
+                raw_price = raw_price.replace(".", "").replace(",", ".") if raw_price.rfind(",") > raw_price.rfind(".") else raw_price.replace(",", "")
+            elif "," in raw_price:
+                raw_price = raw_price.replace(",", ".")
             try:
-                price_value = float((row.get("price_try") or "").replace(".", "").replace(",", "."))
+                price_value = float(raw_price)
             except ValueError:
                 price_value = -1
             if missing or not host_ok or price_value < 0 or (row.get("availability") or "").strip().lower() != "in_stock":
