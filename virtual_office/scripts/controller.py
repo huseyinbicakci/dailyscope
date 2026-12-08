@@ -25,7 +25,7 @@ MAX_RETAILERS_PER_CANDIDATE = 3
 TIMEOUT = 12
 MAX_BYTES = 1_500_000
 USER_AGENT = "DailyScopeResearchBot/1.0 (+https://github.com/huseyinbicakci/dailyscope)"
-ALLOWED_HOSTS = ("trendyol.com", "hepsiburada.com", "amazon.com.tr")
+ALLOWED_HOSTS = ("trendyol.com", "hepsiburada.com", "amazon.com.tr", "watsons.com.tr")
 
 def allowed_host(host):
     host = (host or "").lower().split(":")[0]
@@ -136,11 +136,13 @@ def parse_products(html, page_url):
                 currency = (offer.get("priceCurrency") or "").upper()
                 availability = scalar(offer.get("availability")).lower()
                 seller = scalar(offer.get("seller"))
+                if not seller and (urlparse(page_url).hostname or "").endswith("watsons.com.tr"):
+                    seller = "Watsons"
                 product_url = scalar(obj.get("url")) or scalar(offer.get("url")) or page_url
                 if product_url.startswith("/"):
                     product_url = urljoin(page_url, product_url)
                 name = scalar(obj.get("name"))
-                variant = scalar(obj.get("model")) or scalar(obj.get("sku"))
+                variant = scalar(obj.get("model")) or scalar(obj.get("sku")) or scalar(obj.get("gtin13")) or scalar(obj.get("gtin"))
                 image = scalar(obj.get("image"))
                 try:
                     price = float(str(price).replace(",", "."))
