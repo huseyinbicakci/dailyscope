@@ -1,6 +1,6 @@
 {
   "status": "ok",
-  "checked_at_utc": "2026-12-08T04:08:37.823726+00:00",
+  "checked_at_utc": "2026-12-08T04:11:22.574720+00:00",
   "task_count": 8,
   "fetch_count": 24,
   "verified_count": 0,
@@ -251,6 +251,67 @@
     },
     {
       "id": "DS-005",
+      "query": "A101 10-17 Aralık aktüel kataloğu 2026 broşürü: Kurutma makinesi, dik süpürge, hava",
+      "category": "beauty",
+      "discovery_source": "Google News RSS",
+      "discovery_url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPdjJfZjlHRGpPOHB2c2s2VDlaemc4RnVqYWstTDYyeXBPa0NocVhOMEJEcXlQZllPLWw1ZTVhREx6Szk4UkdNU1VvUFlWbUs3YWZsVzNWeTlzM1VodGVqenpqa2s1bE9xTzBySENfUDFlZzZ3by1LemZlT0RKbmxoVTFabElCTXlpdkdXWWpSSE1aZ1o5XzlvZHlITXMwbDdLUk1LVHhDeTR5LXJtX3dUVDdjYVpXd1Q2UkJNSm5Ga3dyQU0?oc=5",
+      "retailer_searches": [
+        {
+          "retailer": "Trendyol",
+          "url": "https://www.trendyol.com/sr?q=A101+10-17+Aral%C4%B1k+akt%C3%BCel+katalo%C4%9Fu+2026+bro%C5%9F%C3%BCr%C3%BC%3A+Kurutma+makinesi%2C+dik+s%C3%BCp%C3%BCrge%2C+hava+cilt+bak%C4%B1m%C4%B1+kozmetik"
+        },
+        {
+          "retailer": "Hepsiburada",
+          "url": "https://www.hepsiburada.com/ara?q=A101+10-17+Aral%C4%B1k+akt%C3%BCel+katalo%C4%9Fu+2026+bro%C5%9F%C3%BCr%C3%BC%3A+Kurutma+makinesi%2C+dik+s%C3%BCp%C3%BCrge%2C+hava+cilt+bak%C4%B1m%C4%B1+kozmetik"
+        },
+        {
+          "retailer": "Amazon Türkiye",
+          "url": "https://www.amazon.com.tr/s?k=A101+10-17+Aral%C4%B1k+akt%C3%BCel+katalo%C4%9Fu+2026+bro%C5%9F%C3%BCr%C3%BC%3A+Kurutma+makinesi%2C+dik+s%C3%BCp%C3%BCrge%2C+hava+cilt+bak%C4%B1m%C4%B1+kozmetik"
+        },
+        {
+          "retailer": "n11",
+          "url": "https://www.n11.com/arama?q=A101+10-17+Aral%C4%B1k+akt%C3%BCel+katalo%C4%9Fu+2026+bro%C5%9F%C3%BCr%C3%BC%3A+Kurutma+makinesi%2C+dik+s%C3%BCp%C3%BCrge%2C+hava+cilt+bak%C4%B1m%C4%B1+kozmetik"
+        },
+        {
+          "retailer": "Boyner",
+          "url": "https://www.boyner.com.tr/search?q=A101+10-17+Aral%C4%B1k+akt%C3%BCel+katalo%C4%9Fu+2026+bro%C5%9F%C3%BCr%C3%BC%3A+Kurutma+makinesi%2C+dik+s%C3%BCp%C3%BCrge%2C+hava+cilt+bak%C4%B1m%C4%B1+kozmetik"
+        }
+      ],
+      "automated_checks": [
+        {
+          "retailer": "Trendyol",
+          "search_url": "https://www.trendyol.com/sr?q=A101+10-17+Aral%C4%B1k+akt%C3%BCel+katalo%C4%9Fu+2026+bro%C5%9F%C3%BCr%C3%BC%3A+Kurutma+makinesi%2C+dik+s%C3%BCp%C3%BCrge%2C+hava+cilt+bak%C4%B1m%C4%B1+kozmetik",
+          "fetch_status": "http_403",
+          "products_found": 0
+        },
+        {
+          "retailer": "Hepsiburada",
+          "search_url": "https://www.hepsiburada.com/ara?q=A101+10-17+Aral%C4%B1k+akt%C3%BCel+katalo%C4%9Fu+2026+bro%C5%9F%C3%BCr%C3%BC%3A+Kurutma+makinesi%2C+dik+s%C3%BCp%C3%BCrge%2C+hava+cilt+bak%C4%B1m%C4%B1+kozmetik",
+          "fetch_status": "http_403",
+          "products_found": 0
+        },
+        {
+          "retailer": "Amazon Türkiye",
+          "search_url": "https://www.amazon.com.tr/s?k=A101+10-17+Aral%C4%B1k+akt%C3%BCel+katalo%C4%9Fu+2026+bro%C5%9F%C3%BCr%C3%BC%3A+Kurutma+makinesi%2C+dik+s%C3%BCp%C3%BCrge%2C+hava+cilt+bak%C4%B1m%C4%B1+kozmetik",
+          "fetch_status": "ok",
+          "products_found": 0
+        }
+      ],
+      "verification": {
+        "product_url": "",
+        "product_name": "",
+        "variant": "",
+        "seller": "",
+        "price_try": null,
+        "availability": "not_verified",
+        "checked_at_utc": "",
+        "evidence_note": "Yeterli yapılandırılmış ürün verisi bulunamadı."
+      },
+      "status": "needs_manual_verification",
+      "rule": "Yalnızca ürün detay verisinde ürün, varyant, satıcı, TRY fiyatı ve stokta bilgisi birlikte varsa doğrulanır."
+    },
+    {
+      "id": "DS-006",
       "query": "Kablosuz kulaklık pazarında sevkiyat lideri oldu",
       "category": "tech",
       "discovery_source": "Google News RSS",
@@ -311,7 +372,7 @@
       "rule": "Yalnızca ürün detay verisinde ürün, varyant, satıcı, TRY fiyatı ve stokta bilgisi birlikte varsa doğrulanır."
     },
     {
-      "id": "DS-006",
+      "id": "DS-007",
       "query": "Akıllı telefon fiyatlarında yapay zeka etkisi: İkinci ele gün doğdu",
       "category": "tech",
       "discovery_source": "Google News RSS",
@@ -372,7 +433,7 @@
       "rule": "Yalnızca ürün detay verisinde ürün, varyant, satıcı, TRY fiyatı ve stokta bilgisi birlikte varsa doğrulanır."
     },
     {
-      "id": "DS-007",
+      "id": "DS-008",
       "query": "AKILLI TELEFON FİYATLARINDA ZAM GELİYOR",
       "category": "tech",
       "discovery_source": "Google News RSS",
@@ -415,67 +476,6 @@
         {
           "retailer": "Amazon Türkiye",
           "search_url": "https://www.amazon.com.tr/s?k=AKILLI+TELEFON+F%C4%B0YATLARINDA+ZAM+GEL%C4%B0YOR+teknoloji+aksesuar",
-          "fetch_status": "http_503",
-          "products_found": 0
-        }
-      ],
-      "verification": {
-        "product_url": "",
-        "product_name": "",
-        "variant": "",
-        "seller": "",
-        "price_try": null,
-        "availability": "not_verified",
-        "checked_at_utc": "",
-        "evidence_note": "Yeterli yapılandırılmış ürün verisi bulunamadı."
-      },
-      "status": "needs_manual_verification",
-      "rule": "Yalnızca ürün detay verisinde ürün, varyant, satıcı, TRY fiyatı ve stokta bilgisi birlikte varsa doğrulanır."
-    },
-    {
-      "id": "DS-008",
-      "query": "Telefon alacaklar dikkat! Fiyatlara zam kapıda: Ucuz modeller piyasadan silinebilir!",
-      "category": "tech",
-      "discovery_source": "Google News RSS",
-      "discovery_url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOODgxaGRRV1JNREpHRV9SMzQ5UDhOQzNHRzNvcG9kakZyZGtsYUh1OFN3TXJGeFhBR0VNT0QyZWZyWERsNms3dmlIaEc5ZkJCaHB5VjBxd1hnR0V4N3Y5NldKYWRmU0xPTGY4X3RkOHpqNnhoclBWQ1o1WUdDdGlHZzFoN2FEcjd6YXBHZTJyREx1d3BwVGc2NmxlZkNHcmd0NWxqaGM3MU93Y2lueldMYnZoY05jcFAzMGt0dw?oc=5",
-      "retailer_searches": [
-        {
-          "retailer": "Trendyol",
-          "url": "https://www.trendyol.com/sr?q=Telefon+alacaklar+dikkat%21+Fiyatlara+zam+kap%C4%B1da%3A+Ucuz+modeller+piyasadan+silinebilir%21+teknoloji+aksesuar"
-        },
-        {
-          "retailer": "Hepsiburada",
-          "url": "https://www.hepsiburada.com/ara?q=Telefon+alacaklar+dikkat%21+Fiyatlara+zam+kap%C4%B1da%3A+Ucuz+modeller+piyasadan+silinebilir%21+teknoloji+aksesuar"
-        },
-        {
-          "retailer": "Amazon Türkiye",
-          "url": "https://www.amazon.com.tr/s?k=Telefon+alacaklar+dikkat%21+Fiyatlara+zam+kap%C4%B1da%3A+Ucuz+modeller+piyasadan+silinebilir%21+teknoloji+aksesuar"
-        },
-        {
-          "retailer": "n11",
-          "url": "https://www.n11.com/arama?q=Telefon+alacaklar+dikkat%21+Fiyatlara+zam+kap%C4%B1da%3A+Ucuz+modeller+piyasadan+silinebilir%21+teknoloji+aksesuar"
-        },
-        {
-          "retailer": "Boyner",
-          "url": "https://www.boyner.com.tr/search?q=Telefon+alacaklar+dikkat%21+Fiyatlara+zam+kap%C4%B1da%3A+Ucuz+modeller+piyasadan+silinebilir%21+teknoloji+aksesuar"
-        }
-      ],
-      "automated_checks": [
-        {
-          "retailer": "Trendyol",
-          "search_url": "https://www.trendyol.com/sr?q=Telefon+alacaklar+dikkat%21+Fiyatlara+zam+kap%C4%B1da%3A+Ucuz+modeller+piyasadan+silinebilir%21+teknoloji+aksesuar",
-          "fetch_status": "http_403",
-          "products_found": 0
-        },
-        {
-          "retailer": "Hepsiburada",
-          "search_url": "https://www.hepsiburada.com/ara?q=Telefon+alacaklar+dikkat%21+Fiyatlara+zam+kap%C4%B1da%3A+Ucuz+modeller+piyasadan+silinebilir%21+teknoloji+aksesuar",
-          "fetch_status": "http_403",
-          "products_found": 0
-        },
-        {
-          "retailer": "Amazon Türkiye",
-          "search_url": "https://www.amazon.com.tr/s?k=Telefon+alacaklar+dikkat%21+Fiyatlara+zam+kap%C4%B1da%3A+Ucuz+modeller+piyasadan+silinebilir%21+teknoloji+aksesuar",
           "fetch_status": "http_503",
           "products_found": 0
         }

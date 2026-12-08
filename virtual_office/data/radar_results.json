@@ -1,8 +1,8 @@
 {
   "status": "ok",
   "country": "TR",
-  "checked_at_utc": "2026-12-08T04:08:09.810219+00:00",
-  "source_count_ok": 6,
+  "checked_at_utc": "2026-12-08T04:10:55.099586+00:00",
+  "source_count_ok": 7,
   "source_status": [
     {
       "source": "Google Trends Türkiye",
@@ -21,8 +21,8 @@
     },
     {
       "source": "Google News · home",
-      "status": "error",
-      "error": "HTTP Error 429: Too Many Requests"
+      "status": "ok",
+      "items": 9
     },
     {
       "source": "Google News · tech",
@@ -40,7 +40,7 @@
       "items": 6
     }
   ],
-  "items_found_in_feeds": 340,
+  "items_found_in_feeds": 349,
   "shopping_signals": [
     {
       "query": "Uzmanından Kışlık Cilt Bakımı Reçetesi - Gündem Edirne",
@@ -131,6 +131,22 @@
       "source_name": "Google News RSS",
       "source": "https://news.google.com/rss/search?q=g%C3%BCzellik+OR+kozmetik+OR+cilt+bak%C4%B1m%C4%B1+OR+makyaj+OR+parf%C3%BCm+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
       "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQMktWTjM4bVoxUWMtU0pRWGxWWkJtbDJWcnI4anV1eEhQRDBTRm03M0xqeGRWLU1vdUhzUUM4b3ozdlY1RG44ZzdRNldDN2R6T1hUVjNDUTNHZVNvRHNYVV92d2IxYVN6X3lTZjVNVExzVGRkN3JWRnN4WDBHNnhvTWNTb09HOURiWUVZOFhQRzJMN183M2pTMENydTR2QUQwdmZxVm9IRdIBrAFBVV95cUxQWEFOSVVFc3FlcF9aQVRIaDdnSzl6YkE5N3ctLUJOV1JvRXpIRkRXcTNKMTIxV24zOFRHbmdtOUk0WVlZaWc1X1Q0WU5haWdtMjlraXQtMnAwTDk4bEFaclB0azg3a1dFWTNOS2pIMXJGT2xOeHZBclpfMHJYbTU3YXA3dDBMaW9QZGdXZ2pvZHpqTlNLRkxnYjM5RW5UZzd0Z0FYX3lURGpvNUVC?oc=5",
+      "signal_type": "news_discovery",
+      "buying_intent_hint": false,
+      "traffic": "",
+      "note": "Keşif sinyali; satış hacmi, stok veya fiyat doğrulaması değildir.",
+      "opportunity_score": 45,
+      "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
+    },
+    {
+      "query": "2027’de öne çıkması beklenen makyaj trendleri belli oluyor - kayserihaber.com",
+      "categories": [
+        "beauty"
+      ],
+      "published": "Tue, 01 Dec 2026 14:20:00 GMT",
+      "source_name": "Google News RSS",
+      "source": "https://news.google.com/rss/search?q=g%C3%BCzellik+OR+kozmetik+OR+cilt+bak%C4%B1m%C4%B1+OR+makyaj+OR+parf%C3%BCm+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
+      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE11RS0yM2FhcHozZnNENmNJWHpwelJTQ0dIMGZFdTA4SmFLeUNhV3FQckszU3Nqd0t3NGgwbnFxRUFEMTROV3lVM1U1S05hcWFHRGl6V3ozNFQtUjVoMHhV?oc=5",
       "signal_type": "news_discovery",
       "buying_intent_hint": false,
       "traffic": "",
@@ -269,22 +285,6 @@
       "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
     },
     {
-      "query": "‘Başkalarının Hayatı’: Dört Kadın, Dört Farklı Güzellik Hikâyesi - Episode Dergi",
-      "categories": [
-        "beauty"
-      ],
-      "published": "Thu, 03 Dec 2026 14:22:09 GMT",
-      "source_name": "Google News RSS",
-      "source": "https://news.google.com/rss/search?q=g%C3%BCzellik+OR+kozmetik+OR+cilt+bak%C4%B1m%C4%B1+OR+makyaj+OR+parf%C3%BCm+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
-      "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxQdjRkbEFmUEZGal9qS0hBMTE1aFlLSFNLVXZMT042bkhTdWczRFAtSUJ1OUdVSjhzc2lHRHRNQnBtZmswNHlnbmtGMWdSSTNpY1lNY2RGdWNJMjI3QkR0QVdieUFLcEVnVnVYcEZhU1lFWERLejNQaVRwT2phRlFRYlNsTEdYQQ?oc=5",
-      "signal_type": "news_discovery",
-      "buying_intent_hint": false,
-      "traffic": "",
-      "note": "Keşif sinyali; satış hacmi, stok veya fiyat doğrulaması değildir.",
-      "opportunity_score": 45,
-      "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
-    },
-    {
       "query": "Kızarıklık, kuruluk ve kaşıntıyla mücadele ediyor! Egzamanın etkisini dindiren yağlar - Posta",
       "categories": [
         "beauty"
@@ -357,6 +357,22 @@
       "source_name": "Google News RSS",
       "source": "https://news.google.com/rss/search?q=g%C3%BCzellik+OR+kozmetik+OR+cilt+bak%C4%B1m%C4%B1+OR+makyaj+OR+parf%C3%BCm+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
       "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxNQnJaN0JqZFY3Y3RhVlA1Ry1aSEJpdGRiNlpYLUlia09pNDB5dGV2OFppbDRiZjdzcUw2azJGeHRqWnA3bjNBVTgxNmZqX3Y5Y0MzQ0k4T0lJX1QzZHUwMkZ4ckgyZklkWDlsSEQ3dlRQV1ROb3l1MUk4aWtIR3NHdGJ6bWp4Vk5SVDlEMVFkaUk2SDU0WGhnSGY2NnlwNWtyd2NMc0ttZzZWWnI2TGpzc0dtQ2JrZjZiR3ROU01VeDNmejk0cXRtcmEyYWtRQTM2bDh2Vw?oc=5",
+      "signal_type": "news_discovery",
+      "buying_intent_hint": false,
+      "traffic": "",
+      "note": "Keşif sinyali; satış hacmi, stok veya fiyat doğrulaması değildir.",
+      "opportunity_score": 45,
+      "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
+    },
+    {
+      "query": "‘Başkalarının Hayatı’: Dört Kadın, Dört Farklı Güzellik Hikâyesi - Episode Dergi",
+      "categories": [
+        "beauty"
+      ],
+      "published": "Thu, 03 Dec 2026 14:22:09 GMT",
+      "source_name": "Google News RSS",
+      "source": "https://news.google.com/rss/search?q=g%C3%BCzellik+OR+kozmetik+OR+cilt+bak%C4%B1m%C4%B1+OR+makyaj+OR+parf%C3%BCm+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
+      "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxQdjRkbEFmUEZGal9qS0hBMTE1aFlLSFNLVXZMT042bkhTdWczRFAtSUJ1OUdVSjhzc2lHRHRNQnBtZmswNHlnbmtGMWdSSTNpY1lNY2RGdWNJMjI3QkR0QVdieUFLcEVnVnVYcEZhU1lFWERLejNQaVRwT2phRlFRYlNsTEdYQQ?oc=5",
       "signal_type": "news_discovery",
       "buying_intent_hint": false,
       "traffic": "",
@@ -455,22 +471,6 @@
       "source_name": "Google News RSS",
       "source": "https://news.google.com/rss/search?q=g%C3%BCzellik+OR+kozmetik+OR+cilt+bak%C4%B1m%C4%B1+OR+makyaj+OR+parf%C3%BCm+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
       "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxPTEZGRFpZSFNhZ2Y1WGFQY0NXVzZwY0ZlUDJsUkN5NmVFbzJfXy0zSF9oVDhQTW5yaU1TTE5Oc1VrWkVZcDNYTi0tWk9ST3dndEY0dk1wSnNYVnRDS1ZHUlFZRy1lWWxqbkNTbGx1R1JWSXFIdVQxRTBWSmFUNFZOOHJfek5FY3hpdU90dE1BbkR2WElweHhyWFJ2RU84b0UyaXdVVUxYdmNybC1nczJUeXZCRnNiZ0xid0JsczBRZzMzeEpuN0J6OWwxZ2kzREtpTGFv?oc=5",
-      "signal_type": "news_discovery",
-      "buying_intent_hint": false,
-      "traffic": "",
-      "note": "Keşif sinyali; satış hacmi, stok veya fiyat doğrulaması değildir.",
-      "opportunity_score": 45,
-      "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
-    },
-    {
-      "query": "Eşi, kocasının gece yarısı en yakın arkadaşıyla aynı battaniyeyi paylaştığını görünce şok oldu | Yeni evliler - Vietnam.vn",
-      "categories": [
-        "beauty"
-      ],
-      "published": "Thu, 03 Dec 2026 02:21:10 GMT",
-      "source_name": "Google News RSS",
-      "source": "https://news.google.com/rss/search?q=g%C3%BCzellik+OR+kozmetik+OR+cilt+bak%C4%B1m%C4%B1+OR+makyaj+OR+parf%C3%BCm+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
-      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQaWpIejE2UjBiVzRJUWd1eENuSFlPQ1J4MzVRSms1WWIwSFY5R2RkWVJKX1NncThxSVhZVmVJMnBaX3dSLVl0b3hpaTVUMlcycGNGOWplSERsLUFLOTMwZHR6ZENXT05xS2lESUZzanJ1YVdFdFU5QWVpSDBBZWpnREJjeXN6RWpUaWMzTkhOUG9qaWZ3NktobDVVUlEzb0lsV20w?oc=5",
       "signal_type": "news_discovery",
       "buying_intent_hint": false,
       "traffic": "",
@@ -600,22 +600,6 @@
       "source_name": "Google News RSS",
       "source": "https://news.google.com/rss/search?q=g%C3%BCzellik+OR+kozmetik+OR+cilt+bak%C4%B1m%C4%B1+OR+makyaj+OR+parf%C3%BCm+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
       "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFA1aURwT19nLXNwVXpCRmstY2tEb1FWcmtGNmdLZUszVkdSaXJFRGc4Yi13WW9qSjJRRDFjLW1wSEZRM2Uwek1pVTBmYXJKZUxKRGFERnVjNERmZUphc1IzajE5elhoaVlKcFpvLTF2OTQwWGFHQUdxd3htc2FXOW8?oc=5",
-      "signal_type": "news_discovery",
-      "buying_intent_hint": false,
-      "traffic": "",
-      "note": "Keşif sinyali; satış hacmi, stok veya fiyat doğrulaması değildir.",
-      "opportunity_score": 45,
-      "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
-    },
-    {
-      "query": "2027’de öne çıkması beklenen makyaj trendleri belli oluyor - kayserihaber.com",
-      "categories": [
-        "beauty"
-      ],
-      "published": "Tue, 01 Dec 2026 14:20:00 GMT",
-      "source_name": "Google News RSS",
-      "source": "https://news.google.com/rss/search?q=g%C3%BCzellik+OR+kozmetik+OR+cilt+bak%C4%B1m%C4%B1+OR+makyaj+OR+parf%C3%BCm+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
-      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE11RS0yM2FhcHozZnNENmNJWHpwelJTQ0dIMGZFdTA4SmFLeUNhV3FQckszU3Nqd0t3NGgwbnFxRUFEMTROV3lVM1U1S05hcWFHRGl6V3ozNFQtUjVoMHhV?oc=5",
       "signal_type": "news_discovery",
       "buying_intent_hint": false,
       "traffic": "",
@@ -872,6 +856,22 @@
       "source_name": "Google News RSS",
       "source": "https://news.google.com/rss/search?q=g%C3%BCzellik+OR+kozmetik+OR+cilt+bak%C4%B1m%C4%B1+OR+makyaj+OR+parf%C3%BCm+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
       "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE1JMlEwcU1GZ3cxeXJ6MndOYlpBWFZfVHpPZnFPcVJ4dWVrQm1kUWRuaEVER2FuM0RhZzhORUdNcktFRk5tRFktcHVDWGF5SE9TdFdIQUpJRy1XNm95WFRaemJ4VGhFMzR2ZUJYUHZ4dDBCZW9Fdk1idmZR?oc=5",
+      "signal_type": "news_discovery",
+      "buying_intent_hint": false,
+      "traffic": "",
+      "note": "Keşif sinyali; satış hacmi, stok veya fiyat doğrulaması değildir.",
+      "opportunity_score": 45,
+      "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
+    },
+    {
+      "query": "İnatçı gözenekler nasıl geçer? Gözenekler için ne kullanılmalı? Uzman isim tek tek açıkladı - TGRT Haber",
+      "categories": [
+        "beauty"
+      ],
+      "published": "Wed, 02 Dec 2026 15:51:17 GMT",
+      "source_name": "Google News RSS",
+      "source": "https://news.google.com/rss/search?q=g%C3%BCzellik+OR+kozmetik+OR+cilt+bak%C4%B1m%C4%B1+OR+makyaj+OR+parf%C3%BCm+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
+      "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNUU8ycldndVRJb1g3YkRVR19xdkRTcF9oM3lEM1FXaWs1T2NTV0VRQkF3UHc1ZHhvck5aNjFoTzdvWlYtUjRJREdDMnVERjd6N3RhYzdvLXJIYnhWTTQtR2Jac2Rpd1JUaGcxYk9sMlhzYnNxSnIyUzBycWE0QWdDeFpWOEozcXhPUEtPM1ZmUnBfX3d6am15el9GVEU5NmRBcml4M01HYWRzLTFlZm8yZlRHYldETlBjZDNpNDlaMm1YUQ?oc=5",
       "signal_type": "news_discovery",
       "buying_intent_hint": false,
       "traffic": "",
@@ -1397,7 +1397,7 @@
       "categories": [
         "fashion"
       ],
-      "published": "Tue, 08 Dec 2026 04:07:06 GMT",
+      "published": "Tue, 08 Dec 2026 04:09:04 GMT",
       "source_name": "Google News RSS",
       "source": "https://news.google.com/rss/search?q=moda+OR+sneaker+OR+%C3%A7anta+OR+ayakkab%C4%B1+OR+giyim+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
       "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNWXAzOVg2am43NHJWLWpTWWdJN3RCN08wQi1DWVRDcVg3MnpRd1VlZnRTSl9lTHNrMHNYNHF3blp6NS1Vc1pmUmxaanBHR29rM3liam9Rb0NmcVNjU1BDRGtBWjlEWlhPVXBPczlvcjlJUE9oVHB1cW55TWlzZDV2a3JrdldMSldXQ1hoTU1LT0QtMl9za3VvZjhB?oc=5",
@@ -2161,6 +2161,22 @@
       "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
     },
     {
+      "query": "Asya Moda Fuarı 2026: Vietnam moda sektöründe ticari iş birliğinin güçlendirilmesi. - Vietnam.vn",
+      "categories": [
+        "fashion"
+      ],
+      "published": "Sun, 06 Dec 2026 09:49:43 GMT",
+      "source_name": "Google News RSS",
+      "source": "https://news.google.com/rss/search?q=moda+OR+sneaker+OR+%C3%A7anta+OR+ayakkab%C4%B1+OR+giyim+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
+      "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNX0U3b3RwSUU5djN0OC1QakF6TE1fRVNtNVdjS2ZSd2MwbmZ3bW5UM1k0TEpsTjdwTXFudHZ5Y3RoRlU4a05IZEk1THZKd2poZHZnWWVqNUVlVUhHRmRyUDRzYVRHTVZUd3E4YXI4ekdDbHluaTZXTGRoQ0E2eDg4QlA0VDRWNmlFVVE5SUw4ekE3Z3lReW0takVWTVNzeWVoQUduY1ljVU50M0xGUG5n?oc=5",
+      "signal_type": "news_discovery",
+      "buying_intent_hint": false,
+      "traffic": "",
+      "note": "Keşif sinyali; satış hacmi, stok veya fiyat doğrulaması değildir.",
+      "opportunity_score": 45,
+      "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
+    },
+    {
       "query": "2027 yılbaşı elbise modelleri! Mini, midi ve uzun elbiselerde öne çıkan trendler - Haberton",
       "categories": [
         "fashion"
@@ -2218,22 +2234,6 @@
       "source_name": "Google News RSS",
       "source": "https://news.google.com/rss/search?q=moda+OR+sneaker+OR+%C3%A7anta+OR+ayakkab%C4%B1+OR+giyim+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
       "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQX2U0V01TbnpTYUdqY0dzX2tTbkRGdVFONVZoSXhtNnNwVDZiRjgzSkNaNmcxd0UwNzhpcVV2bTBRUU56MDVrNW5DQ21Ed3BIUDVLQXNxWmVwY0hMX2JFbnUyS0RFTGFjZ056MXU0VEdsMHAxcWVUX1VhWGV5d3BGLXdWLXVSNGRPYkE5M3ZRWmgyaE4xWnFObkF6MHZWUnFnM3NBUQ?oc=5",
-      "signal_type": "news_discovery",
-      "buying_intent_hint": false,
-      "traffic": "",
-      "note": "Keşif sinyali; satış hacmi, stok veya fiyat doğrulaması değildir.",
-      "opportunity_score": 45,
-      "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
-    },
-    {
-      "query": "Asya Moda Fuarı 2026: Vietnam moda sektöründe ticari iş birliğinin güçlendirilmesi. - Vietnam.vn",
-      "categories": [
-        "fashion"
-      ],
-      "published": "Sun, 06 Dec 2026 09:49:43 GMT",
-      "source_name": "Google News RSS",
-      "source": "https://news.google.com/rss/search?q=moda+OR+sneaker+OR+%C3%A7anta+OR+ayakkab%C4%B1+OR+giyim+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
-      "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNX0U3b3RwSUU5djN0OC1QakF6TE1fRVNtNVdjS2ZSd2MwbmZ3bW5UM1k0TEpsTjdwTXFudHZ5Y3RoRlU4a05IZEk1THZKd2poZHZnWWVqNUVlVUhHRmRyUDRzYVRHTVZUd3E4YXI4ekdDbHluaTZXTGRoQ0E2eDg4QlA0VDRWNmlFVVE5SUw4ekE3Z3lReW0takVWTVNzeWVoQUduY1ljVU50M0xGUG5n?oc=5",
       "signal_type": "news_discovery",
       "buying_intent_hint": false,
       "traffic": "",
@@ -2591,6 +2591,152 @@
       "traffic": "",
       "note": "Keşif sinyali; satış hacmi, stok veya fiyat doğrulaması değildir.",
       "opportunity_score": 45,
+      "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
+    },
+    {
+      "query": "A101 aktüel 10 Aralık fırsatları! Bu hafta A101 raflarında: Kahve dolabı, retro kettle, motosiklet kılıfı... - Sabah",
+      "categories": [
+        "home"
+      ],
+      "published": "Sat, 05 Dec 2026 04:41:00 GMT",
+      "source_name": "Google News RSS",
+      "source": "https://news.google.com/rss/search?q=ev+ya%C5%9Fam+OR+mutfak+%C3%BCr%C3%BCn%C3%BC+OR+kahve+makinesi+OR+robot+s%C3%BCp%C3%BCrge+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
+      "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxQSXRtcVBwdTVTeWhfd09ScWZjM091NXZxaDZuZm5oLTVXSjNFdnZBUWhaM2FCWTdXZmJUQUpIeEkySkhuZzJnY3NtX3Qtdzg4RzFfWkJ0TEVxRFpDU3BDZnpqaGtmdkJhWWZ1bEFxSW9WaVZzZ3dmU2V4a2Vjd25iUTQwd1dMV053U1VLUm5vX3hKbEsyeXVvc29NWFFmVXNPSlVTX2RxLU1RNVg4RlQ2Nmljd0cyMVNwdU0xVl9jSEI2YUs3c2Jmc0RHZ0FCcjJZdVdjLXVDalZFUQ?oc=5",
+      "signal_type": "news_discovery",
+      "buying_intent_hint": false,
+      "traffic": "",
+      "note": "Keşif sinyali; satış hacmi, stok veya fiyat doğrulaması değildir.",
+      "opportunity_score": 45,
+      "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
+    },
+    {
+      "query": "CASO - D'Haus'ta 90'dan fazla ürünü bulunan Alman ev eşyaları markası. - Vietnam.vn",
+      "categories": [
+        "beauty",
+        "home"
+      ],
+      "published": "Fri, 04 Dec 2026 08:16:46 GMT",
+      "source_name": "Google News RSS",
+      "source": "https://news.google.com/rss/search?q=ev+ya%C5%9Fam+OR+mutfak+%C3%BCr%C3%BCn%C3%BC+OR+kahve+makinesi+OR+robot+s%C3%BCp%C3%BCrge+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
+      "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQNWtPdGxGbGNqNjBldzVKdkFRcUlqWXJKLWliQVktc3ZoczRYT19pQ1hUMnJwYW1ZY3FtejBYeXRhTll3TmRSTVgyOWNlWk1FV2RMTmt1UHljR09CUHFzU3IyS2RwWGNrNUpDNnNMOFFDVmdrVGhGS3h2RC1FbDBrMFhNNEFMQnZDRUJxOFRwZw?oc=5",
+      "signal_type": "news_discovery",
+      "buying_intent_hint": true,
+      "traffic": "",
+      "note": "Keşif sinyali; satış hacmi, stok veya fiyat doğrulaması değildir.",
+      "opportunity_score": 65,
+      "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
+    },
+    {
+      "query": "İndirim Günleri Başlıyor! 5 - 11 Aralık 2026 Haftasında A101, BİM ve ŞOK Aktüel Ürünler Listesinde Ne Var? - Onedio",
+      "categories": [
+        "home"
+      ],
+      "published": "Sat, 05 Dec 2026 07:13:28 GMT",
+      "source_name": "Google News RSS",
+      "source": "https://news.google.com/rss/search?q=ev+ya%C5%9Fam+OR+mutfak+%C3%BCr%C3%BCn%C3%BC+OR+kahve+makinesi+OR+robot+s%C3%BCp%C3%BCrge+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
+      "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxPdEpQWVZxSl9lUDlwNFBOT2xYOXpJbGQ4bE5tUWt6NGhsM0tTOXBkTkpTYmFZNGk5WjA4ZkM4Tlo1NmdIMG5pbDY1Q19fMzBpX0hqTjVfUzB5dVZCbURfLUJIYVdLLUpFdGVOdndiMkxkejZMUURZYWEzdEpvOGtNa0J3OTBPN3pMYndKVVJGYTJ2RENDdkFSYlFQT0UtOXZhLWdPSEVxTkMtajFPRVl6R1pzRXBPSjBUbC1KNnp2ZU9JcVNjb1cyeXo2Q0Y1b00?oc=5",
+      "signal_type": "news_discovery",
+      "buying_intent_hint": true,
+      "traffic": "",
+      "note": "Keşif sinyali; satış hacmi, stok veya fiyat doğrulaması değildir.",
+      "opportunity_score": 65,
+      "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
+    },
+    {
+      "query": "BİM 8–9 Aralık 2026 aktüel kataloğu: Espresso makinesi, 3D yazıcı ve süpürge fiyatları - Alanya Postası",
+      "categories": [
+        "home"
+      ],
+      "published": "Wed, 02 Dec 2026 06:55:00 GMT",
+      "source_name": "Google News RSS",
+      "source": "https://news.google.com/rss/search?q=ev+ya%C5%9Fam+OR+mutfak+%C3%BCr%C3%BCn%C3%BC+OR+kahve+makinesi+OR+robot+s%C3%BCp%C3%BCrge+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
+      "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNOGZvOUxrRjBsV0tCNzZzbEYtVkRrYVdVRkgtUkpSWHRIc0NoYTN6ZWFQMVhEaEtxaVd6SG5EY2VYNW00a0VkR1lEQWYzejFzVTVZc1Y3TDNDQmtISUNCT0pvT1hJd1gxY1JESEFtekVsWVpkVVlldDhPUS1GVUhSYXJNM2FsMXJ1VXZyQzBjRlVnUjMya2pzSEtJTDVvbXpBTFJuaC1NaU1xVE5kVElYdmlaTmpPaUVP?oc=5",
+      "signal_type": "news_discovery",
+      "buying_intent_hint": true,
+      "traffic": "",
+      "note": "Keşif sinyali; satış hacmi, stok veya fiyat doğrulaması değildir.",
+      "opportunity_score": 65,
+      "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
+    },
+    {
+      "query": "BİM aktüel 8-9 Aralık afişi 2026! Işıklı masa, toz torbalı süpürge, zemin temizleme makinesi ve tencere çeşitleri geliyor... - TGRT Haber",
+      "categories": [
+        "home"
+      ],
+      "published": "Wed, 02 Dec 2026 06:24:48 GMT",
+      "source_name": "Google News RSS",
+      "source": "https://news.google.com/rss/search?q=ev+ya%C5%9Fam+OR+mutfak+%C3%BCr%C3%BCn%C3%BC+OR+kahve+makinesi+OR+robot+s%C3%BCp%C3%BCrge+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
+      "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOZDdfeGJPYjZSZmdjZ2FxZVRGXzVKUk8tT1AxRmNwdzNsSEVhd3JkNzVscjYtSmtHOVZfTHIycGlYTjZFQkJwLXhnSi15dG1QOGw0ODZRMGVnM1NyWW1iYWpZek1STllsakZqRE9VSFhXWFJ1U0JjYU9DR1gzem9IX3RXLUNqeDVMU0QzMWM0SnNQN1lwYkQ2VjJ0YXRaRUNiS3hKSU5sSHNZVzhIMTZYYUFqb1FsS05ZUXN5bTNVV3FXWEU?oc=5",
+      "signal_type": "news_discovery",
+      "buying_intent_hint": false,
+      "traffic": "",
+      "note": "Keşif sinyali; satış hacmi, stok veya fiyat doğrulaması değildir.",
+      "opportunity_score": 45,
+      "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
+    },
+    {
+      "query": "A101 10 Aralık 2026 aktüel kataloğunda hangi ürünler var? Beyaz eşya fiyatları ne kadar? Televizyon kaç TL? - Güneydoğu Ekspres",
+      "categories": [
+        "home"
+      ],
+      "published": "Mon, 07 Dec 2026 09:01:39 GMT",
+      "source_name": "Google News RSS",
+      "source": "https://news.google.com/rss/search?q=ev+ya%C5%9Fam+OR+mutfak+%C3%BCr%C3%BCn%C3%BC+OR+kahve+makinesi+OR+robot+s%C3%BCp%C3%BCrge+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
+      "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxQZGMyUGhEdHM1OHkxcUpJX0E1anp0anVpeEhRRnpnLWhKcmZMcHk0SnRXeVNXaXZ3Y0xxZmNGaFJhY0lfdE5jTndjdU0yYktGRW5JX0s1MmZmZDZJSklHY3g2QnhiRHoyakZXZmh4S0xHZTRMcjVwYVhiRW41T3FENlJweWlabGZkUGRteUxaZWRQd2tnUzFfdVVLal81d3htSlVwdU9LNURWaHVkUjdOaTFXanVzZTc5OVhUS3FUbkNmUmRiWm55NG1HLWZVMHIzWnNiMVZn?oc=5",
+      "signal_type": "news_discovery",
+      "buying_intent_hint": true,
+      "traffic": "",
+      "note": "Keşif sinyali; satış hacmi, stok veya fiyat doğrulaması değildir.",
+      "opportunity_score": 65,
+      "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
+    },
+    {
+      "query": "E-Ticarette 5 Trilyon Lira Hedefi: Yıl Sonu İvmesi Sürüyor - Dosya Haber",
+      "categories": [
+        "home"
+      ],
+      "published": "Sun, 06 Dec 2026 10:46:00 GMT",
+      "source_name": "Google News RSS",
+      "source": "https://news.google.com/rss/search?q=ev+ya%C5%9Fam+OR+mutfak+%C3%BCr%C3%BCn%C3%BC+OR+kahve+makinesi+OR+robot+s%C3%BCp%C3%BCrge+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
+      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPaFRxaTFjU3BwSXVTcG1fS0xGS3c0UnFuNW14YWtTRjJRUlhONloyU2NQU1Z5ekpjazBvS2plTUl3OWtFLVdHQnROZG5oUXM2UmtYWHZsU3FTVU9CUm11RjlqTXRLLS1KLTl3dTM3SkVFZExHZFZnelBpaHZiMGpPS3dJQ1d5UzhZT2pYeGctcVJFWEpwdzdNRGhDQnU?oc=5",
+      "signal_type": "news_discovery",
+      "buying_intent_hint": false,
+      "traffic": "",
+      "note": "Keşif sinyali; satış hacmi, stok veya fiyat doğrulaması değildir.",
+      "opportunity_score": 45,
+      "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
+    },
+    {
+      "query": "A101 10-17 Aralık aktüel kataloğu 2026 broşürü: Kurutma makinesi, dik süpürge, hava nemlendirici, buharlı ütü geliyor - TGRT Haber",
+      "categories": [
+        "beauty",
+        "home"
+      ],
+      "published": "Mon, 07 Dec 2026 10:40:31 GMT",
+      "source_name": "Google News RSS",
+      "source": "https://news.google.com/rss/search?q=ev+ya%C5%9Fam+OR+mutfak+%C3%BCr%C3%BCn%C3%BC+OR+kahve+makinesi+OR+robot+s%C3%BCp%C3%BCrge+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
+      "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPdjJfZjlHRGpPOHB2c2s2VDlaemc4RnVqYWstTDYyeXBPa0NocVhOMEJEcXlQZllPLWw1ZTVhREx6Szk4UkdNU1VvUFlWbUs3YWZsVzNWeTlzM1VodGVqenpqa2s1bE9xTzBySENfUDFlZzZ3by1LemZlT0RKbmxoVTFabElCTXlpdkdXWWpSSE1aZ1o5XzlvZHlITXMwbDdLUk1LVHhDeTR5LXJtX3dUVDdjYVpXd1Q2UkJNSm5Ga3dyQU0?oc=5",
+      "signal_type": "news_discovery",
+      "buying_intent_hint": false,
+      "traffic": "",
+      "note": "Keşif sinyali; satış hacmi, stok veya fiyat doğrulaması değildir.",
+      "opportunity_score": 45,
+      "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
+    },
+    {
+      "query": "BİM 8-9 Aralık aktüel kataloğu açıklandı: İşte indirimli ürünler ve fiyatları - Alanya Postası",
+      "categories": [
+        "home"
+      ],
+      "published": "Tue, 01 Dec 2026 08:38:00 GMT",
+      "source_name": "Google News RSS",
+      "source": "https://news.google.com/rss/search?q=ev+ya%C5%9Fam+OR+mutfak+%C3%BCr%C3%BCn%C3%BC+OR+kahve+makinesi+OR+robot+s%C3%BCp%C3%BCrge+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
+      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOOXROYUxrcXpZNWQtU3lUWi03aGtIejdhdUo2R2U5b2VYZlFuUWVCZHU3T29wdGJKME8yaERfOGVmMTRueFFSZ1BsMlpLbWxiVmJYOW5Ec1lOWDMzNm5rSEJNcUprREEycVN3LUwtM0VGbDhJb0NWNXpwWFdaYm5MTTN5eVkwelYydVFMcFNWUWFqLWVPME95VGxfNjJwbkVockdYcDF5SlNraXRjckE?oc=5",
+      "signal_type": "news_discovery",
+      "buying_intent_hint": true,
+      "traffic": "",
+      "note": "Keşif sinyali; satış hacmi, stok veya fiyat doğrulaması değildir.",
+      "opportunity_score": 65,
       "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
     },
     {
@@ -4102,6 +4248,22 @@
       "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
     },
     {
+      "query": "Bakım merkezinde 16 yaşındaki çocuk hayatını kaybetmişti: 4 kişi tutuklandı - Cumhuriyet",
+      "categories": [
+        "personal_care"
+      ],
+      "published": "Mon, 07 Dec 2026 18:37:00 GMT",
+      "source_name": "Google News RSS",
+      "source": "https://news.google.com/rss/search?q=ki%C5%9Fisel+bak%C4%B1m+OR+sa%C3%A7+bak%C4%B1m+OR+a%C4%9F%C4%B1z+bak%C4%B1m+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
+      "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPWnFub2pHUlBaelRkbEwwam1fdFo2dWNWVnJHbFNRZ2lwUmJyTlh3UDBzdktPQ0hvU1IyQzExUFBsZUpBMld4dEpSQzQ0QXp3eDFzdXdyMDdORjJNNDJmZjFNaVAwcjl6ZlpmV3FBTXE2aHhtN3hROVZxZDQxN0dOUFpYbHhTLXY5aUxBM0NnWHJaZGxKczFMLW9Ta1M5UTROZWNPUVJDWVFGNGNITjI2RkpWbjdhRzJCdUtzWA?oc=5",
+      "signal_type": "news_discovery",
+      "buying_intent_hint": false,
+      "traffic": "",
+      "note": "Keşif sinyali; satış hacmi, stok veya fiyat doğrulaması değildir.",
+      "opportunity_score": 45,
+      "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
+    },
+    {
       "query": "Özel Bakım Merkezinde Çocuk Hayatını Kaybetti: 7 Personel Gözaltında - Yeşil Afşin Gazetesi",
       "categories": [
         "personal_care"
@@ -4158,22 +4320,6 @@
       "source_name": "Google News RSS",
       "source": "https://news.google.com/rss/search?q=ki%C5%9Fisel+bak%C4%B1m+OR+sa%C3%A7+bak%C4%B1m+OR+a%C4%9F%C4%B1z+bak%C4%B1m+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
       "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQaDNGOS1ReVQzT2RjV3BOWW1Mcnh0aXI4WUlpN2FNZnFFRGZ2YjJRTHBZaUtVSFNDQ0picjQ1cjRPanZKcTlfYktNUVdEMVlzM1JyLTZoZ1JkMUxEOHFiOGgyZmxlTUJ2SVBfaG5SSzRvRGp6RXJlX0dlQlJVbHBtVEM0ZGlYclA2OV9HQUxZdWtseGw1MkxGcHpQNmtfVjZvNHBZ?oc=5",
-      "signal_type": "news_discovery",
-      "buying_intent_hint": false,
-      "traffic": "",
-      "note": "Keşif sinyali; satış hacmi, stok veya fiyat doğrulaması değildir.",
-      "opportunity_score": 45,
-      "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
-    },
-    {
-      "query": "Bakım merkezinde 16 yaşındaki çocuk hayatını kaybetmişti: 4 kişi tutuklandı - Cumhuriyet",
-      "categories": [
-        "personal_care"
-      ],
-      "published": "Mon, 07 Dec 2026 18:37:00 GMT",
-      "source_name": "Google News RSS",
-      "source": "https://news.google.com/rss/search?q=ki%C5%9Fisel+bak%C4%B1m+OR+sa%C3%A7+bak%C4%B1m+OR+a%C4%9F%C4%B1z+bak%C4%B1m+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
-      "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPWnFub2pHUlBaelRkbEwwam1fdFo2dWNWVnJHbFNRZ2lwUmJyTlh3UDBzdktPQ0hvU1IyQzExUFBsZUpBMld4dEpSQzQ0QXp3eDFzdXdyMDdORjJNNDJmZjFNaVAwcjl6ZlpmV3FBTXE2aHhtN3hROVZxZDQxN0dOUFpYbHhTLXY5aUxBM0NnWHJaZGxKczFMLW9Ta1M5UTROZWNPUVJDWVFGNGNITjI2RkpWbjdhRzJCdUtzWA?oc=5",
       "signal_type": "news_discovery",
       "buying_intent_hint": false,
       "traffic": "",
@@ -4618,6 +4764,22 @@
       "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
     },
     {
+      "query": "Konya'daki özel bakım merkezinde çocuğun hayatını kaybetmesi... CHP Kadın Kolları Başkanı Gülsever'den denetim çağrısı - GazeteKalem",
+      "categories": [
+        "personal_care"
+      ],
+      "published": "Mon, 07 Dec 2026 10:02:30 GMT",
+      "source_name": "Google News RSS",
+      "source": "https://news.google.com/rss/search?q=ki%C5%9Fisel+bak%C4%B1m+OR+sa%C3%A7+bak%C4%B1m+OR+a%C4%9F%C4%B1z+bak%C4%B1m+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
+      "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxQQUMyRTY2TjRMOVl1Ui0xTWhDRGhOcWNTaURUMEVnRjNnNXdoYjUxanZlM1dISjl0cDRVNVUzbXROUHBrMGZ1eDdFQzJaWC1kZ2l3Ri1LdFVablhyaV9UekFYNXlNT1JnYXBvOEFjMWxMSjlaU1V0cVAxY3dKZURESld0NXpxNGtWMEtPVHloZHE2ZDJHYk80UnZodk1pT1lqUnVvMjFGWWRzVEZjOEJsc245Y1FsVkQ1cEtlQWFrY0NOUXR3eElWWDVQanhxazhFR0VqeWpTWm4?oc=5",
+      "signal_type": "news_discovery",
+      "buying_intent_hint": false,
+      "traffic": "",
+      "note": "Keşif sinyali; satış hacmi, stok veya fiyat doğrulaması değildir.",
+      "opportunity_score": 45,
+      "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
+    },
+    {
       "query": "Konya'daki özel bakım merkezinde çocuğun hayatını kaybetmesiyle ilgili 7 personel gözaltına alındı - dokuz8HABER",
       "categories": [
         "personal_care"
@@ -4698,30 +4860,14 @@
       "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
     },
     {
-      "query": "CHP’li Bektaş’tan Konya'daki özel bakım merkezine ilişkin açıklama: Bu işler devlet eliyle yapılmalı - dokuz8HABER",
+      "query": "Bakım merkezinden hizmet alan Umut'un ölümüne ilişkin 7 gözaltı - DHA | Demirören Haber Ajansı",
       "categories": [
         "personal_care"
       ],
-      "published": "Mon, 07 Dec 2026 15:02:35 GMT",
+      "published": "Mon, 07 Dec 2026 07:42:05 GMT",
       "source_name": "Google News RSS",
       "source": "https://news.google.com/rss/search?q=ki%C5%9Fisel+bak%C4%B1m+OR+sa%C3%A7+bak%C4%B1m+OR+a%C4%9F%C4%B1z+bak%C4%B1m+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
-      "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxONEdXNXpDTWJhM1BUeF9xV1AzSThMWE9yQmplOGlzZHYwc2d1Y0hURWJmZDRkdmVCNkhZMGJtODZSalNJUzVyQlljUFVkZjU1LW56MXYwZXpteS1ndHlSc2NYUDRnWXRyTU8xYXB4VEV5ZWdlbU9fUUs1M2JwZGZ5VTZKa3hkSVBSdXZOcXZNR2xkZjhjcExvSlQ2REl1MTRSWTBXelZ0WUdBTmtQOVlzQVQyU2hhSFhock9kVENuSFFzd9IBwgFBVV95cUxONEdXNXpDTWJhM1BUeF9xV1AzSThMWE9yQmplOGlzZHYwc2d1Y0hURWJmZDRkdmVCNkhZMGJtODZSalNJUzVyQlljUFVkZjU1LW56MXYwZXpteS1ndHlSc2NYUDRnWXRyTU8xYXB4VEV5ZWdlbU9fUUs1M2JwZGZ5VTZKa3hkSVBSdXZOcXZNR2xkZjhjcExvSlQ2REl1MTRSWTBXelZ0WUdBTmtQOVlzQVQyU2hhSFhock9kVENuSFFzdw?oc=5",
-      "signal_type": "news_discovery",
-      "buying_intent_hint": false,
-      "traffic": "",
-      "note": "Keşif sinyali; satış hacmi, stok veya fiyat doğrulaması değildir.",
-      "opportunity_score": 45,
-      "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
-    },
-    {
-      "query": "Akşehir'deki bakım merkezi soruşturmasında 4 şüpheli tutuklandı - Afyon Star Haber",
-      "categories": [
-        "personal_care"
-      ],
-      "published": "Mon, 07 Dec 2026 19:05:03 GMT",
-      "source_name": "Google News RSS",
-      "source": "https://news.google.com/rss/search?q=ki%C5%9Fisel+bak%C4%B1m+OR+sa%C3%A7+bak%C4%B1m+OR+a%C4%9F%C4%B1z+bak%C4%B1m+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
-      "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxONjdTbFNkX2I3aW9GYlNnekwwd1pqWk5SemhWWmVOaUp6N0RyWmNJc1V4U2pZem9TaVQxUHFDNkV3a3JvblB1LUxTZ0ZGbWozTW42bFJKZzNDV3Ztc1FZOWZlTno0Wm9LbXM5VlhFeDhxa09vR3FOY2pYMDVqY1dxOGFXSWdMcFFxQlBnY1l4WjZzcVhNSmNRZmZMb2lnTl8zMzJxOA?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQUV9xVkliU253YlN1a3VnVE5RTU9XZnl2UGtzQTlONmg2THNsbnBoWVdFMUZlR0pkY2Y3NnoyTjh1YzM3QmVRSTRkU0ZYNnQzc3hyZmp4WkNWU09OZXkyMDB4ZmpRSmFQaXVZNmx5cnZIeXFZNTBsaUdMS2hfQjQzSGc2M3MyZmRWcENpWEVJbl9mLVVxVmhqc2ZFZ2ZibUpwdk5oTklB?oc=5",
       "signal_type": "news_discovery",
       "buying_intent_hint": false,
       "traffic": "",
@@ -4986,6 +5132,22 @@
       "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
     },
     {
+      "query": "Umut Erol, Bakım Evinde Hayatını Kaybetti, 4 Görevli Tutuklandı - Haber Aktüel",
+      "categories": [
+        "personal_care"
+      ],
+      "published": "Mon, 07 Dec 2026 18:19:13 GMT",
+      "source_name": "Google News RSS",
+      "source": "https://news.google.com/rss/search?q=ki%C5%9Fisel+bak%C4%B1m+OR+sa%C3%A7+bak%C4%B1m+OR+a%C4%9F%C4%B1z+bak%C4%B1m+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
+      "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxPbWNoYm9FTERsRWlGbV9SUVJQcWFUMVBoRnZ6T0x0RGJiUGlabFowcGh5a1FZTGVQTG16ZGYzSUpSWWM1RHkzQUFlejNuUDZ1Zm5TQmFiNk1HYURvd1ExNkk3bjRNeGgxRmxFdnJIM0pFWXBPcGp0S2FVeEdQZVpzeDJTQml3U0g3YlJIZ2p1enpHaVZDS0puaS15UW85QQ?oc=5",
+      "signal_type": "news_discovery",
+      "buying_intent_hint": false,
+      "traffic": "",
+      "note": "Keşif sinyali; satış hacmi, stok veya fiyat doğrulaması değildir.",
+      "opportunity_score": 45,
+      "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
+    },
+    {
       "query": "TBB'den Umut Erol'un ölümüne tepki: Asıl sorumluluk, o çocuğun yaşamını kaybetmesini önlemektir - GazeteKalem",
       "categories": [
         "personal_care"
@@ -5187,22 +5349,6 @@
       "source_name": "Google News RSS",
       "source": "https://news.google.com/rss/search?q=ki%C5%9Fisel+bak%C4%B1m+OR+sa%C3%A7+bak%C4%B1m+OR+a%C4%9F%C4%B1z+bak%C4%B1m+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
       "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxQRDNOTExMdnZSdWViOVpwQlcteHMxbWFhTEhIQzczaVZEYlpsbkVVSkVxVFZ3YVpIcm5oTUozQjNjd1gxUUNKaHZFS1Z1V21zOWY1REdKUVlwVDB4RTRQZ3NmT0ZaVGQ3UHVSTWxUYkNzSjRoejlRampMa3BuVWtSQ2x3SlpyaFFYZnpUUXZBMVc5TUhCRlB1bm1EOWEybzFDMS1SbUlXckc0N0FncXBlaUhWLVNCcHE3UFgxX1B4cms1TmpMNUstUDVydTE1cGQzenc?oc=5",
-      "signal_type": "news_discovery",
-      "buying_intent_hint": false,
-      "traffic": "",
-      "note": "Keşif sinyali; satış hacmi, stok veya fiyat doğrulaması değildir.",
-      "opportunity_score": 45,
-      "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
-    },
-    {
-      "query": "Bakım Merkezinde Tekerlekli Sandalyeye Bağlanan 16 Yaşındaki Özel Gereksinimli Umut Hayatını Kaybetti! - Onedio",
-      "categories": [
-        "personal_care"
-      ],
-      "published": "Mon, 07 Dec 2026 05:13:19 GMT",
-      "source_name": "Google News RSS",
-      "source": "https://news.google.com/rss/search?q=ki%C5%9Fisel+bak%C4%B1m+OR+sa%C3%A7+bak%C4%B1m+OR+a%C4%9F%C4%B1z+bak%C4%B1m+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
-      "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxOdmJGSy1yVVhiYllpREFGcHlnaC1NUEFCZ1BqVE1meEdra2NHRXdKUVB2YjM2WEd1eklPSjdfV3pXcTJWWEdBNUpYX19lTEstSmxmUERpRUtieFk4aTJKam9hbjhMNmFQLThXNi1GelVPMjl2M1RrWU54YnhNdVBsQlVJMVN3NW5hOHBzNnRJaXVodE1aWGY0YjlhdWs4RjFTZDh0RDFWbWVsQzdlUWFnRnVjOVlWUVlnWFIwbGlPeVRNdzZNeER6Nkx1TEJCMVk?oc=5",
       "signal_type": "news_discovery",
       "buying_intent_hint": false,
       "traffic": "",
