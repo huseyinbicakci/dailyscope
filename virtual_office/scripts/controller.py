@@ -9,7 +9,7 @@ from pathlib import Path
 from urllib.request import Request, urlopen
 from urllib.error import URLError, HTTPError
 from urllib.parse import urlparse
-import json, re, time
+import csv, json, re, time
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
