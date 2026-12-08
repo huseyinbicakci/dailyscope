@@ -1,6 +1,6 @@
 {
   "status": "ok",
-  "checked_at_utc": "2026-12-08T04:04:36.238066+00:00",
+  "checked_at_utc": "2026-12-08T04:05:02.017043+00:00",
   "task_count": 20,
   "verified_count": 0,
   "tasks": [
@@ -88,6 +88,47 @@
     },
     {
       "id": "DS-003",
+      "query": "[Thailand] Standart donanımında ön/arka araç içi kamera ve çanta taşıyıcıları bulunuyor!",
+      "category": "fashion",
+      "discovery_source": "Google News RSS",
+      "discovery_url": "https://news.google.com/rss/articles/CBMirgJBVV95cUxQTE9fNVFGME1BUXdMemx6MFdxMHpyRVoyOVREMldYbWVxeVY0TW5EdkhqYVU2eWZYMWJfSEItdll5bGRBRGFZQlRfX2FmY3FESlg0TUJuV2lUOE9QY2JIV3RLMldVeGdoV2h6UFRVUU0wVUpJNEFEdTZ3RnRSYXN5WHJNU21oV1VCQUVLZC01Qm9FbUN2VHVoejZmZ1hKTEphWldoM0lTc2lGY25kNThwVDFyVGxBNTV4bWgtbGtZS1F1QThPX01fUzY1TWFYX2lNQTlOT2N1aFRMWW5kTkx1bWZWYjI3b3dFTy1SbzRpc1Nzd2xHSW5uZlpNcmZCUlluUHVldlgzam56eFVMQTk5TXJ2TlhNbEdoR25PTjR1Tkp0MUZTcm91cEdTSXY0Zw?oc=5",
+      "retailer_searches": [
+        {
+          "retailer": "Trendyol",
+          "url": "https://www.trendyol.com/sr?q=%5BThailand%5D+Standart+donan%C4%B1m%C4%B1nda+%C3%B6n%2Farka+ara%C3%A7+i%C3%A7i+kamera+ve+%C3%A7anta+ta%C5%9F%C4%B1y%C4%B1c%C4%B1lar%C4%B1+bulunuyor%21+moda+aksesuar"
+        },
+        {
+          "retailer": "Hepsiburada",
+          "url": "https://www.hepsiburada.com/ara?q=%5BThailand%5D+Standart+donan%C4%B1m%C4%B1nda+%C3%B6n%2Farka+ara%C3%A7+i%C3%A7i+kamera+ve+%C3%A7anta+ta%C5%9F%C4%B1y%C4%B1c%C4%B1lar%C4%B1+bulunuyor%21+moda+aksesuar"
+        },
+        {
+          "retailer": "Amazon Türkiye",
+          "url": "https://www.amazon.com.tr/s?k=%5BThailand%5D+Standart+donan%C4%B1m%C4%B1nda+%C3%B6n%2Farka+ara%C3%A7+i%C3%A7i+kamera+ve+%C3%A7anta+ta%C5%9F%C4%B1y%C4%B1c%C4%B1lar%C4%B1+bulunuyor%21+moda+aksesuar"
+        },
+        {
+          "retailer": "n11",
+          "url": "https://www.n11.com/arama?q=%5BThailand%5D+Standart+donan%C4%B1m%C4%B1nda+%C3%B6n%2Farka+ara%C3%A7+i%C3%A7i+kamera+ve+%C3%A7anta+ta%C5%9F%C4%B1y%C4%B1c%C4%B1lar%C4%B1+bulunuyor%21+moda+aksesuar"
+        },
+        {
+          "retailer": "Boyner",
+          "url": "https://www.boyner.com.tr/search?q=%5BThailand%5D+Standart+donan%C4%B1m%C4%B1nda+%C3%B6n%2Farka+ara%C3%A7+i%C3%A7i+kamera+ve+%C3%A7anta+ta%C5%9F%C4%B1y%C4%B1c%C4%B1lar%C4%B1+bulunuyor%21+moda+aksesuar"
+        }
+      ],
+      "verification": {
+        "product_url": "",
+        "product_name": "",
+        "variant": "",
+        "seller": "",
+        "price_try": null,
+        "availability": "not_checked",
+        "checked_at_utc": "",
+        "evidence_note": ""
+      },
+      "status": "waiting_for_human_check",
+      "rule": "Fiyat ve stok ancak ürün detay sayfası, satıcı ve varyant birlikte teyit edilirse doğrulanır."
+    },
+    {
+      "id": "DS-004",
       "query": "2027 yılbaşı elbise modelleri! Mini, midi ve uzun elbiselerde öne çıkan trendler",
       "category": "fashion",
       "discovery_source": "Google News RSS",
@@ -128,7 +169,7 @@
       "rule": "Fiyat ve stok ancak ürün detay sayfası, satıcı ve varyant birlikte teyit edilirse doğrulanır."
     },
     {
-      "id": "DS-004",
+      "id": "DS-005",
       "query": "A101 10-17 Aralık aktüel kataloğu 2026 broşürü: Kurutma makinesi, dik süpürge, hava",
       "category": "beauty",
       "discovery_source": "Google News RSS",
@@ -169,7 +210,48 @@
       "rule": "Fiyat ve stok ancak ürün detay sayfası, satıcı ve varyant birlikte teyit edilirse doğrulanır."
     },
     {
-      "id": "DS-005",
+      "id": "DS-006",
+      "query": "Kablosuz kulaklık pazarında sevkiyat lideri oldu",
+      "category": "tech",
+      "discovery_source": "Google News RSS",
+      "discovery_url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPMm9QOTVSdXhBWjQ1MjFrNUF5MTl1eWNOX1NuQ3dtQURHTU9GaThaVkJTSkZNMjZlVzBNcDlZeTBwX1FtT3NNUmpHdXUzUHh0ejhzSHRoM0s1UVZ0Vm12WXVobUExN1JqM2dvY2twdDkzUkFiZjdXLTZOd3hyRS1WdmRpRVU0bmVhTlVIQXJMT3BzaTJy?oc=5",
+      "retailer_searches": [
+        {
+          "retailer": "Trendyol",
+          "url": "https://www.trendyol.com/sr?q=Kablosuz+kulakl%C4%B1k+pazar%C4%B1nda+sevkiyat+lideri+oldu+teknoloji+aksesuar"
+        },
+        {
+          "retailer": "Hepsiburada",
+          "url": "https://www.hepsiburada.com/ara?q=Kablosuz+kulakl%C4%B1k+pazar%C4%B1nda+sevkiyat+lideri+oldu+teknoloji+aksesuar"
+        },
+        {
+          "retailer": "Amazon Türkiye",
+          "url": "https://www.amazon.com.tr/s?k=Kablosuz+kulakl%C4%B1k+pazar%C4%B1nda+sevkiyat+lideri+oldu+teknoloji+aksesuar"
+        },
+        {
+          "retailer": "n11",
+          "url": "https://www.n11.com/arama?q=Kablosuz+kulakl%C4%B1k+pazar%C4%B1nda+sevkiyat+lideri+oldu+teknoloji+aksesuar"
+        },
+        {
+          "retailer": "Boyner",
+          "url": "https://www.boyner.com.tr/search?q=Kablosuz+kulakl%C4%B1k+pazar%C4%B1nda+sevkiyat+lideri+oldu+teknoloji+aksesuar"
+        }
+      ],
+      "verification": {
+        "product_url": "",
+        "product_name": "",
+        "variant": "",
+        "seller": "",
+        "price_try": null,
+        "availability": "not_checked",
+        "checked_at_utc": "",
+        "evidence_note": ""
+      },
+      "status": "waiting_for_human_check",
+      "rule": "Fiyat ve stok ancak ürün detay sayfası, satıcı ve varyant birlikte teyit edilirse doğrulanır."
+    },
+    {
+      "id": "DS-007",
       "query": "Akıllı telefon fiyatlarında yapay zeka etkisi: İkinci ele gün doğdu",
       "category": "tech",
       "discovery_source": "Google News RSS",
@@ -210,31 +292,31 @@
       "rule": "Fiyat ve stok ancak ürün detay sayfası, satıcı ve varyant birlikte teyit edilirse doğrulanır."
     },
     {
-      "id": "DS-006",
-      "query": "AKILLI TELEFON FİYATLARINDA ZAM GELİYOR",
+      "id": "DS-008",
+      "query": "Meta, Muse için telefon yapabilir",
       "category": "tech",
       "discovery_source": "Google News RSS",
-      "discovery_url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOWmZRNVU3dGRYR1BlLTdWeDItNjhuT25BZ29VY1prTW9YUGsyWTM4b3JiamppRnJNbGM2V3VBU0hmMm1oQk8yT3R4clpneE9WekZseTRiVXNXelRqODk0V3A0eDZPOHlERFlPdHVSbjAyczJjeTM3X3R1T3VZR0Q2b2Y1WVdyYUtiUjNxVw?oc=5",
+      "discovery_url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE9hMmhoeVBhNGRTWkM1d2VzSklrWnAzRXQ1eGNVV1M5RHNCdFdIRVZjME5QN2VFbG15ZlJ3STdaT1RKVjRfVGx1Uk9GNV9lQUpobndrVWoxNU1HZjlvcHp1R3NjVkE4aFJ6c3ZwWUpqVHdtV1Flalc5dA?oc=5",
       "retailer_searches": [
         {
           "retailer": "Trendyol",
-          "url": "https://www.trendyol.com/sr?q=AKILLI+TELEFON+F%C4%B0YATLARINDA+ZAM+GEL%C4%B0YOR+teknoloji+aksesuar"
+          "url": "https://www.trendyol.com/sr?q=Meta%2C+Muse+i%C3%A7in+telefon+yapabilir+teknoloji+aksesuar"
         },
         {
           "retailer": "Hepsiburada",
-          "url": "https://www.hepsiburada.com/ara?q=AKILLI+TELEFON+F%C4%B0YATLARINDA+ZAM+GEL%C4%B0YOR+teknoloji+aksesuar"
+          "url": "https://www.hepsiburada.com/ara?q=Meta%2C+Muse+i%C3%A7in+telefon+yapabilir+teknoloji+aksesuar"
         },
         {
           "retailer": "Amazon Türkiye",
-          "url": "https://www.amazon.com.tr/s?k=AKILLI+TELEFON+F%C4%B0YATLARINDA+ZAM+GEL%C4%B0YOR+teknoloji+aksesuar"
+          "url": "https://www.amazon.com.tr/s?k=Meta%2C+Muse+i%C3%A7in+telefon+yapabilir+teknoloji+aksesuar"
         },
         {
           "retailer": "n11",
-          "url": "https://www.n11.com/arama?q=AKILLI+TELEFON+F%C4%B0YATLARINDA+ZAM+GEL%C4%B0YOR+teknoloji+aksesuar"
+          "url": "https://www.n11.com/arama?q=Meta%2C+Muse+i%C3%A7in+telefon+yapabilir+teknoloji+aksesuar"
         },
         {
           "retailer": "Boyner",
-          "url": "https://www.boyner.com.tr/search?q=AKILLI+TELEFON+F%C4%B0YATLARINDA+ZAM+GEL%C4%B0YOR+teknoloji+aksesuar"
+          "url": "https://www.boyner.com.tr/search?q=Meta%2C+Muse+i%C3%A7in+telefon+yapabilir+teknoloji+aksesuar"
         }
       ],
       "verification": {
@@ -251,7 +333,7 @@
       "rule": "Fiyat ve stok ancak ürün detay sayfası, satıcı ve varyant birlikte teyit edilirse doğrulanır."
     },
     {
-      "id": "DS-007",
+      "id": "DS-009",
       "query": "Telefon alacaklar dikkat! Fiyatlara zam kapıda: Ucuz modeller piyasadan silinebilir!",
       "category": "tech",
       "discovery_source": "Google News RSS",
@@ -292,113 +374,31 @@
       "rule": "Fiyat ve stok ancak ürün detay sayfası, satıcı ve varyant birlikte teyit edilirse doğrulanır."
     },
     {
-      "id": "DS-008",
-      "query": "Üç farklı geniş ekranlı telefon yolda",
-      "category": "tech",
-      "discovery_source": "Google News RSS",
-      "discovery_url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPZ0N4Z254RE1XVnZNMnl5MFI3THoyMnJMdk1ZUGRSd3lKSmxESm5IdWw5NEtoQVdXcWl2alJUd19wdEZQTzV0OTlURElUNWNDREVGQVJKZ2xMOUpvZ3ZpQVk2akJ2T21YSmQ2aXMwODBfRWhsMDRZcDV5dGxXTXFfazA5YWNpQQ?oc=5",
-      "retailer_searches": [
-        {
-          "retailer": "Trendyol",
-          "url": "https://www.trendyol.com/sr?q=%C3%9C%C3%A7+farkl%C4%B1+geni%C5%9F+ekranl%C4%B1+telefon+yolda+teknoloji+aksesuar"
-        },
-        {
-          "retailer": "Hepsiburada",
-          "url": "https://www.hepsiburada.com/ara?q=%C3%9C%C3%A7+farkl%C4%B1+geni%C5%9F+ekranl%C4%B1+telefon+yolda+teknoloji+aksesuar"
-        },
-        {
-          "retailer": "Amazon Türkiye",
-          "url": "https://www.amazon.com.tr/s?k=%C3%9C%C3%A7+farkl%C4%B1+geni%C5%9F+ekranl%C4%B1+telefon+yolda+teknoloji+aksesuar"
-        },
-        {
-          "retailer": "n11",
-          "url": "https://www.n11.com/arama?q=%C3%9C%C3%A7+farkl%C4%B1+geni%C5%9F+ekranl%C4%B1+telefon+yolda+teknoloji+aksesuar"
-        },
-        {
-          "retailer": "Boyner",
-          "url": "https://www.boyner.com.tr/search?q=%C3%9C%C3%A7+farkl%C4%B1+geni%C5%9F+ekranl%C4%B1+telefon+yolda+teknoloji+aksesuar"
-        }
-      ],
-      "verification": {
-        "product_url": "",
-        "product_name": "",
-        "variant": "",
-        "seller": "",
-        "price_try": null,
-        "availability": "not_checked",
-        "checked_at_utc": "",
-        "evidence_note": ""
-      },
-      "status": "waiting_for_human_check",
-      "rule": "Fiyat ve stok ancak ürün detay sayfası, satıcı ve varyant birlikte teyit edilirse doğrulanır."
-    },
-    {
-      "id": "DS-009",
-      "query": "Akıllı telefon sektörü için eşi benzeri görülmemiş bir felaket.",
-      "category": "tech",
-      "discovery_source": "Google News RSS",
-      "discovery_url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE0yWi1SdEtQdXdXSExHNW1RTm8wQ3BDRDcwajQ1QzVpU1VGcXRJeE8zbTJPWG9sU1B1cl9Nc3pZTFZnQkRqaVZJYk0xTWhPRUVYM0wwN3JYUFo2MGwwczdwdzFtN0JEUHRZR0ZCekVTaFNjbDFlQkpn?oc=5",
-      "retailer_searches": [
-        {
-          "retailer": "Trendyol",
-          "url": "https://www.trendyol.com/sr?q=Ak%C4%B1ll%C4%B1+telefon+sekt%C3%B6r%C3%BC+i%C3%A7in+e%C5%9Fi+benzeri+g%C3%B6r%C3%BClmemi%C5%9F+bir+felaket.+teknoloji+aksesuar"
-        },
-        {
-          "retailer": "Hepsiburada",
-          "url": "https://www.hepsiburada.com/ara?q=Ak%C4%B1ll%C4%B1+telefon+sekt%C3%B6r%C3%BC+i%C3%A7in+e%C5%9Fi+benzeri+g%C3%B6r%C3%BClmemi%C5%9F+bir+felaket.+teknoloji+aksesuar"
-        },
-        {
-          "retailer": "Amazon Türkiye",
-          "url": "https://www.amazon.com.tr/s?k=Ak%C4%B1ll%C4%B1+telefon+sekt%C3%B6r%C3%BC+i%C3%A7in+e%C5%9Fi+benzeri+g%C3%B6r%C3%BClmemi%C5%9F+bir+felaket.+teknoloji+aksesuar"
-        },
-        {
-          "retailer": "n11",
-          "url": "https://www.n11.com/arama?q=Ak%C4%B1ll%C4%B1+telefon+sekt%C3%B6r%C3%BC+i%C3%A7in+e%C5%9Fi+benzeri+g%C3%B6r%C3%BClmemi%C5%9F+bir+felaket.+teknoloji+aksesuar"
-        },
-        {
-          "retailer": "Boyner",
-          "url": "https://www.boyner.com.tr/search?q=Ak%C4%B1ll%C4%B1+telefon+sekt%C3%B6r%C3%BC+i%C3%A7in+e%C5%9Fi+benzeri+g%C3%B6r%C3%BClmemi%C5%9F+bir+felaket.+teknoloji+aksesuar"
-        }
-      ],
-      "verification": {
-        "product_url": "",
-        "product_name": "",
-        "variant": "",
-        "seller": "",
-        "price_try": null,
-        "availability": "not_checked",
-        "checked_at_utc": "",
-        "evidence_note": ""
-      },
-      "status": "waiting_for_human_check",
-      "rule": "Fiyat ve stok ancak ürün detay sayfası, satıcı ve varyant birlikte teyit edilirse doğrulanır."
-    },
-    {
       "id": "DS-010",
-      "query": "Akıllı telefon dünyasının ‘triatlon şampiyonu’ HONOR X9e Pro Türkiye’de",
+      "query": "AKILLI TELEFON FİYATLARINDA ZAM GELİYOR",
       "category": "tech",
       "discovery_source": "Google News RSS",
-      "discovery_url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOeEo4SXIzcTRjVmNyODJjcnN5VWlpczZEeVVQVnJSODZxakNqUVUwT01KejQ4YW1JY2Z5ZnZqTC0zQjd0UElLbU95Z3I0LTFIOWI5V3lORnltRHI3TWxMT0JuMlBoeEZ2NzdDdzFEQTFJbElmZXc0akptN2ZHeTlONFNDM0VHaWJTbVZ5UVBJcGdrRlJvbkpVX1RYMmM4ZFBpNlpr?oc=5",
+      "discovery_url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOWmZRNVU3dGRYR1BlLTdWeDItNjhuT25BZ29VY1prTW9YUGsyWTM4b3JiamppRnJNbGM2V3VBU0hmMm1oQk8yT3R4clpneE9WekZseTRiVXNXelRqODk0V3A0eDZPOHlERFlPdHVSbjAyczJjeTM3X3R1T3VZR0Q2b2Y1WVdyYUtiUjNxVw?oc=5",
       "retailer_searches": [
         {
           "retailer": "Trendyol",
-          "url": "https://www.trendyol.com/sr?q=Ak%C4%B1ll%C4%B1+telefon+d%C3%BCnyas%C4%B1n%C4%B1n+%E2%80%98triatlon+%C5%9Fampiyonu%E2%80%99+HONOR+X9e+Pro+T%C3%BCrkiye%E2%80%99de+teknoloji+aksesuar"
+          "url": "https://www.trendyol.com/sr?q=AKILLI+TELEFON+F%C4%B0YATLARINDA+ZAM+GEL%C4%B0YOR+teknoloji+aksesuar"
         },
         {
           "retailer": "Hepsiburada",
-          "url": "https://www.hepsiburada.com/ara?q=Ak%C4%B1ll%C4%B1+telefon+d%C3%BCnyas%C4%B1n%C4%B1n+%E2%80%98triatlon+%C5%9Fampiyonu%E2%80%99+HONOR+X9e+Pro+T%C3%BCrkiye%E2%80%99de+teknoloji+aksesuar"
+          "url": "https://www.hepsiburada.com/ara?q=AKILLI+TELEFON+F%C4%B0YATLARINDA+ZAM+GEL%C4%B0YOR+teknoloji+aksesuar"
         },
         {
           "retailer": "Amazon Türkiye",
-          "url": "https://www.amazon.com.tr/s?k=Ak%C4%B1ll%C4%B1+telefon+d%C3%BCnyas%C4%B1n%C4%B1n+%E2%80%98triatlon+%C5%9Fampiyonu%E2%80%99+HONOR+X9e+Pro+T%C3%BCrkiye%E2%80%99de+teknoloji+aksesuar"
+          "url": "https://www.amazon.com.tr/s?k=AKILLI+TELEFON+F%C4%B0YATLARINDA+ZAM+GEL%C4%B0YOR+teknoloji+aksesuar"
         },
         {
           "retailer": "n11",
-          "url": "https://www.n11.com/arama?q=Ak%C4%B1ll%C4%B1+telefon+d%C3%BCnyas%C4%B1n%C4%B1n+%E2%80%98triatlon+%C5%9Fampiyonu%E2%80%99+HONOR+X9e+Pro+T%C3%BCrkiye%E2%80%99de+teknoloji+aksesuar"
+          "url": "https://www.n11.com/arama?q=AKILLI+TELEFON+F%C4%B0YATLARINDA+ZAM+GEL%C4%B0YOR+teknoloji+aksesuar"
         },
         {
           "retailer": "Boyner",
-          "url": "https://www.boyner.com.tr/search?q=Ak%C4%B1ll%C4%B1+telefon+d%C3%BCnyas%C4%B1n%C4%B1n+%E2%80%98triatlon+%C5%9Fampiyonu%E2%80%99+HONOR+X9e+Pro+T%C3%BCrkiye%E2%80%99de+teknoloji+aksesuar"
+          "url": "https://www.boyner.com.tr/search?q=AKILLI+TELEFON+F%C4%B0YATLARINDA+ZAM+GEL%C4%B0YOR+teknoloji+aksesuar"
         }
       ],
       "verification": {
@@ -457,30 +457,30 @@
     },
     {
       "id": "DS-012",
-      "query": "Meta Muse donanım ailesi için telefon ve saat planlıyor",
+      "query": "Akıllı telefon sektörü için eşi benzeri görülmemiş bir felaket.",
       "category": "tech",
       "discovery_source": "Google News RSS",
-      "discovery_url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxOUnJIR3pLN3VVYXpiWGtKMnVlVF9hcE5MRXNFSF95WXBQckZFLWF2ckxGYW9kdkxoUnJPNnYteUtMZE9sQkFoSjJsNGVGdl9lLXZBUnpHQkxINWd4VFllaHNwazZoU0EwSFljZ3pfUmd1OXhveWZhOXBjSjlwVE0yQlM0bHF1b1AwNmc?oc=5",
+      "discovery_url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE0yWi1SdEtQdXdXSExHNW1RTm8wQ3BDRDcwajQ1QzVpU1VGcXRJeE8zbTJPWG9sU1B1cl9Nc3pZTFZnQkRqaVZJYk0xTWhPRUVYM0wwN3JYUFo2MGwwczdwdzFtN0JEUHRZR0ZCekVTaFNjbDFlQkpn?oc=5",
       "retailer_searches": [
         {
           "retailer": "Trendyol",
-          "url": "https://www.trendyol.com/sr?q=Meta+Muse+donan%C4%B1m+ailesi+i%C3%A7in+telefon+ve+saat+planl%C4%B1yor+teknoloji+aksesuar"
+          "url": "https://www.trendyol.com/sr?q=Ak%C4%B1ll%C4%B1+telefon+sekt%C3%B6r%C3%BC+i%C3%A7in+e%C5%9Fi+benzeri+g%C3%B6r%C3%BClmemi%C5%9F+bir+felaket.+teknoloji+aksesuar"
         },
         {
           "retailer": "Hepsiburada",
-          "url": "https://www.hepsiburada.com/ara?q=Meta+Muse+donan%C4%B1m+ailesi+i%C3%A7in+telefon+ve+saat+planl%C4%B1yor+teknoloji+aksesuar"
+          "url": "https://www.hepsiburada.com/ara?q=Ak%C4%B1ll%C4%B1+telefon+sekt%C3%B6r%C3%BC+i%C3%A7in+e%C5%9Fi+benzeri+g%C3%B6r%C3%BClmemi%C5%9F+bir+felaket.+teknoloji+aksesuar"
         },
         {
           "retailer": "Amazon Türkiye",
-          "url": "https://www.amazon.com.tr/s?k=Meta+Muse+donan%C4%B1m+ailesi+i%C3%A7in+telefon+ve+saat+planl%C4%B1yor+teknoloji+aksesuar"
+          "url": "https://www.amazon.com.tr/s?k=Ak%C4%B1ll%C4%B1+telefon+sekt%C3%B6r%C3%BC+i%C3%A7in+e%C5%9Fi+benzeri+g%C3%B6r%C3%BClmemi%C5%9F+bir+felaket.+teknoloji+aksesuar"
         },
         {
           "retailer": "n11",
-          "url": "https://www.n11.com/arama?q=Meta+Muse+donan%C4%B1m+ailesi+i%C3%A7in+telefon+ve+saat+planl%C4%B1yor+teknoloji+aksesuar"
+          "url": "https://www.n11.com/arama?q=Ak%C4%B1ll%C4%B1+telefon+sekt%C3%B6r%C3%BC+i%C3%A7in+e%C5%9Fi+benzeri+g%C3%B6r%C3%BClmemi%C5%9F+bir+felaket.+teknoloji+aksesuar"
         },
         {
           "retailer": "Boyner",
-          "url": "https://www.boyner.com.tr/search?q=Meta+Muse+donan%C4%B1m+ailesi+i%C3%A7in+telefon+ve+saat+planl%C4%B1yor+teknoloji+aksesuar"
+          "url": "https://www.boyner.com.tr/search?q=Ak%C4%B1ll%C4%B1+telefon+sekt%C3%B6r%C3%BC+i%C3%A7in+e%C5%9Fi+benzeri+g%C3%B6r%C3%BClmemi%C5%9F+bir+felaket.+teknoloji+aksesuar"
         }
       ],
       "verification": {
@@ -498,30 +498,30 @@
     },
     {
       "id": "DS-013",
-      "query": "Telefonunuz listede mi? Samsung bu 7 modeli 2033 yılına kadar güncel tutacak",
+      "query": "Akıllı telefon dünyasının ‘triatlon şampiyonu’ HONOR X9e Pro Türkiye’de",
       "category": "tech",
       "discovery_source": "Google News RSS",
-      "discovery_url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPbUlOd3FmaVlHSDN1anRSZUNiXzBENTJTU0dzOEY2eC1BMDZBWVg4U1FQZ3YtX3FBa29xeTlRbzVHVTV0bG51RTdfX3NkZWxhOFk1di14cjVRbFUyNmNLLUc5RFljSHdDdllicnBpdkljSm96OUgzMkUtM3VyM2huTE9XX3RqVGo1Vk9KWW5EbmRaSlVfdndRZGQ0TW9IU2l5Z3BoZm54T1JRYkc3bUl3dUdzc0JFZ0pTaDJZ?oc=5",
+      "discovery_url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOeEo4SXIzcTRjVmNyODJjcnN5VWlpczZEeVVQVnJSODZxakNqUVUwT01KejQ4YW1JY2Z5ZnZqTC0zQjd0UElLbU95Z3I0LTFIOWI5V3lORnltRHI3TWxMT0JuMlBoeEZ2NzdDdzFEQTFJbElmZXc0akptN2ZHeTlONFNDM0VHaWJTbVZ5UVBJcGdrRlJvbkpVX1RYMmM4ZFBpNlpr?oc=5",
       "retailer_searches": [
         {
           "retailer": "Trendyol",
-          "url": "https://www.trendyol.com/sr?q=Telefonunuz+listede+mi%3F+Samsung+bu+7+modeli+2033+y%C4%B1l%C4%B1na+kadar+g%C3%BCncel+tutacak+teknoloji+aksesuar"
+          "url": "https://www.trendyol.com/sr?q=Ak%C4%B1ll%C4%B1+telefon+d%C3%BCnyas%C4%B1n%C4%B1n+%E2%80%98triatlon+%C5%9Fampiyonu%E2%80%99+HONOR+X9e+Pro+T%C3%BCrkiye%E2%80%99de+teknoloji+aksesuar"
         },
         {
           "retailer": "Hepsiburada",
-          "url": "https://www.hepsiburada.com/ara?q=Telefonunuz+listede+mi%3F+Samsung+bu+7+modeli+2033+y%C4%B1l%C4%B1na+kadar+g%C3%BCncel+tutacak+teknoloji+aksesuar"
+          "url": "https://www.hepsiburada.com/ara?q=Ak%C4%B1ll%C4%B1+telefon+d%C3%BCnyas%C4%B1n%C4%B1n+%E2%80%98triatlon+%C5%9Fampiyonu%E2%80%99+HONOR+X9e+Pro+T%C3%BCrkiye%E2%80%99de+teknoloji+aksesuar"
         },
         {
           "retailer": "Amazon Türkiye",
-          "url": "https://www.amazon.com.tr/s?k=Telefonunuz+listede+mi%3F+Samsung+bu+7+modeli+2033+y%C4%B1l%C4%B1na+kadar+g%C3%BCncel+tutacak+teknoloji+aksesuar"
+          "url": "https://www.amazon.com.tr/s?k=Ak%C4%B1ll%C4%B1+telefon+d%C3%BCnyas%C4%B1n%C4%B1n+%E2%80%98triatlon+%C5%9Fampiyonu%E2%80%99+HONOR+X9e+Pro+T%C3%BCrkiye%E2%80%99de+teknoloji+aksesuar"
         },
         {
           "retailer": "n11",
-          "url": "https://www.n11.com/arama?q=Telefonunuz+listede+mi%3F+Samsung+bu+7+modeli+2033+y%C4%B1l%C4%B1na+kadar+g%C3%BCncel+tutacak+teknoloji+aksesuar"
+          "url": "https://www.n11.com/arama?q=Ak%C4%B1ll%C4%B1+telefon+d%C3%BCnyas%C4%B1n%C4%B1n+%E2%80%98triatlon+%C5%9Fampiyonu%E2%80%99+HONOR+X9e+Pro+T%C3%BCrkiye%E2%80%99de+teknoloji+aksesuar"
         },
         {
           "retailer": "Boyner",
-          "url": "https://www.boyner.com.tr/search?q=Telefonunuz+listede+mi%3F+Samsung+bu+7+modeli+2033+y%C4%B1l%C4%B1na+kadar+g%C3%BCncel+tutacak+teknoloji+aksesuar"
+          "url": "https://www.boyner.com.tr/search?q=Ak%C4%B1ll%C4%B1+telefon+d%C3%BCnyas%C4%B1n%C4%B1n+%E2%80%98triatlon+%C5%9Fampiyonu%E2%80%99+HONOR+X9e+Pro+T%C3%BCrkiye%E2%80%99de+teknoloji+aksesuar"
         }
       ],
       "verification": {
@@ -539,6 +539,47 @@
     },
     {
       "id": "DS-014",
+      "query": "Üç farklı geniş ekranlı telefon yolda",
+      "category": "tech",
+      "discovery_source": "Google News RSS",
+      "discovery_url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPZ0N4Z254RE1XVnZNMnl5MFI3THoyMnJMdk1ZUGRSd3lKSmxESm5IdWw5NEtoQVdXcWl2alJUd19wdEZQTzV0OTlURElUNWNDREVGQVJKZ2xMOUpvZ3ZpQVk2akJ2T21YSmQ2aXMwODBfRWhsMDRZcDV5dGxXTXFfazA5YWNpQQ?oc=5",
+      "retailer_searches": [
+        {
+          "retailer": "Trendyol",
+          "url": "https://www.trendyol.com/sr?q=%C3%9C%C3%A7+farkl%C4%B1+geni%C5%9F+ekranl%C4%B1+telefon+yolda+teknoloji+aksesuar"
+        },
+        {
+          "retailer": "Hepsiburada",
+          "url": "https://www.hepsiburada.com/ara?q=%C3%9C%C3%A7+farkl%C4%B1+geni%C5%9F+ekranl%C4%B1+telefon+yolda+teknoloji+aksesuar"
+        },
+        {
+          "retailer": "Amazon Türkiye",
+          "url": "https://www.amazon.com.tr/s?k=%C3%9C%C3%A7+farkl%C4%B1+geni%C5%9F+ekranl%C4%B1+telefon+yolda+teknoloji+aksesuar"
+        },
+        {
+          "retailer": "n11",
+          "url": "https://www.n11.com/arama?q=%C3%9C%C3%A7+farkl%C4%B1+geni%C5%9F+ekranl%C4%B1+telefon+yolda+teknoloji+aksesuar"
+        },
+        {
+          "retailer": "Boyner",
+          "url": "https://www.boyner.com.tr/search?q=%C3%9C%C3%A7+farkl%C4%B1+geni%C5%9F+ekranl%C4%B1+telefon+yolda+teknoloji+aksesuar"
+        }
+      ],
+      "verification": {
+        "product_url": "",
+        "product_name": "",
+        "variant": "",
+        "seller": "",
+        "price_try": null,
+        "availability": "not_checked",
+        "checked_at_utc": "",
+        "evidence_note": ""
+      },
+      "status": "waiting_for_human_check",
+      "rule": "Fiyat ve stok ancak ürün detay sayfası, satıcı ve varyant birlikte teyit edilirse doğrulanır."
+    },
+    {
+      "id": "DS-015",
       "query": "Şu anda en güçlü Android akıllı telefon hangisi?",
       "category": "tech",
       "discovery_source": "Google News RSS",
@@ -579,7 +620,48 @@
       "rule": "Fiyat ve stok ancak ürün detay sayfası, satıcı ve varyant birlikte teyit edilirse doğrulanır."
     },
     {
-      "id": "DS-015",
+      "id": "DS-016",
+      "query": "Meta, kendi akıllı telefonunu geliştirmeye hazırlanıyor",
+      "category": "tech",
+      "discovery_source": "Google News RSS",
+      "discovery_url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPVk51QzFPLTMtM3pHZW1lek1yX19QbXhRQi1QUXNxRURXa3Y2VXRXc0FGNElNOHM2aU8tMDBFdE1IN0ZnNmhjdjRsc3pMcGl5Yl9RZ0tMSlh2M3p0VVBFTWlLTE1sZzdjUkFraVBWYlktM1d5TmYzZ1p0WW40NjNYcDNRRy1oS0t6OGR1NkJQc3RWd3NPSWc?oc=5",
+      "retailer_searches": [
+        {
+          "retailer": "Trendyol",
+          "url": "https://www.trendyol.com/sr?q=Meta%2C+kendi+ak%C4%B1ll%C4%B1+telefonunu+geli%C5%9Ftirmeye+haz%C4%B1rlan%C4%B1yor+teknoloji+aksesuar"
+        },
+        {
+          "retailer": "Hepsiburada",
+          "url": "https://www.hepsiburada.com/ara?q=Meta%2C+kendi+ak%C4%B1ll%C4%B1+telefonunu+geli%C5%9Ftirmeye+haz%C4%B1rlan%C4%B1yor+teknoloji+aksesuar"
+        },
+        {
+          "retailer": "Amazon Türkiye",
+          "url": "https://www.amazon.com.tr/s?k=Meta%2C+kendi+ak%C4%B1ll%C4%B1+telefonunu+geli%C5%9Ftirmeye+haz%C4%B1rlan%C4%B1yor+teknoloji+aksesuar"
+        },
+        {
+          "retailer": "n11",
+          "url": "https://www.n11.com/arama?q=Meta%2C+kendi+ak%C4%B1ll%C4%B1+telefonunu+geli%C5%9Ftirmeye+haz%C4%B1rlan%C4%B1yor+teknoloji+aksesuar"
+        },
+        {
+          "retailer": "Boyner",
+          "url": "https://www.boyner.com.tr/search?q=Meta%2C+kendi+ak%C4%B1ll%C4%B1+telefonunu+geli%C5%9Ftirmeye+haz%C4%B1rlan%C4%B1yor+teknoloji+aksesuar"
+        }
+      ],
+      "verification": {
+        "product_url": "",
+        "product_name": "",
+        "variant": "",
+        "seller": "",
+        "price_try": null,
+        "availability": "not_checked",
+        "checked_at_utc": "",
+        "evidence_note": ""
+      },
+      "status": "waiting_for_human_check",
+      "rule": "Fiyat ve stok ancak ürün detay sayfası, satıcı ve varyant birlikte teyit edilirse doğrulanır."
+    },
+    {
+      "id": "DS-017",
       "query": "Tecno'nun akıllı telefon kamerası: tek 200MP sensör, üç katlı katlanabilir telefoto lens,",
       "category": "tech",
       "discovery_source": "Google News RSS",
@@ -620,7 +702,7 @@
       "rule": "Fiyat ve stok ancak ürün detay sayfası, satıcı ve varyant birlikte teyit edilirse doğrulanır."
     },
     {
-      "id": "DS-016",
+      "id": "DS-018",
       "query": "Meta, entegre yapay zekâya sahip bir akıllı telefon piyasaya sürmeye hazırlanıyor mu?",
       "category": "tech",
       "discovery_source": "Google News RSS",
@@ -661,7 +743,48 @@
       "rule": "Fiyat ve stok ancak ürün detay sayfası, satıcı ve varyant birlikte teyit edilirse doğrulanır."
     },
     {
-      "id": "DS-017",
+      "id": "DS-019",
+      "query": "RAM fiyatları Samsung telefonlarını vurdu",
+      "category": "tech",
+      "discovery_source": "Google News RSS",
+      "discovery_url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9YTmhpZERmUEoxdFFHNXVTdGF1d3FiQUJLMmFINnJYY2hJTVI3RnhTUm5hVURPUVVJY28tcElXV1pteEZfOTlCUU5aTFJfMjNxZ1h5cWpSaDJQdUlHbERFdVZXdzYtSVduLTE2VUFfZnE?oc=5",
+      "retailer_searches": [
+        {
+          "retailer": "Trendyol",
+          "url": "https://www.trendyol.com/sr?q=RAM+fiyatlar%C4%B1+Samsung+telefonlar%C4%B1n%C4%B1+vurdu+teknoloji+aksesuar"
+        },
+        {
+          "retailer": "Hepsiburada",
+          "url": "https://www.hepsiburada.com/ara?q=RAM+fiyatlar%C4%B1+Samsung+telefonlar%C4%B1n%C4%B1+vurdu+teknoloji+aksesuar"
+        },
+        {
+          "retailer": "Amazon Türkiye",
+          "url": "https://www.amazon.com.tr/s?k=RAM+fiyatlar%C4%B1+Samsung+telefonlar%C4%B1n%C4%B1+vurdu+teknoloji+aksesuar"
+        },
+        {
+          "retailer": "n11",
+          "url": "https://www.n11.com/arama?q=RAM+fiyatlar%C4%B1+Samsung+telefonlar%C4%B1n%C4%B1+vurdu+teknoloji+aksesuar"
+        },
+        {
+          "retailer": "Boyner",
+          "url": "https://www.boyner.com.tr/search?q=RAM+fiyatlar%C4%B1+Samsung+telefonlar%C4%B1n%C4%B1+vurdu+teknoloji+aksesuar"
+        }
+      ],
+      "verification": {
+        "product_url": "",
+        "product_name": "",
+        "variant": "",
+        "seller": "",
+        "price_try": null,
+        "availability": "not_checked",
+        "checked_at_utc": "",
+        "evidence_note": ""
+      },
+      "status": "waiting_for_human_check",
+      "rule": "Fiyat ve stok ancak ürün detay sayfası, satıcı ve varyant birlikte teyit edilirse doğrulanır."
+    },
+    {
+      "id": "DS-020",
       "query": "Crucial'ın akıllı telefon NAND bellek pazarından çekilmesinin ardından, Micron da",
       "category": "tech",
       "discovery_source": "Google News RSS",
@@ -686,129 +809,6 @@
         {
           "retailer": "Boyner",
           "url": "https://www.boyner.com.tr/search?q=Crucial%27%C4%B1n+ak%C4%B1ll%C4%B1+telefon+NAND+bellek+pazar%C4%B1ndan+%C3%A7ekilmesinin+ard%C4%B1ndan%2C+Micron+da+teknoloji+aksesuar"
-        }
-      ],
-      "verification": {
-        "product_url": "",
-        "product_name": "",
-        "variant": "",
-        "seller": "",
-        "price_try": null,
-        "availability": "not_checked",
-        "checked_at_utc": "",
-        "evidence_note": ""
-      },
-      "status": "waiting_for_human_check",
-      "rule": "Fiyat ve stok ancak ürün detay sayfası, satıcı ve varyant birlikte teyit edilirse doğrulanır."
-    },
-    {
-      "id": "DS-018",
-      "query": "Meta akıllı telefon pazarına adım atacak!",
-      "category": "tech",
-      "discovery_source": "Google News RSS",
-      "discovery_url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE8wMXVVaWVIdklZTzFFOWQxQ0h0enlIMFNHYTFnZWdpRHcyN0x2S0dCNUxhdkdoclhoVjlZMXdiNnpFcF9hYnAwYkV1QTd6dXNkYUJOZXR2dmZTalRMZE9jbEQyNm5tZENpSFVneW5sRUlLaTQ?oc=5",
-      "retailer_searches": [
-        {
-          "retailer": "Trendyol",
-          "url": "https://www.trendyol.com/sr?q=Meta+ak%C4%B1ll%C4%B1+telefon+pazar%C4%B1na+ad%C4%B1m+atacak%21+teknoloji+aksesuar"
-        },
-        {
-          "retailer": "Hepsiburada",
-          "url": "https://www.hepsiburada.com/ara?q=Meta+ak%C4%B1ll%C4%B1+telefon+pazar%C4%B1na+ad%C4%B1m+atacak%21+teknoloji+aksesuar"
-        },
-        {
-          "retailer": "Amazon Türkiye",
-          "url": "https://www.amazon.com.tr/s?k=Meta+ak%C4%B1ll%C4%B1+telefon+pazar%C4%B1na+ad%C4%B1m+atacak%21+teknoloji+aksesuar"
-        },
-        {
-          "retailer": "n11",
-          "url": "https://www.n11.com/arama?q=Meta+ak%C4%B1ll%C4%B1+telefon+pazar%C4%B1na+ad%C4%B1m+atacak%21+teknoloji+aksesuar"
-        },
-        {
-          "retailer": "Boyner",
-          "url": "https://www.boyner.com.tr/search?q=Meta+ak%C4%B1ll%C4%B1+telefon+pazar%C4%B1na+ad%C4%B1m+atacak%21+teknoloji+aksesuar"
-        }
-      ],
-      "verification": {
-        "product_url": "",
-        "product_name": "",
-        "variant": "",
-        "seller": "",
-        "price_try": null,
-        "availability": "not_checked",
-        "checked_at_utc": "",
-        "evidence_note": ""
-      },
-      "status": "waiting_for_human_check",
-      "rule": "Fiyat ve stok ancak ürün detay sayfası, satıcı ve varyant birlikte teyit edilirse doğrulanır."
-    },
-    {
-      "id": "DS-019",
-      "query": "Xiaomi, Türkiye’de kablosuz kulaklık pazarında sevkiyat lideri oldu",
-      "category": "tech",
-      "discovery_source": "Google News RSS",
-      "discovery_url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPeUNGQTR2SEpmVkgxXzFBa3pHeU96OVVGV3lhZjh3T242Nm54RnZBNTVZLVB5UkwzeWVhclQzdGN2dG83OWxKRUczUzhYUU5Ub3ZJV0ltUWZXbTA0YmowNTF3SUl6V1ZFSjM0bmRveENjUmo2cElGNjBVN3lpV2lqV1l4MFFDVTF3T3F1RUxicEhuS01RNFplUnQwTk85NEhLOVV3TDd6aEVWRGZhdng0YktqMElmYU44dlHSAboBQVVfeXFMT3lDRkE0dkhKZlZIMV8xQWt6R3lPejlVRld5YWY4d09uNjZueEZ2QTU1WS1QeVJMM3llYXJUM3RjdnRvNzlsSkVHM1M4WFFOVG92SVdJbVFmV20wNGJqMDUxd0lJeldWRUozNG5kb3hDY1JqNnBJRjYwVTd5aVdpaldZeDBRQ1Uxd09xdUVMYnBIbktNUTRaZVJ0ME5POTRISzlVd0w3emhFVkRmYXZ4NGJLajBJZmFOOHZR?oc=5",
-      "retailer_searches": [
-        {
-          "retailer": "Trendyol",
-          "url": "https://www.trendyol.com/sr?q=Xiaomi%2C+T%C3%BCrkiye%E2%80%99de+kablosuz+kulakl%C4%B1k+pazar%C4%B1nda+sevkiyat+lideri+oldu+teknoloji+aksesuar"
-        },
-        {
-          "retailer": "Hepsiburada",
-          "url": "https://www.hepsiburada.com/ara?q=Xiaomi%2C+T%C3%BCrkiye%E2%80%99de+kablosuz+kulakl%C4%B1k+pazar%C4%B1nda+sevkiyat+lideri+oldu+teknoloji+aksesuar"
-        },
-        {
-          "retailer": "Amazon Türkiye",
-          "url": "https://www.amazon.com.tr/s?k=Xiaomi%2C+T%C3%BCrkiye%E2%80%99de+kablosuz+kulakl%C4%B1k+pazar%C4%B1nda+sevkiyat+lideri+oldu+teknoloji+aksesuar"
-        },
-        {
-          "retailer": "n11",
-          "url": "https://www.n11.com/arama?q=Xiaomi%2C+T%C3%BCrkiye%E2%80%99de+kablosuz+kulakl%C4%B1k+pazar%C4%B1nda+sevkiyat+lideri+oldu+teknoloji+aksesuar"
-        },
-        {
-          "retailer": "Boyner",
-          "url": "https://www.boyner.com.tr/search?q=Xiaomi%2C+T%C3%BCrkiye%E2%80%99de+kablosuz+kulakl%C4%B1k+pazar%C4%B1nda+sevkiyat+lideri+oldu+teknoloji+aksesuar"
-        }
-      ],
-      "verification": {
-        "product_url": "",
-        "product_name": "",
-        "variant": "",
-        "seller": "",
-        "price_try": null,
-        "availability": "not_checked",
-        "checked_at_utc": "",
-        "evidence_note": ""
-      },
-      "status": "waiting_for_human_check",
-      "rule": "Fiyat ve stok ancak ürün detay sayfası, satıcı ve varyant birlikte teyit edilirse doğrulanır."
-    },
-    {
-      "id": "DS-020",
-      "query": "Akıllı telefon dünyasının ‘triatlon şampiyonu’ HONOR X9e Pro Türkiye’de!",
-      "category": "tech",
-      "discovery_source": "Google News RSS",
-      "discovery_url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPNjNTRnJhWGs0WmJSM2lPbGlFVU1GUnVSMTVCLVE3NTFpdzNuYzAyZXBWZHpPc05nSHFUOTJpbW90bUl3eENBN3Bpb2pUdm5qOXpxeGtuQTNvZTdyNVFzejNRU09EZE8wQTZHaUtOS0ZmcWlvLXpqVjhRSHVWYV9vNnd1N0RnOVNRQzFFR3VzVEt0OFcySEI3X2YyRGt4N2RKM2FkTnh1NXJmWFcwZDA0c1dZRGs1UdIBvgFBVV95cUxQTUhIVW40LUE4cG5DNDdyR3BuaGhPUkVSRVhMYXQtN2JXbmpuS0dfVUx0UnNkTXBTbzlyb2hLWTVEbUVIbWFTZXZ1NWVObWItU0o3VVVLRG01Qzd0Nm9yRDBJbEQ0cm5wWGdacGNvTkJHRS1jMlhJVjU3RUpVS1hhX1UwSVlHN3MxSFhIWGpuRTM4ZDAya2ZPTDRsSDZDMktZZk9zTUJjRk1FUTR2Xzd1T2VPM0UybDRicWhrb3hR?oc=5",
-      "retailer_searches": [
-        {
-          "retailer": "Trendyol",
-          "url": "https://www.trendyol.com/sr?q=Ak%C4%B1ll%C4%B1+telefon+d%C3%BCnyas%C4%B1n%C4%B1n+%E2%80%98triatlon+%C5%9Fampiyonu%E2%80%99+HONOR+X9e+Pro+T%C3%BCrkiye%E2%80%99de%21+teknoloji+aksesuar"
-        },
-        {
-          "retailer": "Hepsiburada",
-          "url": "https://www.hepsiburada.com/ara?q=Ak%C4%B1ll%C4%B1+telefon+d%C3%BCnyas%C4%B1n%C4%B1n+%E2%80%98triatlon+%C5%9Fampiyonu%E2%80%99+HONOR+X9e+Pro+T%C3%BCrkiye%E2%80%99de%21+teknoloji+aksesuar"
-        },
-        {
-          "retailer": "Amazon Türkiye",
-          "url": "https://www.amazon.com.tr/s?k=Ak%C4%B1ll%C4%B1+telefon+d%C3%BCnyas%C4%B1n%C4%B1n+%E2%80%98triatlon+%C5%9Fampiyonu%E2%80%99+HONOR+X9e+Pro+T%C3%BCrkiye%E2%80%99de%21+teknoloji+aksesuar"
-        },
-        {
-          "retailer": "n11",
-          "url": "https://www.n11.com/arama?q=Ak%C4%B1ll%C4%B1+telefon+d%C3%BCnyas%C4%B1n%C4%B1n+%E2%80%98triatlon+%C5%9Fampiyonu%E2%80%99+HONOR+X9e+Pro+T%C3%BCrkiye%E2%80%99de%21+teknoloji+aksesuar"
-        },
-        {
-          "retailer": "Boyner",
-          "url": "https://www.boyner.com.tr/search?q=Ak%C4%B1ll%C4%B1+telefon+d%C3%BCnyas%C4%B1n%C4%B1n+%E2%80%98triatlon+%C5%9Fampiyonu%E2%80%99+HONOR+X9e+Pro+T%C3%BCrkiye%E2%80%99de%21+teknoloji+aksesuar"
         }
       ],
       "verification": {
