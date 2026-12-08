@@ -12,12 +12,11 @@ DATA = ROOT / "data"
 RADAR = DATA / "radar_results.json"
 OUT = DATA / "search_results.json"
 
+# Primary retailer scope requested for Daily Scope.
 RETAILERS = [
     {"name":"Trendyol","url":"https://www.trendyol.com/sr?q={q}"},
-    {"name":"Hepsiburada","url":"https://www.hepsiburada.com/ara?q={q}"},
     {"name":"Amazon Türkiye","url":"https://www.amazon.com.tr/s?k={q}"},
-    {"name":"n11","url":"https://www.n11.com/arama?q={q}"},
-    {"name":"Boyner","url":"https://www.boyner.com.tr/search?q={q}"},
+    {"name":"Hepsiburada","url":"https://www.hepsiburada.com/ara?q={q}"},
 ]
 
 # Clear non-shopping/editorial subjects that previously polluted the queue.
