@@ -180,9 +180,9 @@ def save_approvals(items, current_sha=None):
 def render_office():
     office_html = r"""
 <div id="ds-office" style="height:650px;width:100%;border:1px solid #28496d;border-radius:20px;overflow:hidden;position:relative;background:#09182a">
- <div style="position:absolute;z-index:3;left:18px;top:15px;color:#dcecff;font:700 13px Arial;letter-spacing:2px">DAILY SCOPE · HQ</div>
+ <div style="position:absolute;z-index:3;left:18px;top:15px;color:#dcecff;font:700 13px Arial;letter-spacing:2px">DAILY SCOPE · INTELLIGENCE STUDIO</div>
  <div id="ds-hint" style="position:absolute;z-index:3;right:18px;top:15px;color:#dcecff;background:#102a47cc;padding:9px 12px;border:1px solid #426384;border-radius:10px;font:12px Arial">Bir ekibin masasına tıkla · Sürükle: döndür · Tekerlek: yakınlaştır</div>
- <div style="position:absolute;z-index:3;left:18px;bottom:16px;color:#bfd4ec;background:#102a47cc;padding:8px 12px;border-radius:9px;font:11px Arial">7 AJAN · AÇIK OFİS · TOPLANTI ALANI</div>
+ <div style="position:absolute;z-index:3;left:18px;bottom:16px;color:#bfd4ec;background:#102a47cc;padding:8px 12px;border-radius:9px;font:11px Arial">7 AI AGENT · OPERATIONS FLOOR · COLLABORATION HUB</div>
 </div>
 <script type="module">
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
@@ -227,13 +227,37 @@ const names=['RADAR','SEARCH','CONTROLLER','DESIGNER','CONTENT','MANAGER','REPOR
 const colors=['#39a6d8','#5c9bdb','#3d78b9','#a47bd4','#d18aab','#d7a45b','#59b89a'];
 const deskMeshes=[];
 function avatar(x,z,color){
- const skin=mat('#c99575'), shirt=mat(color), pants=mat('#273c56');
- cyl(.24,.24,.72,shirt,x,.92,z+.82);
- const head=new THREE.Mesh(new THREE.SphereGeometry(.23,20,16),skin);head.position.set(x,1.48,z+.82);head.castShadow=true;scene.add(head);
- const hair=new THREE.Mesh(new THREE.SphereGeometry(.235,16,10,0,Math.PI*2,0,Math.PI*.55),mat('#263344'));hair.position.set(x,1.57,z+.82);scene.add(hair);
- const armGeo=new THREE.CylinderGeometry(.075,.09,.48,10);
- for(const side of [-1,1]){const arm=new THREE.Mesh(armGeo,shirt);arm.position.set(x+side*.31,1.05,z+.48);arm.rotation.z=side*.4;scene.add(arm);}
- box(.34,.58,.3,pants,x,.35,z+.82);
+ // Premium autonomous-agent android: machined shell, dark glass visor and cyan status lights
+ const shell=mat('#d8e2eb',.28,.72), graphite=mat('#26384b',.32,.72);
+ const accent=new THREE.MeshStandardMaterial({color,roughness:.24,metalness:.55,emissive:color,emissiveIntensity:.32});
+ const glow=new THREE.MeshStandardMaterial({color:'#7ee7ff',roughness:.18,metalness:.25,emissive:'#24bce8',emissiveIntensity:1.6});
+ const visor=new THREE.MeshPhysicalMaterial({color:'#071a2b',roughness:.12,metalness:.55,clearcoat:1,clearcoatRoughness:.08});
+ const joint=mat('#536a7e',.3,.8), zz=z+.82;
+ const sphere=(r,m,px,py,pz,sx=1,sy=1,sz=1)=>{const o=new THREE.Mesh(new THREE.SphereGeometry(r,24,18),m);o.position.set(px,py,pz);o.scale.set(sx,sy,sz);o.castShadow=true;scene.add(o);return o;};
+ const limb=(a,b,r1,r2,m)=>{const A=new THREE.Vector3(...a),B=new THREE.Vector3(...b),v=B.clone().sub(A);const o=new THREE.Mesh(new THREE.CylinderGeometry(r2,r1,v.length(),16),m);o.position.copy(A.add(B).multiplyScalar(.5));o.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),v.normalize());o.castShadow=true;scene.add(o);return o;};
+ for(const side of [-1,1]){
+   const sx=x+side*.14;
+   limb([sx,.62,zz],[sx,.28,zz+.02],.095,.075,graphite);
+   sphere(.105,joint,sx,.62,zz);
+   box(.25,.12,.39,graphite,sx,.12,zz+.08);
+ }
+ const torso=new THREE.Mesh(new THREE.CapsuleGeometry(.22,.34,6,14),shell);torso.position.set(x,.99,zz);torso.castShadow=true;scene.add(torso);
+ box(.25,.20,.045,graphite,x,.98,zz+.215);
+ sphere(.065,glow,x,.99,zz+.25,.9,1,.38);
+ for(const side of [-1,1]){
+   sphere(.13,shell,x+side*.27,1.19,zz);
+   limb([x+side*.29,1.16,zz],[x+side*.38,.91,zz+.02],.075,.065,graphite);
+   sphere(.075,joint,x+side*.38,.91,zz+.02);
+   limb([x+side*.38,.91,zz+.02],[x+side*.30,.77,zz+.12],.06,.045,shell);
+   sphere(.065,graphite,x+side*.30,.75,zz+.12);
+ }
+ sphere(.205,shell,x,1.48,zz,1,1.08,.92);
+ box(.29,.105,.045,visor,x,1.49,zz+.177);
+ sphere(.025,glow,x-.075,1.49,zz+.205);
+ sphere(.025,glow,x+.075,1.49,zz+.205);
+ limb([x,1.68,zz],[x,1.78,zz],.018,.012,graphite);
+ sphere(.027,accent,x,1.80,zz);
+ box(.12,.055,.025,accent,x,.91,zz+.245);
 }
 names.forEach((name,i)=>{
  const row=Math.floor(i/2), col=i%2;
@@ -307,7 +331,7 @@ tabs = st.tabs(tab_names)
 
 with tabs[0]:
     st.subheader("Sanal merkez")
-    st.caption("Açık ofis görünümü · Masalara tıklayabilir, sürükleyerek döndürebilir ve tekerlekle yakınlaşabilirsin.")
+    st.caption("Premium 3D operasyon merkezi · Ajan istasyonlarını seçebilir, sürükleyerek görünümü döndürebilir ve tekerlekle yakınlaşabilirsin.")
     render_office()
     st.subheader("Ekip durumu")
     cols = st.columns(4)
