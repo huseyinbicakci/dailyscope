@@ -6,10 +6,13 @@ import json
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
 CTRL = DATA / "controller_results.json"
+DESIGN = DATA / "design_results.json"
 OUT = DATA / "content_drafts.json"
 
 def main():
     controller = json.loads(CTRL.read_text(encoding="utf-8")) if CTRL.exists() else {}
+    design_data = json.loads(DESIGN.read_text(encoding="utf-8")) if DESIGN.exists() else {"designs": []}
+    design_by_id = {d.get("id"): d for d in design_data.get("designs", [])}
     drafts = []
     for task in controller.get("tasks", []):
         v = task.get("verification", {})
@@ -31,7 +34,8 @@ def main():
         drafts.append({
             "id": task["id"], "title": v["product_name"],
             "caption": caption, "product_url": v["product_url"],
-            "image_status": "needs_product_image",
+            "image_file": design_by_id.get(task["id"], {}).get("image_file", ""),
+            "image_status": "design_ready" if design_by_id.get(task["id"]) else "needs_design",
             "approval_status": "pending_human_approval",
             "note": "Görsel eklenmeden ve kullanıcı onayı alınmadan yayınlanmaz."
         })
