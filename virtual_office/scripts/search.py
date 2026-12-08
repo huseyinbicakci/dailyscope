@@ -44,10 +44,10 @@ PRODUCT_TERMS = [
 ]
 # A news headline must contain a concrete product term and a product-market signal.
 COMMERCIAL_SIGNALS = [
-    "tanıtıldı","tanıtım","satışa çıktı","satışa sunuldu","ön sipariş",
-    "fiyatı","fiyatıyla","kaç tl","tl'ye","tl’ye","modeli","model",
-    "ürün","stokta","kampanya","indirim","inceleme","özellikleri",
-    "pil ömrü","şarj süresi","ekranı","kapasitesi","seri"
+    "satışa çıktı","satışa sunuldu","ön sipariş","fiyatı","fiyatıyla",
+    "kaç tl","tl'ye","tl’ye","kampanya","indirim","fiyat performans",
+    "uygun fiyatlı","ucuz","en iyi","karşılaştırma","satın alma rehberi",
+    "ürün rehberi","tavsiye","inceleme","alternatifleri"
 ]
 CATEGORY_TERMS = {
     "beauty":"cilt bakımı kozmetik",
@@ -72,16 +72,9 @@ def is_relevant(item):
     product_match = any(term in low for term in PRODUCT_TERMS)
     if not product_match:
         return False
-    if item.get("signal_type") == "trending_search":
-        return True
-    # News headlines must show shopping intent, not merely mention a product
-    # in a local event, lifestyle story or general editorial article.
-    intent_signals = COMMERCIAL_SIGNALS + [
-        "en iyi", "en çok tercih edilen", "favori", "önerilen",
-        "karşılaştırma", "satın alma rehberi", "ürün rehberi",
-        "tavsiye", "alternatifleri"
-    ]
-    return any(term in low for term in intent_signals)
+    # A product word alone is not enough. Require an explicit shopping,
+    # price, purchase-guide or review signal for both news and trend headlines.
+    return any(term in low for term in COMMERCIAL_SIGNALS)
 
 def main():
     radar = json.loads(RADAR.read_text(encoding="utf-8")) if RADAR.exists() else {}
