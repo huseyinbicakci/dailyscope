@@ -23,7 +23,8 @@ def main():
         ["Radar source count OK",radar.get("source_count_ok",0)],
         ["Radar discovery signals",len(radar.get("shopping_signals",[]))],
         ["Search candidates",search.get("candidate_count",0)],
-        ["Controller checks waiting",sum(1 for x in controller.get("tasks",[]) if x.get("status")=="waiting_for_human_check")],
+        ["Controller checks needing manual verification",sum(1 for x in controller.get("tasks",[]) if x.get("status")!="verified")],
+        ["Controller retailer fetch attempts",controller.get("fetch_count",0)],
         ["Verified products",controller.get("verified_count",0)],
         ["Content drafts",content.get("draft_count",0)],
         ["Instagram publishing","DISABLED — human approval required"]
