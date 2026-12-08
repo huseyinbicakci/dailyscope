@@ -227,6 +227,8 @@ def main():
                                     product.get("price_try") is not None, product.get("currency") == "TRY",
                                     product.get("availability") == "in_stock"])
                     if complete and identity_match and variant_match:
+                        product["sku_or_model"] = product.get("variant", "")
+                        product["variant"] = item.get("expected_variant") or product.get("variant", "")
                         product["checked_at_utc"] = check["checked_at_utc"]
                         product["editorial_id"] = item.get("editorial_id", "")
                         matches.append(product)
