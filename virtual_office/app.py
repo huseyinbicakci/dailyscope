@@ -1,366 +1,398 @@
-import json
 import csv
 import io
+import json
 import math
 from pathlib import Path
 from urllib.parse import urlparse
+
 import streamlit as st
 import streamlit.components.v1 as components
 from PIL import Image, ImageDraw, ImageFont, ImageOps
 
 ROOT = Path(__file__).parent
 DATA = ROOT / "data"
-AGENTS_FILE = DATA / "agents.json"
-APPROVALS_FILE = DATA / "approvals.json"
-RADAR_FILE = DATA / "radar_results.json"
-SEARCH_FILE = DATA / "search_results.json"
+DATA.mkdir(exist_ok=True)
+FILES = {
+    "agents": DATA / "agents.json",
+    "approvals": DATA / "approvals.json",
+    "radar": DATA / "radar_results.json",
+    "search": DATA / "search_results.json",
+    "controller": DATA / "controller_results.json",
+    "design": DATA / "design_results.json",
+    "content": DATA / "content_drafts.json",
+    "report": DATA / "daily_scope_report.csv",
+    "template": DATA / "manual_verification_template.csv",
+}
 
 st.set_page_config(page_title="Daily Scope | Virtual Office", page_icon="🔷", layout="wide")
 
 st.markdown("""
 <style>
-:root { color-scheme: dark; }
-.stApp { background: linear-gradient(145deg,#071426 0%,#0b1d36 55%,#10294a 100%); color:#eef4ff; }
-.block-container { padding-top:1.5rem; max-width:1500px; }
-html, body, [class*="css"], [data-testid="stMarkdownContainer"] { color:#eaf1ff !important; }
-h1,h2,h3,h4,h5,h6,p,li,label,small { color:#eaf1ff !important; }
-[data-testid="stCaptionContainer"], .stCaption { color:#b7c8e2 !important; }
-[data-testid="stMetric"] { background:#122b4b; border:1px solid #28466d; border-radius:16px; padding:14px; }
-[data-testid="stMetricLabel"], [data-testid="stMetricValue"], [data-testid="stMetricDelta"] { color:#f2f6ff !important; }
-.stAlert, [data-testid="stAlert"] { background:#142f50 !important; border:1px solid #35577f !important; color:#edf4ff !important; }
-.stAlert p, [data-testid="stAlert"] p { color:#edf4ff !important; }
-[data-testid="stDataFrame"], [data-testid="stTable"] { background:#102744; border:1px solid #29476c; border-radius:12px; }
-.stTextInput input, .stTextArea textarea, .stSelectbox div[data-baseweb="select"] > div { background:#102744 !important; color:#f4f7ff !important; border-color:#45658d !important; }
-.stButton button { background:#1b4778; color:#fff !important; border:1px solid #5478a3; border-radius:10px; }
-.stButton button:hover { background:#285b91; border-color:#86a9d2; }
-a { color:#8fc5ff !important; }
-hr { border-color:#29476c !important; }
+.stApp { background: radial-gradient(ellipse at 20% 0%, #18365a 0%, #09182b 48%, #071321 100%); }
+.block-container { max-width: 1600px; padding-top: 1.2rem; padding-bottom: 3rem; }
+[data-testid="stMetric"] { background: #122b48; border: 1px solid #294b70; border-radius: 14px; padding: 12px; }
+[data-testid="stTabs"] button { font-weight: 650; }
+.stButton button { border-radius: 10px; }
+[data-testid="stExpander"] { border: 1px solid #294766; border-radius: 12px; }
+div[data-testid="stAlert"] { border-radius: 12px; }
 </style>
 """, unsafe_allow_html=True)
+
 
 def read_json(path, fallback):
     try:
         return json.loads(path.read_text(encoding="utf-8"))
-    except Exception:
+    except (OSError, ValueError, TypeError):
         return fallback
 
-agents = read_json(AGENTS_FILE, [])
-approvals = read_json(APPROVALS_FILE, [])
-radar = read_json(RADAR_FILE, {"status": "waiting", "shopping_signals": []})
-search_data = read_json(SEARCH_FILE, {"status": "waiting_for_radar", "candidates": []})
 
-st.title("🔷 Daily Scope — Virtual Office")
-st.caption("AI ekip merkezi · Araştırma, doğrulama, tasarım ve yayın onayı")
-m1,m2,m3 = st.columns(3)
-m1.metric("Ajan", len(agents))
-m2.metric("Onay bekleyen içerik", len([x for x in approvals if x.get("status") == "pending"]))
-m3.metric("Yayın modu", "Manuel onay")
-
-st.subheader("Radar · Çok kaynaklı Türkiye keşfi")
-if radar.get("status") == "ok":
-    st.caption(f"Son tarama (UTC): {radar.get('checked_at_utc', '—')} · Başarılı kaynak: {radar.get('source_count_ok', 0)}")
-    source_rows = [{"Kaynak": s.get("source"), "Durum": "Başarılı" if s.get("status") == "ok" else "Erişim hatası", "Kayıt": s.get("items", 0)} for s in radar.get("source_status", [])]
-    if source_rows:
-        with st.expander("Kaynak durumu ve kapsam", expanded=False):
-            st.dataframe(source_rows, use_container_width=True, hide_index=True)
-    signals = radar.get("shopping_signals", [])
-    if signals:
-        categories = sorted({cat for item in signals for cat in item.get("categories", [])})
-        selected = st.multiselect("Kategori filtresi", categories, default=categories)
-        filtered = [item for item in signals if set(item.get("categories", [])) & set(selected)]
-        st.caption(f"{len(filtered)} keşif sinyali · Bu liste ürün satış sıralaması değildir.")
-        st.dataframe([{
-            "Keşif başlığı": item.get("query", ""),
-            "Kategori": ", ".join(item.get("categories", [])),
-            "Sinyal": "Trend araması" if item.get("signal_type") == "trending_search" else "Haber keşfi",
-            "Alışveriş ipucu": "Var" if item.get("buying_intent_hint") else "Yok",
-            "Öncelik": item.get("opportunity_score", 0),
-            "Tarih": item.get("published", "")
-        } for item in filtered], use_container_width=True, hide_index=True)
-        st.caption(radar.get("methodology", ""))
-    else:
-        st.info("Kaynaklar tarandı ancak gösterilecek keşif sinyali bulunamadı. Kaynak durumlarını kontrol edebilirsin.")
-else:
-    st.warning("Radar kaynaklarına erişilemedi. GitHub Actions çalışma kayıtlarını kontrol et.")
-st.caption(radar.get("limitations", "Trend ve haber sinyalleri ürün fiyatı, stok veya satış hacmi doğrulaması değildir."))
-
-st.subheader("Search · Ürün araştırma kuyruğu")
-if search_data.get("status") == "ok":
-    st.caption(f"Son hazırlama (UTC): {search_data.get('checked_at_utc', '—')} · Aday: {search_data.get('candidate_count', 0)}")
-    for i, item in enumerate(search_data.get("candidates", []), start=1):
-        with st.expander(f"{i}. {item.get('query', 'Ürün adayı')} · {', '.join(item.get('categories', []))}"):
-            st.write(f"Keşif kaynağı: {item.get('discovery_source', '—')}")
-            st.write(item.get("verification_status", "Doğrulama bekliyor"))
-            if item.get("discovery_url"):
-                st.markdown(f"[Keşif kaynağını aç]({item['discovery_url']})")
-            st.markdown("**Mağazalarda ara**")
-            for retailer in item.get("retailer_searches", []):
-                st.markdown(f"- [{retailer['retailer']}]({retailer['url']})")
-else:
-    st.info("Search ajanı ilk ürün araştırma kuyruğunu hazırlıyor. GitHub Actions iş akışını yeniden çalıştır.")
-st.caption(search_data.get("limitations", "Mağaza arama bağlantıları fiyat veya stok doğrulaması anlamına gelmez."))
+def write_json(path, value):
+    temp = path.with_suffix(path.suffix + ".tmp")
+    temp.write_text(json.dumps(value, ensure_ascii=False, indent=2), encoding="utf-8")
+    temp.replace(path)
 
 
-st.subheader("Controller · Otomatik ürün kontrolü")
-controller_data = read_json(DATA / "controller_results.json", {"status":"waiting", "tasks":[]})
-tasks = controller_data.get("tasks", [])
-verified_tasks = [t for t in tasks if t.get("status") == "verified"]
-needs_check = [t for t in tasks if t.get("status") != "verified"]
-k1,k2,k3 = st.columns(3)
-k1.metric("Kontrol edilen aday", len(tasks))
-k2.metric("Yapılandırılmış veriden doğrulanan", len(verified_tasks))
-k3.metric("Manuel kontrol gereken", len(needs_check))
-if tasks:
-    for task in tasks:
-        label = "Doğrulandı" if task.get("status") == "verified" else "Manuel kontrol gerekli"
-        with st.expander(f"{task.get('id')} · {task.get('query','Ürün adayı')} · {label}"):
-            v = task.get("verification", {})
-            if task.get("status") == "verified":
-                st.write(f"**Ürün:** {v.get('product_name')}")
-                st.write(f"**Varyant:** {v.get('variant')} · **Satıcı:** {v.get('seller')}")
-                st.write(f"**Fiyat:** {v.get('price_try')} TL · **Stok:** {v.get('availability')}")
-                st.markdown(f"[Ürün sayfasını aç]({v.get('product_url')})")
-            else:
-                st.caption(v.get("evidence_note", "Yeterli ürün verisi bulunamadı."))
-            for check in task.get("automated_checks", []):
-                st.write(f"{check.get('retailer')}: {check.get('fetch_status')} · Yapılandırılmış ürün: {check.get('products_found',0)}")
-            for retailer in task.get("retailer_searches", []):
-                st.markdown(f"- [{retailer.get('retailer')}]({retailer.get('url')})")
-else:
-    st.info("Controller henüz ürün adayı almadı.")
-st.caption(controller_data.get("limitations", ""))
-
-template_path = DATA / "manual_verification_template.csv"
-if template_path.exists():
-    st.download_button("Manuel doğrulama şablonunu indir (CSV)", template_path.read_bytes(), file_name="daily_scope_manual_verification.csv", mime="text/csv")
-uploaded_checks = st.file_uploader("Doldurulmuş doğrulama CSV dosyasını yükle", type=["csv"], key="manual_verification_upload")
-if uploaded_checks is not None:
+def money(value):
     try:
-        rows = list(csv.DictReader(io.StringIO(uploaded_checks.getvalue().decode("utf-8-sig"))))
-        valid_rows, rejected_rows = [], []
-        allowed_domains = ("trendyol.com", "amazon.com.tr", "hepsiburada.com")
-        for row in rows:
-            required = ["product_url","product_name","variant","seller","price_try","availability","checked_at_utc"]
-            missing = [key for key in required if not (row.get(key) or "").strip()]
-            url = (row.get("product_url") or "").strip()
-            host = (urlparse(url).hostname or "").lower()
-            host_ok = urlparse(url).scheme == "https" and any(host == d or host.endswith("." + d) for d in allowed_domains)
-            raw_price = (row.get("price_try") or "").strip().replace(" ", "")
-            if "," in raw_price and "." in raw_price:
-                raw_price = raw_price.replace(".", "").replace(",", ".") if raw_price.rfind(",") > raw_price.rfind(".") else raw_price.replace(",", "")
-            elif "," in raw_price:
-                raw_price = raw_price.replace(",", ".")
-            try:
-                price_value = float(raw_price)
-            except ValueError:
-                price_value = -1
-            if missing or not host_ok or not math.isfinite(price_value) or price_value <= 0 or (row.get("availability") or "").strip().lower() != "in_stock":
-                rejected_rows.append(row)
-                continue
-            row["_price_value"] = price_value
-            valid_rows.append(row)
-        st.caption(f"{len(valid_rows)} satır içerik üretimine uygun · {len(rejected_rows)} satır eksik veya geçersiz.")
-        if rejected_rows:
-            st.warning("Yalnızca ürün URL'si, ürün adı, varyant, satıcı, fiyat, kontrol zamanı ve in_stock bilgisi eksiksiz olan satırlar kullanılır. URL Trendyol, Amazon Türkiye veya Hepsiburada alan adında olmalıdır.")
-        for idx, row in enumerate(valid_rows):
-            product_name = row["product_name"].strip()
-            variant = row["variant"].strip()
-            seller = row["seller"].strip()
-            price_text = f'{row["_price_value"]:,.2f}'.replace(",", "X").replace(".", ",").replace("X", ".")
-            checked = row["checked_at_utc"].strip()
-            product_url = row["product_url"].strip()
-            caption = (
-                f"🔎 Günün ürün keşfi: {product_name}\n"
-                f"Varyant: {variant}\n"
-                f"Kontrol edilen fiyat: {price_text} TL\n"
-                f"Satıcı: {seller}\n"
-                f"Kontrol zamanı (UTC): {checked}\n\n"
-                f"Ürün bağlantısı: {product_url}\n"
-                "#ürünkeşfi #alışveriş #fiyataraştırması"
-            )
-            st.markdown(f"**{product_name}** · {variant}")
-            st.write(f"{price_text} TL · {seller}")
-            st.markdown(f"[Ürün sayfasını aç]({product_url})")
-            st.text_area("Paylaşım açıklaması", caption, height=180, key=f"manual_caption_{idx}")
-            caption_bytes = caption.encode("utf-8")
-            st.download_button("Açıklamayı indir (TXT)", caption_bytes, file_name=f"daily_scope_{idx+1}_caption.txt", mime="text/plain", key=f"manual_caption_download_{idx}")
+        return f"{float(value):,.2f}".replace(",", "X").replace(".", ",").replace("X", ".")
+    except (TypeError, ValueError):
+        return "—"
 
-            photo_upload = st.file_uploader(
-                "Ürün fotoğrafını ekle (isteğe bağlı)",
-                type=["png", "jpg", "jpeg", "webp"],
-                key=f"manual_product_photo_{idx}"
-            )
-            image = Image.new("RGB", (1080, 1350), "#F7E7EB")
-            draw = ImageDraw.Draw(image)
-            try:
-                font_bold = ImageFont.truetype("DejaVuSans-Bold.ttf", 52)
-                font_regular = ImageFont.truetype("DejaVuSans.ttf", 32)
-                font_small = ImageFont.truetype("DejaVuSans.ttf", 24)
-                font_price = ImageFont.truetype("DejaVuSans-Bold.ttf", 82)
-            except OSError:
-                font_bold, font_regular, font_small, font_price = [ImageFont.load_default()] * 4
-            draw.rounded_rectangle((55,55,1025,1295), radius=42, fill="#FFF9FA")
-            draw.text((95,100), "DAILY SCOPE", font=font_bold, fill="#71384F")
-            draw.text((95,190), "GÜNÜN ÜRÜN KEŞFİ", font=font_regular, fill="#956779")
-            draw.rounded_rectangle((95,275,985,735), radius=34, fill="#F4DDE4")
-            if photo_upload is not None:
-                try:
-                    source_photo = Image.open(photo_upload).convert("RGB")
-                    fitted_photo = ImageOps.fit(source_photo, (850, 420), method=Image.Resampling.LANCZOS)
-                    image.paste(fitted_photo, (115, 295))
-                    draw.rounded_rectangle((115,295,965,715), radius=24, outline="#E7C6D1", width=3)
-                except Exception:
-                    draw.text((540,500), "Fotoğraf okunamadı", anchor="mm", font=font_regular, fill="#956779")
-            else:
-                draw.text((540,455), "ÜRÜN FOTOĞRAFI EKLE", anchor="mm", font=font_bold, fill="#956779")
-                draw.text((540,515), "Yüklediğinde görsele yerleştirilir", anchor="mm", font=font_small, fill="#956779")
-            title_lines = []
-            words = product_name.split()
-            line = ""
-            for word in words:
-                test = (line + " " + word).strip()
-                if draw.textbbox((0,0), test, font=font_bold)[2] > 880 and line:
-                    title_lines.append(line); line = word
-                else:
-                    line = test
-            if line: title_lines.append(line)
-            y = 765
-            for title_line in title_lines[:2]:
-                draw.text((95,y), title_line, font=font_bold, fill="#54283B")
-                y += 62
-            draw.text((95,900), variant[:65], font=font_regular, fill="#805568")
-            draw.text((95,985), "KONTROL EDİLEN FİYAT", font=font_small, fill="#805568")
-            draw.text((95,1035), f"{price_text} TL", font=font_price, fill="#6F2947")
-            draw.text((95,1175), f"Satıcı: {seller[:52]}", font=font_small, fill="#805568")
-            draw.text((95,1225), f"Kontrol: {checked[:32]} UTC", font=font_small, fill="#805568")
-            png_buffer = io.BytesIO()
-            image.save(png_buffer, format="PNG", optimize=True)
-            st.image(png_buffer.getvalue(), caption="Manuel kontrol bilgilerine göre oluşturulan 4:5 taslak")
-            st.download_button("Instagram görselini indir (PNG)", png_buffer.getvalue(), file_name=f"daily_scope_{idx+1}.png", mime="image/png", key=f"manual_png_download_{idx}")
-            st.caption("Bilgiler yüklediğin CSV'den alınmıştır; mağaza tarafından bağımsız olarak doğrulanmış değildir. Yayın öncesi fiyatı ve stoğu yeniden kontrol et.")
-    except Exception as exc:
-        st.error(f"CSV okunamadı veya görsel üretilemedi: {exc}")
 
-st.subheader("Designer · 4:5 ürün görselleri")
-design_data = read_json(DATA / "design_results.json", {"designs":[]})
-designs = design_data.get("designs", [])
-if designs:
-    for design in designs:
-        png_path = DATA / design.get("image_file_png", "")
-        svg_path = DATA / design.get("image_file", "")
-        with st.expander(design.get("title", "Görsel taslağı")):
-            if png_path.exists():
-                st.image(png_path.read_bytes(), caption="1080 × 1350 PNG · Yayın öncesi ürün fotoğrafı eklenmeli")
-                st.download_button(
-                    "Instagram görselini indir (PNG)",
-                    data=png_path.read_bytes(),
-                    file_name=png_path.name,
-                    mime="image/png",
-                    key=f"download_design_png_{design.get('id')}"
-                )
-            elif svg_path.exists():
-                svg_content = svg_path.read_text(encoding="utf-8")
-                components.html(svg_content, height=540, scrolling=True)
-                st.download_button(
-                    "Görseli indir (SVG)",
-                    data=svg_content.encode("utf-8"),
-                    file_name=svg_path.name,
-                    mime="image/svg+xml",
-                    key=f"download_design_svg_{design.get('id')}"
-                )
-            else:
-                st.warning("Görsel dosyası henüz bulunamadı.")
-            st.caption("Taslak görsel otomatik yayınlanmaz. Ürün fotoğrafı yer tutucudur.")
-else:
-    st.info("Görsel tasarımı, Controller doğrulamasından geçen ürünler için hazırlanır.")
-st.caption(design_data.get("limitations", "Doğrulanmamış ürünler için görsel üretilmez."))
-
-st.subheader("Content Studio · Paylaşım taslakları")
-content_data = read_json(DATA / "content_drafts.json", {"drafts":[]})
-drafts = content_data.get("drafts", [])
-if drafts:
-    for draft in drafts:
-        with st.expander(draft.get("title", "İçerik taslağı")):
-            caption_text = draft.get("caption", "")
-            st.text_area("Paylaşım açıklaması", caption_text, height=190, key=f"caption_view_{draft.get('id')}")
-            st.download_button(
-                "Açıklamayı indir (TXT)",
-                data=caption_text.encode("utf-8"),
-                file_name=f"{draft.get('id', 'daily-scope')}_caption.txt",
-                mime="text/plain",
-                key=f"download_caption_{draft.get('id')}"
-            )
-            png_path = DATA / draft.get("image_file_png", "")
-            if png_path.exists():
-                st.image(png_path.read_bytes(), caption="1080 × 1350 PNG taslağı")
-                st.download_button(
-                    "Paylaşım görselini indir (PNG)",
-                    data=png_path.read_bytes(),
-                    file_name=png_path.name,
-                    mime="image/png",
-                    key=f"download_post_png_{draft.get('id')}"
-                )
-            st.caption(draft.get("note", ""))
-else:
-    st.info("Henüz tüm alanları doğrulanmış ve stokta görünen ürün yok. Manuel doğrulama CSV'si yükleyerek oturum içinde görsel ve açıklama taslağı hazırlayabilirsin.")
-st.caption(content_data.get("limitations", ""))
-
-st.subheader("Reporting · Günlük rapor")
-report_path = DATA / "daily_scope_report.csv"
-if report_path.exists():
-    st.download_button("Günlük raporu indir (CSV)", report_path.read_bytes(), file_name="daily_scope_report.csv", mime="text/csv")
-else:
-    st.info("İlk zamanlanmış çalışmada rapor dosyası üretilecek.")
-
-st.subheader("Sanal ofis")
-office_html = r"""
-<div id="office" style="height:480px;border-radius:22px;overflow:hidden;background:radial-gradient(circle at 50% 35%,#f5f8fd,#b9cbe2 78%);position:relative">
-<div style="position:absolute;z-index:2;left:18px;top:14px;color:#203b63;font:600 13px Arial">DAILYSCOPE · AGENT FLOOR</div>
-<div id="hint" style="position:absolute;z-index:2;right:18px;top:14px;color:#48658a;font:12px Arial">3D çalışma alanı · Masalara tıkla</div>
+def render_office():
+    office_html = r"""
+<div id="ds-office" style="height:650px;width:100%;border:1px solid #28496d;border-radius:20px;overflow:hidden;position:relative;background:#09182a">
+ <div style="position:absolute;z-index:3;left:18px;top:15px;color:#dcecff;font:700 13px Arial;letter-spacing:2px">DAILY SCOPE · HQ</div>
+ <div id="ds-hint" style="position:absolute;z-index:3;right:18px;top:15px;color:#dcecff;background:#102a47cc;padding:9px 12px;border:1px solid #426384;border-radius:10px;font:12px Arial">Bir ekibin masasına tıkla · Sürükle: döndür · Tekerlek: yakınlaştır</div>
+ <div style="position:absolute;z-index:3;left:18px;bottom:16px;color:#bfd4ec;background:#102a47cc;padding:8px 12px;border-radius:9px;font:11px Arial">7 AJAN · AÇIK OFİS · TOPLANTI ALANI</div>
+</div>
 <script type="module">
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
-const host=document.getElementById('office');
-const scene=new THREE.Scene(); scene.background=new THREE.Color('#dce6f2');
-scene.fog=new THREE.Fog('#dce6f2',18,36);
-const camera=new THREE.PerspectiveCamera(42,host.clientWidth/host.clientHeight,.1,100);
-camera.position.set(10,10,14); camera.lookAt(0,0,0);
-const renderer=new THREE.WebGLRenderer({antialias:true}); renderer.setPixelRatio(Math.min(devicePixelRatio,2)); renderer.setSize(host.clientWidth,host.clientHeight); renderer.shadowMap.enabled=true; host.appendChild(renderer.domElement);
-scene.add(new THREE.HemisphereLight(0xffffff,0x7189aa,2));
-const light=new THREE.DirectionalLight(0xffffff,2.2); light.position.set(5,10,7); light.castShadow=true; scene.add(light);
-const floor=new THREE.Mesh(new THREE.BoxGeometry(15,.25,10),new THREE.MeshStandardMaterial({color:'#c5d3e5',roughness:.8})); floor.position.y=-.2; floor.receiveShadow=true; scene.add(floor);
-const mat=(color,roughness=.55)=>new THREE.MeshStandardMaterial({color,roughness});
-const names=['RADAR','SEARCH','CONTROL','DESIGN','TEXT','MANAGER','REPORT'];
-const colors=['#4f78a8','#587fae','#365d8c','#7397c0','#456b9b','#263f67','#668bb5'];
-const desks=[];
+const host=document.getElementById('ds-office');
+const scene=new THREE.Scene(); scene.background=new THREE.Color('#09182a'); scene.fog=new THREE.Fog('#09182a',24,48);
+const camera=new THREE.PerspectiveCamera(43,host.clientWidth/host.clientHeight,.1,100);
+camera.position.set(18,15,21); camera.lookAt(0,2,0);
+const renderer=new THREE.WebGLRenderer({antialias:true}); renderer.setPixelRatio(Math.min(devicePixelRatio,2)); renderer.setSize(host.clientWidth,host.clientHeight); renderer.shadowMap.enabled=true; renderer.shadowMap.type=THREE.PCFSoftShadowMap; renderer.outputColorSpace=THREE.SRGBColorSpace; host.appendChild(renderer.domElement);
+scene.add(new THREE.HemisphereLight(0xd9eaff,0x26384d,2.0));
+const key=new THREE.DirectionalLight(0xffe7cc,3.0); key.position.set(-8,18,10); key.castShadow=true; key.shadow.mapSize.set(2048,2048); scene.add(key);
+const fill=new THREE.PointLight(0x4e9dff,35,35); fill.position.set(8,8,-7); scene.add(fill);
+const mat=(color,roughness=.65,metalness=0)=>new THREE.MeshStandardMaterial({color,roughness,metalness});
+const wood=mat('#8d684d'), dark=mat('#23364b'), steel=mat('#687d91',.35,.7), glass=new THREE.MeshPhysicalMaterial({color:'#6fa8d4',roughness:.15,metalness:.1,transparent:true,opacity:.25});
+function box(w,h,d,m,x,y,z){const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;scene.add(o);return o;}
+function cyl(rt,rb,h,m,x,y,z){const o=new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,20),m);o.position.set(x,y,z);o.castShadow=true;scene.add(o);return o;}
+// room shell
+box(30,.5,22,mat('#26384a'),0,-.35,0);
+box(30,.35,22,mat('#182a3e'),0,9.2,0);
+box(30,9,.35,mat('#20364e'),0,4.2,-11);
+box(.35,9,22,mat('#1a2c41'),-15,4.2,0);
+box(.35,9,22,mat('#1a2c41'),15,4.2,0);
+// rear glass wall + framed windows
+for(let x=-11;x<=11;x+=5.5){box(4.8,4.2,.12,glass,x,5.7,-10.78);box(4.9,.12,.18,steel,x,3.6,-10.68);box(.12,4.3,.18,steel,x,5.7,-10.68);}
+for(let x=-10;x<=10;x+=5){box(3,.08,1.1,mat('#e6edf5'),x,9,0);cyl(.05,.05,.35,mat('#d5e5f6'),x,8.65,0);}
+// central aisle runner
+box(4,.035,17,mat('#344b61'),0,.0,0);
+// plant helper
+function plant(x,z){cyl(.48,.55,.65,mat('#8a6448'),x,.35,z);for(let i=0;i<7;i++){const leaf=new THREE.Mesh(new THREE.ConeGeometry(.18,1.3,8),mat(i%2?'#3c8a70':'#2f755e'));leaf.position.set(x+Math.sin(i)*.35,1.25+Math.cos(i)*.12,z+Math.cos(i)*.35);leaf.rotation.z=Math.sin(i)*.5;scene.add(leaf);}}
+plant(-13,-8);plant(13,-8);plant(-13,8);plant(13,8);
+// meeting table
+const meeting=box(4.2,.25,2.3,wood,0,.95,-7.2);
+for(const [x,z] of [[-2.5,-8.5],[2.5,-8.5],[-2.5,-6],[2.5,-6]]){box(.85,1.1,.85,mat('#526b83'),x,.55,z);}
+// agent desks
+const names=['RADAR','SEARCH','CONTROLLER','DESIGNER','CONTENT','MANAGER','REPORTING'];
+const colors=['#39a6d8','#5c9bdb','#3d78b9','#a47bd4','#d18aab','#d7a45b','#59b89a'];
+const deskMeshes=[];
+function avatar(x,z,color){
+ const skin=mat('#c99575'), shirt=mat(color), pants=mat('#273c56');
+ cyl(.24,.24,.72,shirt,x,.92,z+.82);
+ const head=new THREE.Mesh(new THREE.SphereGeometry(.23,20,16),skin);head.position.set(x,1.48,z+.82);head.castShadow=true;scene.add(head);
+ const hair=new THREE.Mesh(new THREE.SphereGeometry(.235,16,10,0,Math.PI*2,0,Math.PI*.55),mat('#263344'));hair.position.set(x,1.57,z+.82);scene.add(hair);
+ const armGeo=new THREE.CylinderGeometry(.075,.09,.48,10);
+ for(const side of [-1,1]){const arm=new THREE.Mesh(armGeo,shirt);arm.position.set(x+side*.31,1.05,z+.48);arm.rotation.z=side*.4;scene.add(arm);}
+ box(.34,.58,.3,pants,x,.35,z+.82);
+}
 names.forEach((name,i)=>{
- const x=(i%4)*3.4-5.1, z=Math.floor(i/4)*3.2-1.4;
- const desk=new THREE.Mesh(new THREE.BoxGeometry(2.35,.22,1.35),mat('#f4f7fb')); desk.position.set(x,.65,z); desk.castShadow=true; scene.add(desk);
- const legmat=mat('#526b8c'); [[-1,-.45],[-1,.45],[1,-.45],[1,.45]].forEach(([a,b])=>{const leg=new THREE.Mesh(new THREE.BoxGeometry(.09,.75,.09),legmat);leg.position.set(x+a,.22,z+b);scene.add(leg)});
- const screen=new THREE.Mesh(new THREE.BoxGeometry(.95,.62,.08),mat(colors[i]));screen.position.set(x,.99,z-.35);screen.rotation.x=-.15;scene.add(screen);
- const glow=new THREE.Mesh(new THREE.BoxGeometry(.72,.38,.025),mat('#e5edf7'));glow.position.set(x,.99,z-.295);glow.rotation.x=-.15;scene.add(glow);
- const chair=new THREE.Mesh(new THREE.BoxGeometry(.75,.75,.65),mat('#7892b4'));chair.position.set(x,.42,z+1.05);scene.add(chair);
- const label=document.createElement('div'); label.textContent=name; label.style.cssText='position:absolute;display:none;background:#fff;color:#203b63;padding:6px 10px;border-radius:9px;font:12px Arial;pointer-events:none'; host.appendChild(label);
- desks.push({desk,name});
+ const row=Math.floor(i/2), col=i%2;
+ const x=col===0?-8.2:8.2, z=-5.2+row*3.45;
+ const top=box(4.1,.22,1.75,wood,x,1.15,z);
+ for(const dx of [-1.75,1.75])for(const dz of [-.68,.68])box(.12,1.05,.12,steel,x+dx,.55,z+dz);
+ box(1.35,.9,.1,dark,x,1.75,z-.58);
+ const screen=box(1.12,.66,.04,mat(colors[i],.25,.2),x,1.78,z-.51);
+ box(1.02,.035,.025,mat('#dff4ff'),x,1.85,z-.475);
+ box(.48,.08,.35,steel,x,1.31,z-.2);
+ // keyboard + desk accessories
+ box(.95,.045,.3,mat('#d4dce5'),x,1.29,z+.42);
+ cyl(.12,.12,.04,mat('#d2a65b'),x+1.45,1.3,z+.42);
+ // chair
+ cyl(.5,.5,.14,dark,x,1,z+1.85);
+ box(.9,.18,.85,mat('#344f6c'),x,1.0,z+1.85);
+ box(.9,.95,.18,mat('#344f6c'),x,1.48,z+2.22);
+ avatar(x,z,colors[i]);
+ // agent name plate
+ const plate=box(2.15,.38,.08,mat(colors[i]),x,2.45,z-.9);
+ deskMeshes.push({mesh:top,name});
 });
+// reception / brand wall
+box(8,.5,1.2,mat('#315779'),0,.4,9);
+box(5,1.4,.16,mat('#0f2238'),0,1.35,8.35);
+const sign=document.createElement('div'); sign.textContent='DAILY SCOPE'; sign.style.cssText='position:absolute;z-index:2;left:50%;top:55%;transform:translate(-50%,-50%);color:#e7f4ff;font:bold 22px Arial;letter-spacing:5px;pointer-events:none';host.appendChild(sign);
+// light fixtures
+for(const x of [-9,-3,3,9])for(const z of [-7,0,7]){box(2.2,.08,.45,mat('#dcecff'),x,8.7,z);const l=new THREE.PointLight(0xc6e2ff,8,9);l.position.set(x,8,z);scene.add(l);}
+// floor grid subtle
+const grid=new THREE.GridHelper(30,30,0x38536d,0x263e55);grid.position.y=-.08;scene.add(grid);
 const ray=new THREE.Raycaster(),mouse=new THREE.Vector2();
-renderer.domElement.addEventListener('click',e=>{const r=renderer.domElement.getBoundingClientRect();mouse.x=((e.clientX-r.left)/r.width)*2-1;mouse.y=-((e.clientY-r.top)/r.height)*2+1;ray.setFromCamera(mouse,camera);const hit=ray.intersectObjects(desks.map(d=>d.desk));if(hit.length){const d=desks.find(x=>x.desk===hit[0].object);document.getElementById('hint').textContent='Seçilen ekip: '+d.name;}});
-let drag=false,lastX=0; renderer.domElement.addEventListener('pointerdown',e=>{drag=true;lastX=e.clientX});window.addEventListener('pointerup',()=>drag=false);window.addEventListener('pointermove',e=>{if(drag){camera.position.applyAxisAngle(new THREE.Vector3(0,1,0),(e.clientX-lastX)*.004);lastX=e.clientX;camera.lookAt(0,0,0)}});
-function animate(){requestAnimationFrame(animate);renderer.render(scene,camera)} animate();
+renderer.domElement.addEventListener('click',e=>{const r=renderer.domElement.getBoundingClientRect();mouse.x=((e.clientX-r.left)/r.width)*2-1;mouse.y=-((e.clientY-r.top)/r.height)*2+1;ray.setFromCamera(mouse,camera);const hit=ray.intersectObjects(deskMeshes.map(d=>d.mesh));if(hit.length){const d=deskMeshes.find(x=>x.mesh===hit[0].object);document.getElementById('ds-hint').textContent='Seçilen ajan: '+d.name;}});
+let drag=false,lastX=0,lastY=0;renderer.domElement.addEventListener('pointerdown',e=>{drag=true;lastX=e.clientX;lastY=e.clientY;renderer.domElement.setPointerCapture(e.pointerId)});renderer.domElement.addEventListener('pointerup',()=>drag=false);
+renderer.domElement.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-lastX,dy=e.clientY-lastY;lastX=e.clientX;lastY=e.clientY;const offset=camera.position.clone();const spherical=new THREE.Spherical().setFromVector3(offset);spherical.theta-=dx*.005;spherical.phi=Math.max(.35,Math.min(1.35,spherical.phi+dy*.004));camera.position.setFromSpherical(spherical);camera.lookAt(0,2,0);});
+renderer.domElement.addEventListener('wheel',e=>{e.preventDefault();camera.position.multiplyScalar(e.deltaY>0?1.06:.94);camera.position.clampLength(12,38);camera.lookAt(0,2,0)},{passive:false});
+function animate(){requestAnimationFrame(animate);renderer.render(scene,camera)}animate();
 new ResizeObserver(()=>{camera.aspect=host.clientWidth/host.clientHeight;camera.updateProjectionMatrix();renderer.setSize(host.clientWidth,host.clientHeight)}).observe(host);
-</script></div>
+</script>
 """
-components.html(office_html, height=500, scrolling=False)
+    components.html(office_html, height=670, scrolling=False)
 
-left,right = st.columns([1,1])
-with left:
-    st.subheader("Ajan ekibi")
-    for agent in agents:
-        st.markdown(f"**{agent['emoji']} {agent['name']}**  ·  {agent['role']}  \n<small>{agent['description']}</small>", unsafe_allow_html=True)
-with right:
-    st.subheader("Yayın güvenliği")
-    st.success("Instagram otomatik yayınlama kapalı.")
-    st.write("Bu panel içerik hazırlama ve indirme içindir. Instagram'a otomatik gönderim yapılmaz.")
-    st.write("Yayın kararı ve paylaşım, senin manuel kontrolünden sonra Instagram uygulamasında yapılır.")
-    st.caption("Onay butonu veya yayın entegrasyonu şu anda etkin değildir; sistem yayınlandı gibi bir durum göstermez.")
 
-st.caption("Radar şu anda Google Trends Türkiye RSS akışındaki alışverişle ilişkili aramaları sınıflandırır. Bu sinyaller satış verisi değildir; fiyat araştırması ve içerik üretimi sonraki aşamalardır.")
+agents = read_json(FILES["agents"], [])
+radar = read_json(FILES["radar"], {"status": "waiting", "shopping_signals": []})
+search_data = read_json(FILES["search"], {"status": "waiting", "candidates": []})
+controller = read_json(FILES["controller"], {"status": "waiting", "tasks": []})
+design_data = read_json(FILES["design"], {"designs": []})
+content_data = read_json(FILES["content"], {"drafts": []})
+approvals = read_json(FILES["approvals"], [])
+drafts = content_data.get("drafts", [])
+tasks = controller.get("tasks", [])
+verified = [x for x in tasks if x.get("status") == "verified"]
+pending = [x for x in drafts if next((a.get("status") for a in approvals if a.get("id") == x.get("id")), "pending") == "pending"]
+
+st.title("🔷 Daily Scope")
+st.caption("VIRTUAL OFFICE  /  PRODUCT INTELLIGENCE & CONTENT STUDIO")
+m1, m2, m3, m4 = st.columns(4)
+m1.metric("Ajan", len(agents))
+m2.metric("Ürün adayı", len(search_data.get("candidates", [])))
+m3.metric("Doğrulanan ürün", len(verified))
+m4.metric("Onay bekleyen", len(pending))
+st.caption("Araştırma otomasyonu 6 saatte bir çalışır · Instagram yayını manuel onaylıdır.")
+
+tab_names = ["🏢 Ofis", "📡 Radar", "🔎 Search", "🛡️ Controller", "🎨 Designer", "✍️ Content", "🧭 Manager", "📊 Reporting"]
+tabs = st.tabs(tab_names)
+
+with tabs[0]:
+    st.subheader("Sanal merkez")
+    st.caption("Açık ofis görünümü · Masalara tıklayabilir, sürükleyerek döndürebilir ve tekerlekle yakınlaşabilirsin.")
+    render_office()
+    st.subheader("Ekip durumu")
+    cols = st.columns(4)
+    for i, agent in enumerate(agents):
+        with cols[i % 4]:
+            st.markdown(f"**{agent.get('emoji','')} {agent.get('name','')}**")
+            st.caption(agent.get("role", ""))
+    st.info("3D ofis görsel çalışma alanıdır. Ajanların gerçek işlem durumları ilgili menü sekmelerinde gösterilir.")
+
+with tabs[1]:
+    st.subheader("Social Media Radar")
+    st.write("Türkiye'deki trend ve haber sinyallerini keşfeder; satış hacmi veya ürün fiyatı iddiasında bulunmaz.")
+    if radar.get("status") == "ok":
+        a,b = st.columns(2)
+        a.metric("Keşif sinyali", len(radar.get("shopping_signals", [])))
+        b.metric("Başarılı kaynak", radar.get("source_count_ok", 0))
+        st.caption(f"Son tarama (UTC): {radar.get('checked_at_utc','—')}")
+        sources = radar.get("source_status", [])
+        if sources:
+            st.dataframe([{"Kaynak":x.get("source"),"Durum":"Başarılı" if x.get("status")=="ok" else "Erişim hatası","Kayıt":x.get("items",0),"Hata":x.get("error","")} for x in sources],use_container_width=True,hide_index=True)
+        signals = radar.get("shopping_signals", [])
+        cats = sorted({cat for x in signals for cat in x.get("categories",[])})
+        selected = st.multiselect("Kategori filtresi", cats, default=cats, key="radar_categories")
+        filtered = [x for x in signals if set(x.get("categories",[])) & set(selected)]
+        st.caption(f"{len(filtered)} sinyal listeleniyor")
+        st.dataframe([{"Başlık":x.get("query",""),"Kategori":", ".join(x.get("categories",[])),"Tür":x.get("signal_type",""),"Alışveriş ipucu":x.get("buying_intent_hint",False),"Öncelik":x.get("opportunity_score",0),"Tarih":x.get("published","")} for x in filtered],use_container_width=True,hide_index=True)
+        st.caption(radar.get("methodology",""))
+    else:
+        st.warning("Radar henüz başarılı bir tarama kaydetmedi.")
+    st.caption(radar.get("limitations",""))
+
+with tabs[2]:
+    st.subheader("Search · Ürün araştırma kuyruğu")
+    candidates = search_data.get("candidates", [])
+    st.metric("Filtrelenmiş ürün adayı", len(candidates))
+    st.caption(f"Son hazırlama (UTC): {search_data.get('checked_at_utc','—')}")
+    if candidates:
+        for i,item in enumerate(candidates,1):
+            with st.expander(f"{i}. {item.get('query','Ürün adayı')} · {', '.join(item.get('categories',[]))}"):
+                st.write(item.get("verification_status","Doğrulama bekliyor"))
+                if item.get("discovery_url"):
+                    st.markdown(f"[Keşif kaynağını aç]({item['discovery_url']})")
+                for retailer in item.get("retailer_searches",[]):
+                    st.markdown(f"- [{retailer.get('retailer','Mağazada ara')}]({retailer.get('url','#')})")
+    else:
+        st.info("Satın alma niyeti filtresinden geçen ürün adayı bulunamadı. Gürültülü haberleri listelememek için boş kuyruk tercih edilir.")
+    st.caption(search_data.get("limitations",""))
+
+with tabs[3]:
+    st.subheader("Controller · Ürün doğrulama")
+    a,b,c = st.columns(3)
+    a.metric("Kontrol edilen", len(tasks))
+    b.metric("Doğrulanan", len(verified))
+    c.metric("Manuel kontrol", len(tasks)-len(verified))
+    if tasks:
+        for task in tasks:
+            v = task.get("verification",{})
+            label = "Doğrulandı" if task.get("status")=="verified" else "Manuel kontrol gerekli"
+            with st.expander(f"{task.get('id')} · {task.get('query','')} · {label}"):
+                if task.get("status")=="verified":
+                    st.write(f"**Ürün:** {v.get('product_name')}")
+                    st.write(f"**Varyant:** {v.get('variant')} · **Satıcı:** {v.get('seller')}")
+                    st.write(f"**Fiyat:** {money(v.get('price_try'))} TL · **Stok:** {v.get('availability')}")
+                    if v.get("product_url"): st.markdown(f"[Ürün sayfasını aç]({v['product_url']})")
+                else:
+                    st.caption(v.get("evidence_note","Ürün bilgisi doğrulanamadı."))
+                for check in task.get("automated_checks",[]):
+                    st.write(f"{check.get('retailer')}: {check.get('fetch_status')} · Yapılandırılmış ürün: {check.get('products_found',0)}")
+                for retailer in task.get("retailer_searches",[]):
+                    st.markdown(f"- [{retailer.get('retailer')}]({retailer.get('url','#')})")
+    else:
+        st.info("Kontrol kuyruğu henüz boş.")
+    st.caption(controller.get("limitations",""))
+    st.divider()
+    st.markdown("**Manuel doğrulama ile içerik üret**")
+    st.write("Mağazada bizzat kontrol ettiğin ürünün bilgilerini CSV şablonuna yaz. Yalnızca izin verilen mağaza alan adları ve stokta olan ürünler kabul edilir.")
+    if FILES["template"].exists():
+        st.download_button("CSV şablonunu indir",FILES["template"].read_bytes(),file_name="daily_scope_manual_verification.csv",mime="text/csv")
+    uploaded = st.file_uploader("Doldurulmuş CSV'yi yükle",type=["csv"],key="manual_csv")
+    if uploaded:
+        try:
+            rows = list(csv.DictReader(io.StringIO(uploaded.getvalue().decode("utf-8-sig"))))
+            valid, rejected = [], []
+            allowed = ("trendyol.com","amazon.com.tr","hepsiburada.com")
+            for row in rows:
+                required = ["product_url","product_name","variant","seller","price_try","availability","checked_at_utc"]
+                url = (row.get("product_url") or "").strip()
+                parsed = urlparse(url)
+                host = (parsed.hostname or "").lower()
+                host_ok = parsed.scheme=="https" and any(host==d or host.endswith("."+d) for d in allowed)
+                raw = (row.get("price_try") or "").strip().replace(" ","")
+                if "," in raw and "." in raw:
+                    raw = raw.replace(".","").replace(",",".") if raw.rfind(",")>raw.rfind(".") else raw.replace(",","")
+                elif "," in raw: raw=raw.replace(",",".")
+                try: price=float(raw)
+                except ValueError: price=-1
+                if any(not (row.get(k) or "").strip() for k in required) or not host_ok or not math.isfinite(price) or price<=0 or (row.get("availability") or "").strip().lower()!="in_stock":
+                    rejected.append(row); continue
+                row["_price"]=price
+                valid.append(row)
+            st.caption(f"{len(valid)} uygun · {len(rejected)} reddedilen satır")
+            if rejected: st.warning("Eksik alan, geçersiz fiyat/URL veya stokta olmayan ürün satırları atlandı.")
+            for i,row in enumerate(valid):
+                st.markdown(f"**{row['product_name']}** · {row['variant']} · {money(row['_price'])} TL")
+                photo=st.file_uploader("Ürün fotoğrafı (isteğe bağlı)",type=["png","jpg","jpeg","webp"],key=f"photo_{i}")
+                caption=f"🔎 Günün ürün keşfi: {row['product_name']}\nVaryant: {row['variant']}\nKontrol edilen fiyat: {money(row['_price'])} TL\nSatıcı: {row['seller']}\nKontrol zamanı (UTC): {row['checked_at_utc']}\n\nÜrün bağlantısı: {row['product_url']}\n#ürünkeşfi #alışveriş #fiyataraştırması"
+                st.text_area("Caption",caption,height=150,key=f"manual_caption_{i}")
+                image=Image.new("RGB",(1080,1350),"#F7E7EB"); draw=ImageDraw.Draw(image)
+                try:
+                    fb=ImageFont.truetype("DejaVuSans-Bold.ttf",48); fr=ImageFont.truetype("DejaVuSans.ttf",28); fs=ImageFont.truetype("DejaVuSans.ttf",22); fp=ImageFont.truetype("DejaVuSans-Bold.ttf",76)
+                except OSError: fb=fr=fs=fp=ImageFont.load_default()
+                draw.rounded_rectangle((48,48,1032,1302),radius=42,fill="#FFF9FA")
+                draw.text((90,88),"DAILY SCOPE",font=fb,fill="#71384F")
+                draw.text((90,160),"GÜNÜN ÜRÜN KEŞFİ",font=fr,fill="#956779")
+                draw.rounded_rectangle((90,225,990,690),radius=32,fill="#F4DDE4")
+                if photo:
+                    try:
+                        source=Image.open(photo).convert("RGB")
+                        image.paste(ImageOps.fit(source,(860,425),method=Image.Resampling.LANCZOS),(115,245))
+                    except Exception: draw.text((540,450),"Fotoğraf okunamadı",anchor="mm",font=fr,fill="#956779")
+                else: draw.text((540,450),"ÜRÜN FOTOĞRAFI EKLE",anchor="mm",font=fb,fill="#956779")
+                draw.text((90,745),row["product_name"][:48],font=fb,fill="#54283B")
+                draw.text((90,840),row["variant"][:65],font=fr,fill="#805568")
+                draw.text((90,950),"KONTROL EDİLEN FİYAT",font=fs,fill="#805568")
+                draw.text((90,1000),f"{money(row['_price'])} TL",font=fp,fill="#6F2947")
+                draw.text((90,1165),f"Satıcı: {row['seller'][:55]}",font=fs,fill="#805568")
+                draw.text((90,1220),f"Kontrol: {row['checked_at_utc'][:32]} UTC",font=fs,fill="#805568")
+                buf=io.BytesIO(); image.save(buf,format="PNG",optimize=True)
+                st.image(buf.getvalue(),caption="1080 × 1350 paylaşım taslağı")
+                st.download_button("PNG görselini indir",buf.getvalue(),file_name=f"daily_scope_{i+1}.png",mime="image/png",key=f"manual_png_{i}")
+                st.download_button("Caption TXT indir",caption.encode("utf-8"),file_name=f"daily_scope_{i+1}_caption.txt",mime="text/plain",key=f"manual_txt_{i}")
+            if valid:
+                st.info("Manuel CSV yüklemeleri mevcut Streamlit oturumunda işlenir; kalıcı ürün arşivi olarak kaydedilmez.")
+        except Exception as exc:
+            st.error(f"CSV okunamadı: {exc}")
+
+with tabs[4]:
+    st.subheader("Designer · Görsel stüdyosu")
+    designs=design_data.get("designs",[])
+    if designs:
+        for design in designs:
+            png=DATA / design.get("image_file_png","")
+            svg=DATA / design.get("image_file","")
+            with st.expander(design.get("title","Görsel taslağı")):
+                if png.exists():
+                    st.image(png.read_bytes(),caption="1080 × 1350 PNG · Otomatik ürün fotoğrafı içermez")
+                    st.download_button("PNG indir",png.read_bytes(),file_name=png.name,mime="image/png",key=f"designer_png_{design.get('id')}")
+                elif svg.exists():
+                    st.code(svg.read_text(encoding="utf-8"),language="xml")
+                else: st.warning("Görsel dosyası bulunamadı.")
+                if design.get("product_url"): st.markdown(f"[Ürün sayfası]({design['product_url']})")
+    else:
+        st.info("Doğrulanmış ürün olmadığı için otomatik tasarım kuyruğu boş. Controller sekmesindeki manuel CSV akışıyla görsel hazırlayabilirsin.")
+    st.caption(design_data.get("limitations",""))
+
+with tabs[5]:
+    st.subheader("Content Studio · Caption & hashtag")
+    if drafts:
+        for draft in drafts:
+            status=next((a.get("status") for a in approvals if a.get("id")==draft.get("id")),"pending")
+            with st.expander(f"{draft.get('title','İçerik taslağı')} · {'Onaylandı' if status=='approved' else 'Reddedildi' if status=='rejected' else 'Bekliyor'}"):
+                st.text_area("Paylaşım açıklaması",draft.get("caption",""),height=190,key=f"caption_{draft.get('id')}")
+                st.download_button("Caption TXT indir",draft.get("caption","").encode("utf-8"),file_name=f"{draft.get('id','daily_scope')}_caption.txt",mime="text/plain",key=f"caption_dl_{draft.get('id')}")
+                image_path=DATA / draft.get("image_file_png","")
+                if image_path.exists():
+                    st.image(image_path.read_bytes(),caption="Hazır görsel taslağı")
+                    st.download_button("PNG indir",image_path.read_bytes(),file_name=image_path.name,mime="image/png",key=f"content_png_{draft.get('id')}")
+                st.caption(draft.get("note",""))
+    else:
+        st.info("Henüz otomatik doğrulanmış ürün için caption oluşturulmadı. Manuel ürün hazırlığı Controller sekmesinde.")
+
+with tabs[6]:
+    st.subheader("Manager · Onay merkezi")
+    st.warning("Onay, Instagram'da yayınlama anlamına gelmez. Bu ekran yalnızca taslağı onaylar veya reddeder.")
+    if drafts:
+        for draft in drafts:
+            did=draft.get("id")
+            current=next((a.get("status") for a in approvals if a.get("id")==did),"pending")
+            with st.container(border=True):
+                st.markdown(f"**{draft.get('title','İçerik')}**")
+                st.caption(f"Durum: {current} · {did}")
+                if current=="pending":
+                    left,right=st.columns(2)
+                    if left.button("Taslağı onayla",key=f"approve_{did}",type="primary"):
+                        approvals=[a for a in approvals if a.get("id")!=did]+[{"id":did,"status":"approved"}]
+                        write_json(FILES["approvals"],approvals)
+                        st.success("Taslak onaylandı. Instagram'a gönderilmedi.")
+                        st.rerun()
+                    if right.button("Taslağı reddet",key=f"reject_{did}"):
+                        approvals=[a for a in approvals if a.get("id")!=did]+[{"id":did,"status":"rejected"}]
+                        write_json(FILES["approvals"],approvals)
+                        st.info("Taslak reddedildi.")
+                        st.rerun()
+                else:
+                    if st.button("Durumu sıfırla",key=f"reset_{did}"):
+                        approvals=[a for a in approvals if a.get("id")!=did]
+                        write_json(FILES["approvals"],approvals)
+                        st.rerun()
+    else:
+        st.info("Onay kuyruğu boş. Otomatik doğrulanan ürünler içerik taslağına dönüştüğünde burada görünecek.")
+    st.caption("Not: Onay kayıtları şu an uygulamanın yerel dosyasına yazılır. Streamlit yeniden dağıtımında/yeniden başlatmasında kalıcılık garantisi yoktur; kalıcı bulut kaydı için ayrıca GitHub/DB bağlantısı gerekir.")
+
+with tabs[7]:
+    st.subheader("Reporting · Operasyon raporu")
+    if FILES["report"].exists():
+        st.download_button("Günlük raporu indir (CSV)",FILES["report"].read_bytes(),file_name="daily_scope_report.csv",mime="text/csv")
+        try:
+            import pandas as pd
+            report=pd.read_csv(FILES["report"])
+            st.dataframe(report,use_container_width=True,hide_index=True)
+        except Exception:
+            st.caption("Rapor dosyası indirilebilir; önizleme için pandas gerekebilir.")
+    else: st.info("Henüz rapor dosyası üretilmedi.")
+    st.markdown("**Son çalışma bilgileri**")
+    st.write({"Radar":radar.get("checked_at_utc"),"Search":search_data.get("checked_at_utc"),"Controller":controller.get("checked_at_utc"),"İçerik taslağı":content_data.get("checked_at_utc")})
+
+st.divider()
+st.caption("Daily Scope · Güvenli mod: otomatik Instagram yayını kapalıdır. Ürün fiyatı/stok bilgisi doğrulanmadan paylaşım iddiası oluşturulmaz.")
