@@ -313,7 +313,11 @@ design_data = read_json(FILES["design"], {"designs": []})
 content_data = read_json(FILES["content"], {"drafts": []})
 manual_drafts, _, manual_drafts_remote = github_read_json("virtual_office/data/manual_drafts.json", [])
 approvals, approvals_sha, approvals_remote = load_approvals()
-drafts = content_data.get("drafts", []) + (manual_drafts if isinstance(manual_drafts, list) else [])
+# Merge by ID; generated PNG drafts take precedence over older inline SVG drafts.
+_draft_map = {}
+for _draft in (manual_drafts if isinstance(manual_drafts, list) else []) + content_data.get("drafts", []):
+    _draft_map[_draft.get("id") or _draft.get("title")] = _draft
+drafts = list(_draft_map.values())
 tasks = controller.get("tasks", [])
 verified = [x for x in tasks if x.get("status") == "verified"]
 pending = [x for x in drafts if next((a.get("status") for a in approvals if a.get("id") == x.get("id")), "pending") == "pending"]
