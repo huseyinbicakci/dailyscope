@@ -5,6 +5,7 @@ import json
 import math
 import urllib.error
 import urllib.request
+import time
 from pathlib import Path
 from urllib.parse import urlparse
 
@@ -67,6 +68,69 @@ def github_token():
         return str(st.secrets.get("GITHUB_TOKEN", "")).strip()
     except Exception:
         return ""
+
+
+def github_api_headers():
+    token = github_token()
+    return {
+        "Authorization": f"Bearer {token}",
+        "Accept": "application/vnd.github+json",
+        "X-GitHub-Api-Version": "2022-11-28",
+        "User-Agent": "DailyScope-Streamlit",
+        "Content-Type": "application/json"
+    }
+
+
+def github_read_json(path, fallback):
+    token = github_token()
+    if not token:
+        return fallback, None, False
+    url = f"https://api.github.com/repos/huseyinbicakci/dailyscope/contents/{path}"
+    request = urllib.request.Request(url, headers=github_api_headers())
+    try:
+        with urllib.request.urlopen(request, timeout=15) as response:
+            payload = json.loads(response.read().decode("utf-8"))
+        content = json.loads(base64.b64decode(payload["content"]).decode("utf-8"))
+        return content, payload.get("sha"), True
+    except urllib.error.HTTPError as exc:
+        if exc.code == 404:
+            return fallback, None, True
+        st.error(f"GitHub verisi okunamadı ({path}): HTTP {exc.code}")
+    except Exception as exc:
+        st.error(f"GitHub verisi okunamadı ({path}): {exc}")
+    return fallback, None, False
+
+
+def github_write_bytes(path, data, message, current_sha=None):
+    token = github_token()
+    if not token:
+        return False, None
+    url = f"https://api.github.com/repos/huseyinbicakci/dailyscope/contents/{path}"
+    body = {
+        "message": message,
+        "content": base64.b64encode(data).decode("ascii"),
+        "branch": "main"
+    }
+    if current_sha:
+        body["sha"] = current_sha
+    request = urllib.request.Request(url, data=json.dumps(body).encode("utf-8"),
+        method="PUT", headers=github_api_headers())
+    try:
+        with urllib.request.urlopen(request, timeout=25) as response:
+            result = json.loads(response.read().decode("utf-8"))
+        return True, result.get("content", {}).get("sha")
+    except urllib.error.HTTPError as exc:
+        detail = exc.read().decode("utf-8", errors="replace")[:300]
+        st.error(f"GitHub kayıt hatası: HTTP {exc.code} · {detail}")
+    except Exception as exc:
+        st.error(f"GitHub kayıt hatası: {exc}")
+    return False, None
+
+
+def save_manual_drafts(items, current_sha=None):
+    raw = json.dumps(items, ensure_ascii=False, indent=2).encode("utf-8")
+    return github_write_bytes("virtual_office/data/manual_drafts.json", raw,
+        "Save manually verified Daily Scope drafts", current_sha)
 
 
 def load_approvals():
@@ -230,7 +294,9 @@ controller = read_json(FILES["controller"], {"status": "waiting", "tasks": []})
 design_data = read_json(FILES["design"], {"designs": []})
 content_data = read_json(FILES["content"], {"drafts": []})
 approvals, approvals_sha, approvals_remote = load_approvals()
-drafts = content_data.get("drafts", [])
+manual_drafts, manual_drafts_sha, manual_drafts_remote = github_read_json(
+    "virtual_office/data/manual_drafts.json", [])
+drafts = content_data.get("drafts", []) + manual_drafts
 tasks = controller.get("tasks", [])
 verified = [x for x in tasks if x.get("status") == "verified"]
 pending = [x for x in drafts if next((a.get("status") for a in approvals if a.get("id") == x.get("id")), "pending") == "pending"]
@@ -381,6 +447,41 @@ with tabs[3]:
                 st.image(buf.getvalue(),caption="1080 × 1350 paylaşım taslağı")
                 st.download_button("PNG görselini indir",buf.getvalue(),file_name=f"daily_scope_{i+1}.png",mime="image/png",key=f"manual_png_{i}")
                 st.download_button("Caption TXT indir",caption.encode("utf-8"),file_name=f"daily_scope_{i+1}_caption.txt",mime="text/plain",key=f"manual_txt_{i}")
+                if st.button("Onay merkezine gönder", key=f"submit_manual_{i}", type="primary"):
+                    if not github_token():
+                        st.error("Önce Streamlit Secrets içinde GITHUB_TOKEN tanımlanmalı.")
+                    else:
+                        draft_id = f"DS-MANUAL-{int(time.time())}-{i+1}"
+                        image_name = f"{draft_id.lower()}.png"
+                        image_rel = f"generated_posts/{image_name}"
+                        image_bytes = buf.getvalue()
+                        image_path = DATA / image_rel
+                        image_path.parent.mkdir(parents=True, exist_ok=True)
+                        image_path.write_bytes(image_bytes)
+                        image_ok, _ = github_write_bytes(
+                            f"virtual_office/data/{image_rel}", image_bytes,
+                            f"Add manual Daily Scope image {draft_id}"
+                        )
+                        if image_ok:
+                            new_draft = {
+                                "id": draft_id,
+                                "title": row["product_name"],
+                                "caption": caption,
+                                "product_url": row["product_url"],
+                                "image_file_png": image_rel,
+                                "image_status": "design_ready",
+                                "approval_status": "pending_human_approval",
+                                "note": "Kullanıcı tarafından manuel doğrulandı. Yayından önce fiyat ve stok yeniden kontrol edilmeli."
+                            }
+                            updated = [x for x in manual_drafts if x.get("id") != draft_id] + [new_draft]
+                            saved, new_sha = save_manual_drafts(updated, manual_drafts_sha)
+                            if saved:
+                                st.success("Taslak kalıcı olarak kaydedildi ve Onay Merkezi'ne eklendi.")
+                                st.rerun()
+                            else:
+                                st.error("Görsel GitHub'a kaydedildi ancak taslak listesi kaydedilemedi. Tekrar dene.")
+                        else:
+                            st.error("Görsel GitHub'a kaydedilemedi; taslak onay kuyruğuna eklenmedi.")
             if valid:
                 st.info("Manuel CSV yüklemeleri mevcut Streamlit oturumunda işlenir; kalıcı ürün arşivi olarak kaydedilmez.")
         except Exception as exc:
@@ -425,6 +526,7 @@ with tabs[6]:
     st.subheader("Onay Merkezi · İçerik inceleme ve karar")
     st.write("Yayınlanmaya hazır taslakları burada görseli, açıklaması ve ürün bağlantısıyla inceleyip onaylayabilir veya reddedebilirsin.")
     st.warning("Onay, Instagram'da yayınlama anlamına gelmez. Bu ekran yalnızca taslağı onaylar veya reddeder.")
+    st.caption("Manuel CSV ürünleri ve otomatik doğrulanmış ürün taslakları bu kuyruğa birlikte gelir.")
     status_filter = st.selectbox("Gösterilecekler", ["Tümü", "Onay bekleyenler", "Onaylananlar", "Reddedilenler"], key="approval_filter")
     if drafts:
         for draft in drafts:
@@ -460,6 +562,15 @@ with tabs[6]:
                             st.warning("Red kararı yalnızca uygulama dosyasına kaydedildi. Kalıcı kayıt için GITHUB_TOKEN secret ekle.")
                         st.rerun()
                 else:
+                    if current == "approved":
+                        st.success("Bu taslak onaylandı. Görsel ve açıklama hazır; Instagram'a manuel yükleme için aşağıdaki bağlantıyı kullan.")
+                        st.link_button("Instagram'ı aç · Paylaşımı manuel yap", "https://www.instagram.com/")
+                        image_for_share = DATA / draft.get("image_file_png", "")
+                        if image_for_share.exists():
+                            st.download_button("Onaylı PNG'yi indir", image_for_share.read_bytes(),
+                                file_name=f"{did}.png", mime="image/png", key=f"approved_png_{did}")
+                        st.download_button("Onaylı açıklamayı indir", draft.get("caption", "").encode("utf-8"),
+                            file_name=f"{did}_caption.txt", mime="text/plain", key=f"approved_caption_{did}")
                     if st.button("Durumu sıfırla",key=f"reset_{did}"):
                         approvals=[a for a in approvals if a.get("id")!=did]
                         approvals_remote, approvals_sha = save_approvals(approvals, approvals_sha)
