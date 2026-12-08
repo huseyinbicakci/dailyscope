@@ -72,8 +72,10 @@ def is_relevant(item):
     product_match = any(term in low for term in PRODUCT_TERMS)
     if not product_match:
         return False
-    # A product word alone is not enough. Require an explicit shopping,
-    # price, purchase-guide or review signal for both news and trend headlines.
+    # Google Trends terms are already user-entered search phrases.
+    # A concrete product term is sufficient there; editorial news still needs a commercial signal.
+    if item.get("signal_type") == "trending_search":
+        return True
     return any(term in low for term in COMMERCIAL_SIGNALS)
 
 def main():
@@ -117,7 +119,7 @@ def main():
         "candidate_count": len(candidates),
         "retailer_count": len(RETAILERS),
         "candidates": candidates,
-        "limitations": "Bu ajan mağaza arama sayfalarına bağlantı üretir; fiyat, stok, satıcı veya ürün varyantını otomatik doğrulamaz."
+        "limitations": "Trend aramaları ve haberler yalnızca keşif sinyalidir. Mağaza arama bağlantısı fiyat, stok, satıcı veya ürün varyantı kanıtı değildir; doğrulama Controller aşamasında ayrıca yapılır."
     }
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
