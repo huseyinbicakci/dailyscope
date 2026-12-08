@@ -467,6 +467,8 @@ with tabs[6]:
                 st.caption(f"Durum: { {'pending':'Onay bekliyor','approved':'Onaylandı','rejected':'Reddedildi'}.get(current,current) } · {did}")
                 if draft.get("image_base64"):
                     st.image(base64.b64decode(draft["image_base64"]), caption="İncelenecek paylaşım görseli", width=420)
+                elif draft.get("image_svg"):
+                    st.markdown(draft["image_svg"], unsafe_allow_html=True)
                 else:
                     preview_path = DATA / draft.get("image_file_png", "")
                     if preview_path.is_file():
