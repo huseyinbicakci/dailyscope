@@ -113,25 +113,25 @@ def main():
         })
         if len(candidates) >= 20:
             break
-    # Product-first fallback: this is only a discovery seed; Controller must verify
-    # exact product URL, SKU, price and stock before Designer can create a post.
-    if len(candidates) < 4:
-        seed = {
-            "query": "Şampuan 400 ml",
-            "categories": ["personal_care"],
-            "retailer_searches": [{"retailer": "Watsons", "url": "https://www.watsons.com.tr/sac-bakim/sampuanlar/sampuan/c/1062"}]
-        }
-        if seed["query"].casefold() not in seen:
-            candidates.append({
-                "query": seed["query"], "search_query": seed["query"],
-                "categories": seed["categories"],
-                "discovery_source": "First-party retailer category seed",
-                "discovery_url": seed["retailer_searches"][0]["url"],
-                "signal_type": "product_category_seed", "buying_intent_hint": True,
-                "retailer_searches": seed["retailer_searches"],
-                "verification_status": "Fiyat ve stok henüz doğrulanmadı",
-                "next_step": "Ürün sayfası, SKU, satıcı, fiyat ve stok bilgilerini doğrula."
-            })
+    # Always put a concrete first-party product category first. News headlines
+    # remain secondary leads and can never crowd out the product-first test.
+    seed = {
+        "query": "Şampuan 400 ml",
+        "categories": ["personal_care"],
+        "retailer_searches": [{"retailer": "Watsons", "url": "https://www.watsons.com.tr/sac-bakim/sampuanlar/sampuan/c/1062"}]
+    }
+    candidates = [c for c in candidates if c.get("signal_type") == "trending_search"]
+    candidates.insert(0, {
+        "query": seed["query"], "search_query": seed["query"],
+        "categories": seed["categories"],
+        "discovery_source": "Watsons public product category",
+        "discovery_url": seed["retailer_searches"][0]["url"],
+        "signal_type": "product_category_seed", "buying_intent_hint": True,
+        "retailer_searches": seed["retailer_searches"],
+        "verification_status": "Fiyat ve stok henüz doğrulanmadı",
+        "next_step": "Ürün sayfası, SKU, satıcı, fiyat ve stok bilgilerini doğrula."
+    })
+    candidates = candidates[:20]
     payload = {
         "status": "ok" if radar.get("status") == "ok" else "waiting_for_radar",
         "checked_at_utc": datetime.now(timezone.utc).isoformat(),
