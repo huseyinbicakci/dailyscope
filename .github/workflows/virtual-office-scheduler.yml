@@ -27,13 +27,15 @@ jobs:
         with:
           python-version: "3.12"
       - name: Check Python syntax
-        run: python -m py_compile virtual_office/app.py virtual_office/scripts/radar.py virtual_office/scripts/search.py virtual_office/scripts/controller.py virtual_office/scripts/content.py virtual_office/scripts/reporting.py
+        run: python -m py_compile virtual_office/app.py virtual_office/scripts/radar.py virtual_office/scripts/search.py virtual_office/scripts/controller.py virtual_office/scripts/content.py virtual_office/scripts/reporting.py virtual_office/scripts/designer.py
       - name: Run Social Media Radar
         run: python virtual_office/scripts/radar.py
       - name: Run Search agent
         run: python virtual_office/scripts/search.py
       - name: Run Controller queue
         run: python virtual_office/scripts/controller.py
+      - name: Run Designer
+        run: python virtual_office/scripts/designer.py
       - name: Run content draft manager
         run: python virtual_office/scripts/content.py
       - name: Generate report
@@ -42,7 +44,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add virtual_office/data/radar_results.json virtual_office/data/search_results.json virtual_office/data/controller_results.json virtual_office/data/content_drafts.json virtual_office/data/daily_scope_report.csv
+          git add virtual_office/data/radar_results.json virtual_office/data/search_results.json virtual_office/data/controller_results.json virtual_office/data/design_results.json virtual_office/data/content_drafts.json virtual_office/data/daily_scope_report.csv virtual_office/data/generated_posts/
           if ! git diff --cached --quiet; then
             git commit -m "Update Daily Scope research results"
             git fetch origin main
