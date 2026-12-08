@@ -5,7 +5,7 @@ Türkiye odaklı ürün keşfi, doğrulama ve Instagram içerik hazırlığı i�
 ## Panel
 - Canlı adres: https://dailyscope.streamlit.app/
 - Streamlit ana dosyası: `virtual_office/app.py`
-- Her ajan için ayrı menü: Ofis, Radar, Search, Controller, Designer, Content, Manager, Reporting.
+- Her ajan için ayrı menü: Ofis, Radar, Search, Controller, Designer, Content, Onay Merkezi, Reporting.
 - 3D açık ofis: sürükleyerek döndürme, tekerlekle yakınlaştırma ve masa seçimi.
 - Streamlit Community Cloud ayarında ana dosya `virtual_office/app.py` olmalıdır.
 
@@ -18,20 +18,16 @@ Türkiye odaklı ürün keşfi, doğrulama ve Instagram içerik hazırlığı i�
 6. Manager: taslakları onaylama/reddetme ekranı sağlar.
 7. Reporting: CSV operasyon raporu üretir.
 
-## Manuel doğrulama
-Controller menüsünden CSV şablonunu indir, ürün sayfasında kontrol ettiğin alanları doldur ve tekrar yükle. Ürün fotoğrafını da ekleyerek 4:5 PNG oluşturabilirsin. Bu manuel dosyalar Streamlit oturumu içinde işlenir; kalıcı ürün arşivi değildir.
-
 ## Zamanlama
-GitHub Actions iş akışı `.github/workflows/virtual-office-scheduler.yml` 6 saatte bir çalışır; ayrıca kod değişikliklerinde ve manuel tetiklemede çalışabilir.
+GitHub Actions iş akışı `.github/workflows/virtual-office-scheduler.yml` saatte bir çalışır; ayrıca kod değişikliklerinde ve manuel tetiklemede çalışabilir.
 
 ## Sınırlar ve açık işler
 - Trendyol robots.txt, Hepsiburada 403 ve Amazon Türkiye 503 gibi erişim engelleri aşılmaz. Otomatik doğrulama bu nedenle sıfır ürün döndürebilir.
 - Mağaza arama bağlantısı fiyat veya stok kanıtı değildir.
-- Ürün fotoğrafı mağazalardan otomatik çekilmez; manuel yükleme gerekir.
+- Ürün fotoğrafı yalnızca herkese açık yapılandırılmış ürün verisinde görsel URL'si bulunursa alınır; aksi durumda görsel alanı yer tutucu kalır.
 - Manager onayları, Streamlit Community Cloud Secrets içine `GITHUB_TOKEN` eklendiğinde GitHub deposundaki `virtual_office/data/approvals.json` dosyasına kalıcı yazılır. Token için yalnızca bu depoda Contents: Read and write izni ver. Secret tanımlı değilse yerel dosyaya geçici kayıt yapılır.
 - Kalıcı onay için Streamlit Community Cloud → App settings → Secrets alanına `GITHUB_TOKEN = "github_pat_..."` ekle. Token'ı sohbetten paylaşma ve herkese açık dosyaya koyma.
-- Manuel CSV/fotoğraf yüklemeleri hâlâ oturum kapsamındadır; kalıcı ürün arşivi henüz yapılandırılmamıştır.
-- Instagram otomatik paylaşımı kapalıdır. Onay, Instagram'da yayınlama anlamına gelmez.
+- Instagram otomatik paylaşımı kapalıdır. Onay, Instagram'da yayınlama anlamına gelmez; yayın entegrasyonu ayrıca yetkilendirilmelidir.
 - 3D ofis etkileşimli görsel arayüzdür; ajanların gerçek çalışma durumu ilgili menü sekmelerinde gösterilir.
 - Canlı Streamlit dağıtımının tarayıcı testi ayrıca yapılmalıdır.
 
