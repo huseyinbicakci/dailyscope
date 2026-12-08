@@ -1,6 +1,6 @@
 {
   "status": "ok",
-  "checked_at_utc": "2026-12-08T04:15:33.921243+00:00",
+  "checked_at_utc": "2026-12-08T04:18:08.014532+00:00",
   "task_count": 4,
   "fetch_count": 8,
   "verified_count": 0,
@@ -62,116 +62,6 @@
     },
     {
       "id": "DS-002",
-      "query": "Leke Serumlarının Öne Çıkan İçeriği: Alpha Arbutin",
-      "category": "beauty",
-      "discovery_source": "Google News RSS",
-      "discovery_url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNbkVYQVZMQk5SNEZNeTZ2N1VudTVCMHd0dHlYV2VKTGFnbWxQWGN6S0I0UFd5VmdZbmlnYmxmQ0lYQXhDVTl6RS1GUnZvN0JvZFNGVUVsdmVOQThreHUyaGpzMU0telFuUUREWVhwX2IxQjJEUGJZdmdmZVpXekRwczlDZ296aUI2ZnVaS2lNTGJyLXllVkNPSG5B0gGfAUFVX3lxTE1FbXNfa2YwSmRFakFWMjF3ZEY5QkpiQWNJMnI0eWhMcDlucEZ3S1FfTVdMRHVmNUVWaXFqbk13eWY1cVJGNDhydXJtck1iXy1pLVhNZlpuRm05SkZmc1JQeU1fNTFfUTBQQWduSUhhNlB4N3RhMXNZTTNvcE5NUVIzSGdBUWVyZExqT0FSRy1mQTBjMGh6VzRmaWZUNnNFTQ?oc=5",
-      "retailer_searches": [
-        {
-          "retailer": "Trendyol",
-          "url": "https://www.trendyol.com/sr?q=Leke+Serumlar%C4%B1n%C4%B1n+%C3%96ne+%C3%87%C4%B1kan+%C4%B0%C3%A7eri%C4%9Fi%3A+Alpha+Arbutin+cilt+bak%C4%B1m%C4%B1+kozmetik"
-        },
-        {
-          "retailer": "Hepsiburada",
-          "url": "https://www.hepsiburada.com/ara?q=Leke+Serumlar%C4%B1n%C4%B1n+%C3%96ne+%C3%87%C4%B1kan+%C4%B0%C3%A7eri%C4%9Fi%3A+Alpha+Arbutin+cilt+bak%C4%B1m%C4%B1+kozmetik"
-        },
-        {
-          "retailer": "Amazon Türkiye",
-          "url": "https://www.amazon.com.tr/s?k=Leke+Serumlar%C4%B1n%C4%B1n+%C3%96ne+%C3%87%C4%B1kan+%C4%B0%C3%A7eri%C4%9Fi%3A+Alpha+Arbutin+cilt+bak%C4%B1m%C4%B1+kozmetik"
-        },
-        {
-          "retailer": "n11",
-          "url": "https://www.n11.com/arama?q=Leke+Serumlar%C4%B1n%C4%B1n+%C3%96ne+%C3%87%C4%B1kan+%C4%B0%C3%A7eri%C4%9Fi%3A+Alpha+Arbutin+cilt+bak%C4%B1m%C4%B1+kozmetik"
-        },
-        {
-          "retailer": "Boyner",
-          "url": "https://www.boyner.com.tr/search?q=Leke+Serumlar%C4%B1n%C4%B1n+%C3%96ne+%C3%87%C4%B1kan+%C4%B0%C3%A7eri%C4%9Fi%3A+Alpha+Arbutin+cilt+bak%C4%B1m%C4%B1+kozmetik"
-        }
-      ],
-      "automated_checks": [
-        {
-          "retailer": "Trendyol",
-          "search_url": "https://www.trendyol.com/sr?q=Leke+Serumlar%C4%B1n%C4%B1n+%C3%96ne+%C3%87%C4%B1kan+%C4%B0%C3%A7eri%C4%9Fi%3A+Alpha+Arbutin+cilt+bak%C4%B1m%C4%B1+kozmetik",
-          "fetch_status": "http_403",
-          "products_found": 0
-        },
-        {
-          "retailer": "Hepsiburada",
-          "search_url": "https://www.hepsiburada.com/ara?q=Leke+Serumlar%C4%B1n%C4%B1n+%C3%96ne+%C3%87%C4%B1kan+%C4%B0%C3%A7eri%C4%9Fi%3A+Alpha+Arbutin+cilt+bak%C4%B1m%C4%B1+kozmetik",
-          "fetch_status": "http_403",
-          "products_found": 0
-        }
-      ],
-      "verification": {
-        "product_url": "",
-        "product_name": "",
-        "variant": "",
-        "seller": "",
-        "price_try": null,
-        "availability": "not_verified",
-        "checked_at_utc": "",
-        "evidence_note": "Yeterli yapılandırılmış ürün verisi bulunamadı."
-      },
-      "status": "needs_manual_verification",
-      "rule": "Yalnızca ürün detay verisinde ürün, varyant, satıcı, TRY fiyatı ve stokta bilgisi birlikte varsa doğrulanır."
-    },
-    {
-      "id": "DS-003",
-      "query": "Silivrili kadınlar Çanta’da Sıra Gecesinde buluştu",
-      "category": "fashion",
-      "discovery_source": "Google News RSS",
-      "discovery_url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQSnFzcWNNdy12bXhta0FJT3FVZFI1c2VZODNEVGZTUzRHS3NkYTV4X3RmT2s5YTZ3SWdYMl95RmdxOWZZa0JYUk05dlZpVEdFQTRRU3FYUU5IVkw5T3JLWDVFNWotOG5SeHkzWHVpeVVCSkNRa2wxVURUY1pMb0JCejg1N3NoMVEteWdKSWFJUi1DWUcxRjZzYUpR?oc=5",
-      "retailer_searches": [
-        {
-          "retailer": "Trendyol",
-          "url": "https://www.trendyol.com/sr?q=Silivrili+kad%C4%B1nlar+%C3%87anta%E2%80%99da+S%C4%B1ra+Gecesinde+bulu%C5%9Ftu+moda+aksesuar"
-        },
-        {
-          "retailer": "Hepsiburada",
-          "url": "https://www.hepsiburada.com/ara?q=Silivrili+kad%C4%B1nlar+%C3%87anta%E2%80%99da+S%C4%B1ra+Gecesinde+bulu%C5%9Ftu+moda+aksesuar"
-        },
-        {
-          "retailer": "Amazon Türkiye",
-          "url": "https://www.amazon.com.tr/s?k=Silivrili+kad%C4%B1nlar+%C3%87anta%E2%80%99da+S%C4%B1ra+Gecesinde+bulu%C5%9Ftu+moda+aksesuar"
-        },
-        {
-          "retailer": "n11",
-          "url": "https://www.n11.com/arama?q=Silivrili+kad%C4%B1nlar+%C3%87anta%E2%80%99da+S%C4%B1ra+Gecesinde+bulu%C5%9Ftu+moda+aksesuar"
-        },
-        {
-          "retailer": "Boyner",
-          "url": "https://www.boyner.com.tr/search?q=Silivrili+kad%C4%B1nlar+%C3%87anta%E2%80%99da+S%C4%B1ra+Gecesinde+bulu%C5%9Ftu+moda+aksesuar"
-        }
-      ],
-      "automated_checks": [
-        {
-          "retailer": "Trendyol",
-          "search_url": "https://www.trendyol.com/sr?q=Silivrili+kad%C4%B1nlar+%C3%87anta%E2%80%99da+S%C4%B1ra+Gecesinde+bulu%C5%9Ftu+moda+aksesuar",
-          "fetch_status": "http_403",
-          "products_found": 0
-        },
-        {
-          "retailer": "Hepsiburada",
-          "search_url": "https://www.hepsiburada.com/ara?q=Silivrili+kad%C4%B1nlar+%C3%87anta%E2%80%99da+S%C4%B1ra+Gecesinde+bulu%C5%9Ftu+moda+aksesuar",
-          "fetch_status": "http_403",
-          "products_found": 0
-        }
-      ],
-      "verification": {
-        "product_url": "",
-        "product_name": "",
-        "variant": "",
-        "seller": "",
-        "price_try": null,
-        "availability": "not_verified",
-        "checked_at_utc": "",
-        "evidence_note": "Yeterli yapılandırılmış ürün verisi bulunamadı."
-      },
-      "status": "needs_manual_verification",
-      "rule": "Yalnızca ürün detay verisinde ürün, varyant, satıcı, TRY fiyatı ve stokta bilgisi birlikte varsa doğrulanır."
-    },
-    {
-      "id": "DS-004",
       "query": "2027 yılbaşı elbise modelleri! Mini, midi ve uzun elbiselerde öne çıkan trendler",
       "category": "fashion",
       "discovery_source": "Google News RSS",
@@ -208,6 +98,116 @@
         {
           "retailer": "Hepsiburada",
           "search_url": "https://www.hepsiburada.com/ara?q=2027+y%C4%B1lba%C5%9F%C4%B1+elbise+modelleri%21+Mini%2C+midi+ve+uzun+elbiselerde+%C3%B6ne+%C3%A7%C4%B1kan+trendler+moda+aksesuar",
+          "fetch_status": "http_403",
+          "products_found": 0
+        }
+      ],
+      "verification": {
+        "product_url": "",
+        "product_name": "",
+        "variant": "",
+        "seller": "",
+        "price_try": null,
+        "availability": "not_verified",
+        "checked_at_utc": "",
+        "evidence_note": "Yeterli yapılandırılmış ürün verisi bulunamadı."
+      },
+      "status": "needs_manual_verification",
+      "rule": "Yalnızca ürün detay verisinde ürün, varyant, satıcı, TRY fiyatı ve stokta bilgisi birlikte varsa doğrulanır."
+    },
+    {
+      "id": "DS-003",
+      "query": "Telefon alacaklar dikkat! Fiyatlara zam kapıda: Ucuz modeller piyasadan silinebilir!",
+      "category": "tech",
+      "discovery_source": "Google News RSS",
+      "discovery_url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOODgxaGRRV1JNREpHRV9SMzQ5UDhOQzNHRzNvcG9kakZyZGtsYUh1OFN3TXJGeFhBR0VNT0QyZWZyWERsNms3dmlIaEc5ZkJCaHB5VjBxd1hnR0V4N3Y5NldKYWRmU0xPTGY4X3RkOHpqNnhoclBWQ1o1WUdDdGlHZzFoN2FEcjd6YXBHZTJyREx1d3BwVGc2NmxlZkNHcmd0NWxqaGM3MU93Y2lueldMYnZoY05jcFAzMGt0dw?oc=5",
+      "retailer_searches": [
+        {
+          "retailer": "Trendyol",
+          "url": "https://www.trendyol.com/sr?q=Telefon+alacaklar+dikkat%21+Fiyatlara+zam+kap%C4%B1da%3A+Ucuz+modeller+piyasadan+silinebilir%21+teknoloji+aksesuar"
+        },
+        {
+          "retailer": "Hepsiburada",
+          "url": "https://www.hepsiburada.com/ara?q=Telefon+alacaklar+dikkat%21+Fiyatlara+zam+kap%C4%B1da%3A+Ucuz+modeller+piyasadan+silinebilir%21+teknoloji+aksesuar"
+        },
+        {
+          "retailer": "Amazon Türkiye",
+          "url": "https://www.amazon.com.tr/s?k=Telefon+alacaklar+dikkat%21+Fiyatlara+zam+kap%C4%B1da%3A+Ucuz+modeller+piyasadan+silinebilir%21+teknoloji+aksesuar"
+        },
+        {
+          "retailer": "n11",
+          "url": "https://www.n11.com/arama?q=Telefon+alacaklar+dikkat%21+Fiyatlara+zam+kap%C4%B1da%3A+Ucuz+modeller+piyasadan+silinebilir%21+teknoloji+aksesuar"
+        },
+        {
+          "retailer": "Boyner",
+          "url": "https://www.boyner.com.tr/search?q=Telefon+alacaklar+dikkat%21+Fiyatlara+zam+kap%C4%B1da%3A+Ucuz+modeller+piyasadan+silinebilir%21+teknoloji+aksesuar"
+        }
+      ],
+      "automated_checks": [
+        {
+          "retailer": "Trendyol",
+          "search_url": "https://www.trendyol.com/sr?q=Telefon+alacaklar+dikkat%21+Fiyatlara+zam+kap%C4%B1da%3A+Ucuz+modeller+piyasadan+silinebilir%21+teknoloji+aksesuar",
+          "fetch_status": "http_403",
+          "products_found": 0
+        },
+        {
+          "retailer": "Hepsiburada",
+          "search_url": "https://www.hepsiburada.com/ara?q=Telefon+alacaklar+dikkat%21+Fiyatlara+zam+kap%C4%B1da%3A+Ucuz+modeller+piyasadan+silinebilir%21+teknoloji+aksesuar",
+          "fetch_status": "http_403",
+          "products_found": 0
+        }
+      ],
+      "verification": {
+        "product_url": "",
+        "product_name": "",
+        "variant": "",
+        "seller": "",
+        "price_try": null,
+        "availability": "not_verified",
+        "checked_at_utc": "",
+        "evidence_note": "Yeterli yapılandırılmış ürün verisi bulunamadı."
+      },
+      "status": "needs_manual_verification",
+      "rule": "Yalnızca ürün detay verisinde ürün, varyant, satıcı, TRY fiyatı ve stokta bilgisi birlikte varsa doğrulanır."
+    },
+    {
+      "id": "DS-004",
+      "query": "Telefonunuz listede mi? Samsung bu 7 modeli 2033 yılına kadar güncel tutacak",
+      "category": "tech",
+      "discovery_source": "Google News RSS",
+      "discovery_url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPbUlOd3FmaVlHSDN1anRSZUNiXzBENTJTU0dzOEY2eC1BMDZBWVg4U1FQZ3YtX3FBa29xeTlRbzVHVTV0bG51RTdfX3NkZWxhOFk1di14cjVRbFUyNmNLLUc5RFljSHdDdllicnBpdkljSm96OUgzMkUtM3VyM2huTE9XX3RqVGo1Vk9KWW5EbmRaSlVfdndRZGQ0TW9IU2l5Z3BoZm54T1JRYkc3bUl3dUdzc0JFZ0pTaDJZ?oc=5",
+      "retailer_searches": [
+        {
+          "retailer": "Trendyol",
+          "url": "https://www.trendyol.com/sr?q=Telefonunuz+listede+mi%3F+Samsung+bu+7+modeli+2033+y%C4%B1l%C4%B1na+kadar+g%C3%BCncel+tutacak+teknoloji+aksesuar"
+        },
+        {
+          "retailer": "Hepsiburada",
+          "url": "https://www.hepsiburada.com/ara?q=Telefonunuz+listede+mi%3F+Samsung+bu+7+modeli+2033+y%C4%B1l%C4%B1na+kadar+g%C3%BCncel+tutacak+teknoloji+aksesuar"
+        },
+        {
+          "retailer": "Amazon Türkiye",
+          "url": "https://www.amazon.com.tr/s?k=Telefonunuz+listede+mi%3F+Samsung+bu+7+modeli+2033+y%C4%B1l%C4%B1na+kadar+g%C3%BCncel+tutacak+teknoloji+aksesuar"
+        },
+        {
+          "retailer": "n11",
+          "url": "https://www.n11.com/arama?q=Telefonunuz+listede+mi%3F+Samsung+bu+7+modeli+2033+y%C4%B1l%C4%B1na+kadar+g%C3%BCncel+tutacak+teknoloji+aksesuar"
+        },
+        {
+          "retailer": "Boyner",
+          "url": "https://www.boyner.com.tr/search?q=Telefonunuz+listede+mi%3F+Samsung+bu+7+modeli+2033+y%C4%B1l%C4%B1na+kadar+g%C3%BCncel+tutacak+teknoloji+aksesuar"
+        }
+      ],
+      "automated_checks": [
+        {
+          "retailer": "Trendyol",
+          "search_url": "https://www.trendyol.com/sr?q=Telefonunuz+listede+mi%3F+Samsung+bu+7+modeli+2033+y%C4%B1l%C4%B1na+kadar+g%C3%BCncel+tutacak+teknoloji+aksesuar",
+          "fetch_status": "http_403",
+          "products_found": 0
+        },
+        {
+          "retailer": "Hepsiburada",
+          "search_url": "https://www.hepsiburada.com/ara?q=Telefonunuz+listede+mi%3F+Samsung+bu+7+modeli+2033+y%C4%B1l%C4%B1na+kadar+g%C3%BCncel+tutacak+teknoloji+aksesuar",
           "fetch_status": "http_403",
           "products_found": 0
         }
