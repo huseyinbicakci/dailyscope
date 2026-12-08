@@ -94,7 +94,7 @@ def walk(obj):
 
 def jsonld_objects(html):
     found = []
-    pattern = r"""<script[^>]+type=["\\']application/ld\\+json["\\'][^>]*>(.*?)</script>"""
+    pattern = r"""<script[^>]+type=["\\']application/ld\+json["\\'][^>]*>(.*?)</script>"""
     for raw in re.findall(pattern, html, flags=re.I | re.S):
         try:
             found.append(json.loads(raw.strip()))
