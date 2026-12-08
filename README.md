@@ -1,26 +1,44 @@
 # Daily Scope — Virtual Office
 
-Daily Scope'un güncel uygulaması Streamlit tabanlı sanal ofistir.
+Daily Scope, ürün keşfi ve Instagram paylaşım hazırlığı için Streamlit tabanlı bir araştırma panelidir.
 
 ## Uygulama
 - Streamlit ana dosyası: `virtual_office/app.py`
 - Bağımlılıklar: `virtual_office/requirements.txt`
 - Ajan yapılandırması: `virtual_office/data/agents.json`
-- Onay kuyruğu: `virtual_office/data/approvals.json`
+- Dashboard: https://dailyscope.streamlit.app/
 
-## Araştırma ajanları
-- `virtual_office/scripts/radar.py`: trend ve haber kaynaklarından ürün fırsatı sinyalleri toplar.
-- `virtual_office/scripts/search.py`: adayları filtreler ve mağaza arama bağlantıları üretir.
-- Zamanlanmış iş akışı: `.github/workflows/virtual-office-scheduler.yml`
+Streamlit Community Cloud ayarında ana dosya olarak `virtual_office/app.py` seçilmelidir.
 
-## Çalıştırma
-Streamlit Community Cloud üzerinde ana dosya olarak `virtual_office/app.py` seçilmelidir.
+## Araştırma akışı
+1. **Radar** — Google Trends Türkiye ve Google News RSS kaynaklarından keşif sinyalleri toplar. Bu sinyaller satış hacmi veya gerçek talep verisi değildir.
+2. **Search** — ürünle ilgili ve alışveriş niyeti taşıyan sinyalleri filtreler; Trendyol, Hepsiburada, Amazon Türkiye, n11 ve Boyner arama bağlantıları üretir.
+3. **Controller** — en fazla 4 adayı, aday başına en fazla 2 mağazada herkese açık HTML/JSON-LD üzerinden kontrol eder. Ürün adı, varyant, satıcı, TRY fiyatı ve stok bilgisi birlikte bulunmadıkça ürünü doğrulanmış saymaz.
+4. **Designer** — yalnızca doğrulanmış ürünler için 1080×1350 SVG taslağı üretir.
+5. **Content** — yalnızca doğrulanmış ve stokta görünen ürünler için caption/hashtag taslağı üretir.
+6. **Reporting** — kaynak, aday, kontrol ve taslak sayılarını CSV raporuna yazar.
 
-Yerel çalıştırma:
+## Zamanlama ve çalıştırma
+- GitHub Actions iş akışı: `.github/workflows/virtual-office-scheduler.yml`
+- Otomatik çalışma: 6 saatte bir.
+- Manuel çalışma: GitHub Actions > **Daily Scope Virtual Office** > **Run workflow**.
+- İş akışının kendi veri commit'leri yeni bir çalışmayı tetiklemez; yalnızca zamanlama veya manuel tetikleme çalıştırır.
+
+## Dashboard kullanımı
+- Keşif sinyallerini ve mağaza arama bağlantılarını incele.
+- Controller bölümünde otomatik kontrolün neden doğrulama yapamadığını gör.
+- Manuel doğrulama CSV şablonunu indirip kendi kontrol ettiğin ürün bilgilerini doldurabilirsin. Yüklenen CSV yalnızca o Streamlit oturumunda önizlenir; kalıcı olarak kaydedilmez ve otomatik doğrulama statüsüne dönüştürülmez.
+- Hazırlanan SVG görselleri ve caption metinlerini dashboard üzerinden indirebilirsin.
+
+## Güvenlik ve sınırlar
+- Mağazaların 403/503 erişim engelleri aşılmaz; CAPTCHA, oturum açma veya anti-bot koruması atlatılmaz.
+- Arama sayfası bağlantısı ürünün fiyatını veya stokta olduğunu kanıtlamaz.
+- Otomatik doğrulama yalnızca herkese açık yapılandırılmış ürün verisi tüm zorunlu alanları sağladığında başarılı sayılır.
+- Instagram'a otomatik yayınlama kapalıdır. Sistem kullanıcı onayı olmadan paylaşım yapmaz.
+- Şu anki doğrulama denemelerinde bazı mağazalar erişimi engellediği için doğrulanmış ürün/taslak sayısı sıfır olabilir. Bu, fiyat veya stok uydurulmasını önleyen bilinçli bir güvenlik kuralıdır.
+
+## Yerel çalıştırma
 ```bash
 pip install -r virtual_office/requirements.txt
 streamlit run virtual_office/app.py
 ```
-
-## Mevcut sınırlar
-Araştırma ajanları ürün fırsatı keşfi ve mağaza arama bağlantıları üretir. Ürün fiyatı, satıcı ve stok bilgisi henüz otomatik doğrulanmaz. Instagram'da yayınlama etkin değildir; hiçbir içerik kullanıcı onayı olmadan yayımlanmaz.
