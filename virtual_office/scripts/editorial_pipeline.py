@@ -58,23 +58,57 @@ def wrapped(draw, text, x, y, fnt, fill, width, max_lines=3, spacing=8):
     return y
 
 def make_post(p, output):
-    image=Image.new("RGB",SIZE,"#F7E6EC"); draw=ImageDraw.Draw(image)
-    draw.rounded_rectangle((42,42,1038,1308),radius=42,fill="#FFF9FB")
-    draw.text((82,78),"DAILY SCOPE SEÇTİ",font=font(42,True),fill="#71334E")
-    draw.text((84,132),"Yapay Zeka fırsat radarı kullanılmıştır",font=font(22),fill="#86576A")
-    draw.text((82,205),"GÜNÜN ÜRÜN KEŞFİ",font=font(30,True),fill="#B24D76")
-    photo=ImageOps.contain(fetch_image(p["image_url"]),(790,650),method=Image.Resampling.LANCZOS)
-    frame=(145,265,935,905); draw.rounded_rectangle(frame,radius=30,fill="#F2E3E8")
-    px=frame[0]+(frame[2]-frame[0]-photo.width)//2; py=frame[1]+(frame[3]-frame[1]-photo.height)//2
-    image.paste(photo,(px,py))
-    y=wrapped(draw,p["title"],82,950,font(44,True),"#4F2639",900,2,8)
-    draw.text((84,y+8),f'{p["brand"]}  ·  {p["variant"]}',font=font(26),fill="#86576A")
-    draw.rounded_rectangle((82,1110,998,1225),radius=24,fill="#F7E6EC")
-    wrapped(draw,p["description"],108,1132,font(23),"#5D3A4A",860,3,5)
-    draw.text((84,1260),"Fiyat ve stok: mağaza sayfasında kontrol edin.",font=font(18),fill="#86576A")
-    image.save(output,format="PNG",optimize=True)
-    return output
-
+    # Daily Scope premium pink price-comparison template (1080x1350).
+    image=Image.new('RGB',SIZE,'#FCEAF0'); draw=ImageDraw.Draw(image)
+    # soft blush background and editorial canvas
+    for y in range(SIZE[1]):
+        t=y/(SIZE[1]-1); c=(int(255-8*t),int(239-34*t),int(245-25*t)); draw.line((0,y,1080,y),fill=c)
+    draw.rounded_rectangle((34,28,1046,1320),radius=46,fill='#FFF9FB')
+    draw.text((72,58),'Daily Scope',font=font(54,True),fill='#9B164F')
+    draw.text((76,119),'✦ Yapay Zeka fırsat radarı kullanılmıştır',font=font(22),fill='#6C3650')
+    draw.rounded_rectangle((742,42,1000,142),radius=36,fill='#C60058')
+    draw.text((780,66),'Günün',font=font(28,True),fill='white'); draw.text((765,101),'Bakım Fırsatı',font=font(27,True),fill='white')
+    draw.text((72,205),p.get('brand','').replace('Schwarzkopf ',''),font=font(31,True),fill='#142A50')
+    wrapped(draw,p['title'],72,250,font(47,True),'#142A50',430,3,2)
+    draw.rounded_rectangle((72,420,435,475),radius=26,fill='#F5B5D0')
+    draw.text((96,431),'Nemlendirici Bakım',font=font(27,True),fill='#71163D')
+    # product photography in a clean studio frame
+    draw.rounded_rectangle((470,175,1005,795),radius=34,fill='#F8E7ED')
+    photo=ImageOps.contain(fetch_image(p['image_url']),(490,570),method=Image.Resampling.LANCZOS)
+    px=470+(535-photo.width)//2; py=185+(590-photo.height)//2; image.paste(photo,(px,py))
+    draw.rounded_rectangle((800,190,982,270),radius=38,fill='#C60058')
+    draw.text((827,211),p.get('variant',''),font=font(32,True),fill='white')
+    # three concise benefit chips
+    benefits=['Kuru ve nemsiz saçlar için','Hyaluron + deniz yosunu','Yumuşak ve canlı saçlar']
+    for i,label in enumerate(benefits):
+        yy=505+i*78; draw.rounded_rectangle((72,yy,440,yy+62),radius=22,fill='#FFF0F5',outline='#F2C5D5',width=2)
+        draw.ellipse((88,yy+12,126,yy+50),fill='#D91D69'); draw.text((100,yy+16),'✓',font=font(24,True),fill='white')
+        draw.text((142,yy+17),label,font=font(19,True),fill='#442235')
+    # price blocks, populated only from the researched source record
+    prices=p.get('prices',[]); prices=[x for x in prices if isinstance(x.get('price_try'),(int,float))]
+    prices.sort(key=lambda x:x['price_try'])
+    if prices:
+        best=prices[0]; regular=max(prices,key=lambda x:x['price_try'])
+        draw.rounded_rectangle((60,835,535,1190),radius=34,fill='#C9005B')
+        draw.text((105,865),'EN DÜŞÜK FİYAT',font=font(35,True),fill='white')
+        draw.rounded_rectangle((88,920,510,1080),radius=26,fill='#FFF9FB')
+        draw.text((125,944),f"{int(best['price_try'])} TL",font=font(82,True),fill='#B40050')
+        draw.text((125,1092),best.get('store',''),font=font(34,True),fill='white')
+        draw.rounded_rectangle((565,835,1020,1190),radius=34,fill='#FFF9FB',outline='#F1C5D5',width=3)
+        draw.text((610,865),'DİĞER MAĞAZALARDA',font=font(28,True),fill='#4A2035')
+        for i,row in enumerate(prices[1:4]):
+            yy=930+i*75; draw.line((600,yy+57,985,yy+57),fill='#F0D5DF',width=2)
+            draw.text((610,yy),row.get('store',''),font=font(24,True),fill='#4A2035')
+            draw.text((965,yy),f"{int(row['price_try'])} TL",font=font(25,True),fill='#B40050',anchor='ra')
+            if row.get('member_price_try'):
+                draw.text((610,yy+31),f"Kart fiyatı {int(row['member_price_try'])} TL",font=font(17),fill='#86576A')
+        if regular['price_try']>best['price_try']:
+            saving=round((1-best['price_try']/regular['price_try'])*100)
+            draw.rounded_rectangle((70,1210,420,1290),radius=35,fill='#A9004C')
+            draw.text((105,1224),f'%{saving} fiyat avantajı',font=font(27,True),fill='white')
+    checked=p.get('prices',[{}])[0].get('checked_at','') if p.get('prices') else ''
+    draw.text((455,1233),f'Fiyatlar {checked} tarihinde kontrol edilmiştir; değişebilir.',font=font(17),fill='#65364B')
+    image.save(output,format='PNG',optimize=True); return output
 def main():
     source=load(SOURCE,{"products":[]}); designs=load(DESIGNS,{"designs":[]}); drafts=load(DRAFTS,{"drafts":[]})
     design_items=[x for x in designs.get("designs",[]) if not str(x.get("id","")).startswith("DS-GLISS-")]
