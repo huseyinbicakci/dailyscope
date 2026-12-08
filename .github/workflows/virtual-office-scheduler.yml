@@ -55,7 +55,20 @@ jobs:
           git add virtual_office/data/radar_results.json virtual_office/data/search_results.json virtual_office/data/controller_results.json virtual_office/data/design_results.json virtual_office/data/content_drafts.json virtual_office/data/daily_scope_report.csv virtual_office/data/generated_posts/ virtual_office/data/manual_verification_template.csv
           if ! git diff --cached --quiet; then
             git commit -m "Update Daily Scope research results"
-            git fetch origin main
-            git rebase origin/main
-            git push origin HEAD:main
+            # Reconcile overlapping scheduled/manual runs before saving outputs.
+            for attempt in 1 2 3; do
+              git fetch origin main
+              if ! git -c core.editor=true rebase -X theirs origin/main; then
+                git checkout --theirs -- virtual_office/data/radar_results.json virtual_office/data/search_results.json virtual_office/data/controller_results.json virtual_office/data/design_results.json virtual_office/data/content_drafts.json virtual_office/data/daily_scope_report.csv virtual_office/data/manual_verification_template.csv virtual_office/data/generated_posts/ || true
+                git add virtual_office/data/
+                GIT_EDITOR=true git rebase --continue
+              fi
+              if git push origin HEAD:main; then
+                break
+              fi
+              if [ "$attempt" -eq 3 ]; then
+                echo "Could not save generated results after 3 attempts."
+                exit 1
+              fi
+            done
           fi
