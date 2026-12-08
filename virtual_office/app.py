@@ -96,6 +96,42 @@ else:
 st.caption(search_data.get("limitations", "Mağaza arama bağlantıları fiyat veya stok doğrulaması anlamına gelmez."))
 
 
+st.subheader("Controller · Ürün doğrulama")
+controller_data = read_json(DATA / "controller_results.json", {"status":"waiting", "tasks":[]})
+tasks = controller_data.get("tasks", [])
+st.caption(f"Kontrol kuyruğu: {len(tasks)} ürün · Doğrulanmış: {controller_data.get('verified_count', 0)}")
+if tasks:
+    for task in tasks:
+        with st.expander(f"{task.get('id')} · {task.get('query','Ürün adayı')}"):
+            st.write(task.get("rule", ""))
+            if task.get("discovery_url"):
+                st.markdown(f"[Keşif kaynağı]({task['discovery_url']})")
+            for retailer in task.get("retailer_searches", []):
+                st.markdown(f"- [{retailer.get('retailer')}]({retailer.get('url')})")
+            st.caption("Ürün sayfası, satıcı, varyant, fiyat ve stok bilgisi henüz otomatik doğrulanmıyor.")
+else:
+    st.info("Controller, Search adayları geldikten sonra doğrulama görevlerini oluşturacak.")
+st.caption(controller_data.get("limitations", ""))
+
+st.subheader("Content Studio · Taslaklar")
+content_data = read_json(DATA / "content_drafts.json", {"drafts":[]})
+drafts = content_data.get("drafts", [])
+if drafts:
+    for draft in drafts:
+        with st.expander(draft.get("title", "İçerik taslağı")):
+            st.text(draft.get("caption", ""))
+            st.caption(draft.get("note", ""))
+else:
+    st.info("Henüz doğrulanmış ürün olmadığı için paylaşım taslağı oluşturulmadı. Bu, yanlış fiyatla paylaşım yapılmasını önler.")
+st.caption(content_data.get("limitations", ""))
+
+st.subheader("Reporting · Günlük rapor")
+report_path = DATA / "daily_scope_report.csv"
+if report_path.exists():
+    st.download_button("Günlük raporu indir (CSV)", report_path.read_bytes(), file_name="daily_scope_report.csv", mime="text/csv")
+else:
+    st.info("İlk zamanlanmış çalışmada rapor dosyası üretilecek.")
+
 st.subheader("Sanal ofis")
 office_html = r"""
 <div id="office" style="height:480px;border-radius:22px;overflow:hidden;background:radial-gradient(circle at 50% 35%,#f5f8fd,#b9cbe2 78%);position:relative">
