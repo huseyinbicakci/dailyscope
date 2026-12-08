@@ -26,11 +26,17 @@ jobs:
         run: python virtual_office/scripts/radar.py
       - name: Run Search agent
         run: python virtual_office/scripts/search.py
+      - name: Run Controller queue
+        run: python virtual_office/scripts/controller.py
+      - name: Run content draft manager
+        run: python virtual_office/scripts/content.py
+      - name: Generate report
+        run: python virtual_office/scripts/reporting.py
       - name: Save radar and search results
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add virtual_office/data/radar_results.json virtual_office/data/search_results.json
+          git add virtual_office/data/radar_results.json virtual_office/data/search_results.json virtual_office/data/controller_results.json virtual_office/data/content_drafts.json virtual_office/data/daily_scope_report.csv
           if ! git diff --cached --quiet; then
             git commit -m "Update Daily Scope radar results"
             git push
