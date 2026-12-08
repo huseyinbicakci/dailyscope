@@ -1,6 +1,7 @@
 import json
 import csv
 import io
+import math
 from pathlib import Path
 from urllib.parse import urlparse
 import streamlit as st
@@ -143,7 +144,7 @@ if uploaded_checks is not None:
             missing = [key for key in required if not (row.get(key) or "").strip()]
             url = (row.get("product_url") or "").strip()
             host = (urlparse(url).hostname or "").lower()
-            host_ok = any(host == d or host.endswith("." + d) for d in allowed_domains)
+            host_ok = urlparse(url).scheme == "https" and any(host == d or host.endswith("." + d) for d in allowed_domains)
             raw_price = (row.get("price_try") or "").strip().replace(" ", "")
             if "," in raw_price and "." in raw_price:
                 raw_price = raw_price.replace(".", "").replace(",", ".") if raw_price.rfind(",") > raw_price.rfind(".") else raw_price.replace(",", "")
@@ -153,7 +154,7 @@ if uploaded_checks is not None:
                 price_value = float(raw_price)
             except ValueError:
                 price_value = -1
-            if missing or not host_ok or price_value < 0 or (row.get("availability") or "").strip().lower() != "in_stock":
+            if missing or not host_ok or not math.isfinite(price_value) or price_value <= 0 or (row.get("availability") or "").strip().lower() != "in_stock":
                 rejected_rows.append(row)
                 continue
             row["_price_value"] = price_value
