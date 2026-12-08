@@ -1,7 +1,44 @@
 {
   "status": "ok",
-  "checked_at_utc": "2026-12-08T06:44:31.752612+00:00",
-  "draft_count": 0,
-  "drafts": [],
-  "limitations": "Yalnızca Controller tarafından doğrulanmış ve stokta görünen ürünler taslağa alınır. Instagram'a otomatik yayın yapılmaz."
+  "checked_at_utc": "2026-12-08T12:10:00+00:00",
+  "draft_count": 1,
+  "drafts": [
+    {
+      "id": "manual-gliss-aqua-revive-20261208",
+      "title": "Gliss Aqua Revive Şampuan 400 ml · Mağaza fiyat karşılaştırması",
+      "product_name": "Gliss Aqua Revive Şampuan 400 ml",
+      "category": "Kozmetik ve kişisel bakım",
+      "caption": "💗 Saç bakımında fiyat karşılaştırması!\n\nGliss Aqua Revive Şampuan 400 ml\n\n🛍️ Trendyol: 170 TL\nGratis: 229 TL\nRossmann: 280 TL (Rossmann Card ile 229 TL)\n\n✨ Gratis fiyatına göre yaklaşık %26, Rossmann’ın kartsız fiyatına göre yaklaşık %39 daha düşük!\n\nFiyatlar ve stok durumu değişebilir. Satın almadan önce kontrol etmeyi unutma.\n\nSen olsan hangi mağazadan alırdın? 👇\n\n#DailyScope #Gliss #SaçBakımı #Kozmetik #FiyatKarşılaştırma #AlışverişFırsatları #BeautyFinds",
+      "image_file_png": "",
+      "image_note": "Görsel bu sohbet içinde hazırlandı; Streamlit onay kartına henüz yüklenemedi.",
+      "comparison": [
+        {
+          "store": "Trendyol",
+          "price_try": 170
+        },
+        {
+          "store": "Gratis",
+          "price_try": 229
+        },
+        {
+          "store": "Rossmann",
+          "price_try": 280,
+          "card_price_try": 229
+        }
+      ],
+      "savings": [
+        {
+          "against": "Gratis",
+          "percent": 26
+        },
+        {
+          "against": "Rossmann kartsız fiyat",
+          "percent": 39
+        }
+      ],
+      "status": "pending",
+      "source_note": "Önceki fiyat kontrolü; paylaşım öncesi mağaza fiyatları ve stok yeniden doğrulanmalı."
+    }
+  ],
+  "limitations": "Bu manuel taslak onay içindir. Instagram'a otomatik yayın yapılmaz."
 }
