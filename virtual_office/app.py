@@ -445,7 +445,7 @@ with tabs[6]:
     st.subheader("Onay Merkezi · İçerik inceleme ve karar")
     st.write("Yayınlanmaya hazır taslakları burada görseli, açıklaması ve ürün bağlantısıyla inceleyip onaylayabilir veya reddedebilirsin.")
     st.info("Senin yapacağın tek işlem: hazır gönderiyi incelemek ve Paylaş demek. Yayın entegrasyonu etkinleşene kadar Instagram'a gönderim yapılmaz.")
-    st.caption("Bu kuyruğa yalnızca ajanların otomatik doğruladığı ürünler gelir.")
+    st.caption("Bu kuyruğa ajan taslakları ve manuel olarak onaya sunulan içerikler gelir.")
     status_filter = st.selectbox("Gösterilecekler", ["Tümü", "Onay bekleyenler", "Onaylananlar", "Reddedilenler"], key="approval_filter")
     if drafts:
         for draft in drafts:
