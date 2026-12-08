@@ -4,6 +4,7 @@ import io
 from pathlib import Path
 import streamlit as st
 import streamlit.components.v1 as components
+from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).parent
 DATA = ROOT / "data"
@@ -134,23 +135,87 @@ uploaded_checks = st.file_uploader("Doldurulmuş doğrulama CSV dosyasını yük
 if uploaded_checks is not None:
     try:
         rows = list(csv.DictReader(io.StringIO(uploaded_checks.getvalue().decode("utf-8-sig"))))
-        valid_rows = []
+        valid_rows, rejected_rows = [], []
+        allowed_domains = ("trendyol.com", "amazon.com.tr", "hepsiburada.com")
         for row in rows:
             required = ["product_url","product_name","variant","seller","price_try","availability","checked_at_utc"]
-            if all((row.get(k) or "").strip() for k in required) and row["availability"].strip().lower() == "in_stock":
-                try:
-                    float(row["price_try"].replace(",", "."))
-                    valid_rows.append(row)
-                except ValueError:
-                    pass
-        st.caption(f"{len(valid_rows)} eksiksiz ve stokta olarak işaretlenmiş satır bulundu. Bu önizleme yalnızca mevcut oturumda geçerlidir.")
-        for row in valid_rows:
-            st.markdown(f"**{row['product_name']}** · {row['variant']}")
-            st.write(f"{row['price_try']} TL · {row['seller']}")
-            st.markdown(f"[Ürün sayfası]({row['product_url']})")
-            st.caption("CSV'deki bilgiler kullanıcı tarafından girilmiştir; bağımsız otomatik doğrulama değildir.")
-    except Exception:
-        st.error("CSV okunamadı. UTF-8 CSV şablonunu kullanarak yeniden yükle.")
+            missing = [key for key in required if not (row.get(key) or "").strip()]
+            url = (row.get("product_url") or "").strip().lower()
+            host_ok = any(url.startswith(("https://" + d, "http://" + d, "https://www." + d, "http://www." + d)) for d in allowed_domains)
+            try:
+                price_value = float((row.get("price_try") or "").replace(".", "").replace(",", "."))
+            except ValueError:
+                price_value = -1
+            if missing or not host_ok or price_value < 0 or (row.get("availability") or "").strip().lower() != "in_stock":
+                rejected_rows.append(row)
+                continue
+            row["_price_value"] = price_value
+            valid_rows.append(row)
+        st.caption(f"{len(valid_rows)} satır içerik üretimine uygun · {len(rejected_rows)} satır eksik veya geçersiz.")
+        if rejected_rows:
+            st.warning("Yalnızca ürün URL'si, ürün adı, varyant, satıcı, fiyat, kontrol zamanı ve in_stock bilgisi eksiksiz olan satırlar kullanılır. URL Trendyol, Amazon Türkiye veya Hepsiburada alan adında olmalıdır.")
+        for idx, row in enumerate(valid_rows):
+            product_name = row["product_name"].strip()
+            variant = row["variant"].strip()
+            seller = row["seller"].strip()
+            price_text = f'{row["_price_value"]:,.2f}'.replace(",", "X").replace(".", ",").replace("X", ".")
+            checked = row["checked_at_utc"].strip()
+            product_url = row["product_url"].strip()
+            caption = (
+                f"🔎 Günün ürün keşfi: {product_name}\n"
+                f"Varyant: {variant}\n"
+                f"Kontrol edilen fiyat: {price_text} TL\n"
+                f"Satıcı: {seller}\n"
+                f"Kontrol zamanı (UTC): {checked}\n\n"
+                f"Ürün bağlantısı: {product_url}\n"
+                "#ürünkeşfi #alışveriş #fiyataraştırması"
+            )
+            st.markdown(f"**{product_name}** · {variant}")
+            st.write(f"{price_text} TL · {seller}")
+            st.markdown(f"[Ürün sayfasını aç]({product_url})")
+            st.text_area("Paylaşım açıklaması", caption, height=180, key=f"manual_caption_{idx}")
+            caption_bytes = caption.encode("utf-8")
+            st.download_button("Açıklamayı indir (TXT)", caption_bytes, file_name=f"daily_scope_{idx+1}_caption.txt", mime="text/plain", key=f"manual_caption_download_{idx}")
+
+            image = Image.new("RGB", (1080, 1350), "#F7E7EB")
+            draw = ImageDraw.Draw(image)
+            try:
+                font_bold = ImageFont.truetype("DejaVuSans-Bold.ttf", 52)
+                font_regular = ImageFont.truetype("DejaVuSans.ttf", 32)
+                font_small = ImageFont.truetype("DejaVuSans.ttf", 24)
+                font_price = ImageFont.truetype("DejaVuSans-Bold.ttf", 82)
+            except OSError:
+                font_bold, font_regular, font_small, font_price = [ImageFont.load_default()] * 4
+            draw.rounded_rectangle((55,55,1025,1295), radius=42, fill="#FFF9FA")
+            draw.text((95,100), "DAILY SCOPE", font=font_bold, fill="#71384F")
+            draw.text((95,190), "GÜNÜN ÜRÜN KEŞFİ", font=font_regular, fill="#956779")
+            draw.rounded_rectangle((95,275,985,775), radius=34, fill="#F4DDE4")
+            title_lines = []
+            words = product_name.split()
+            line = ""
+            for word in words:
+                test = (line + " " + word).strip()
+                if draw.textbbox((0,0), test, font=font_bold)[2] > 800 and line:
+                    title_lines.append(line); line = word
+                else:
+                    line = test
+            if line: title_lines.append(line)
+            y = 350
+            for title_line in title_lines[:4]:
+                draw.text((140,y), title_line, font=font_bold, fill="#54283B")
+                y += 72
+            draw.text((95,845), variant[:65], font=font_regular, fill="#805568")
+            draw.text((95,970), "KONTROL EDİLEN FİYAT", font=font_small, fill="#805568")
+            draw.text((95,1035), f"{price_text} TL", font=font_price, fill="#6F2947")
+            draw.text((95,1165), f"Satıcı: {seller[:52]}", font=font_small, fill="#805568")
+            draw.text((95,1220), f"Kontrol: {checked[:32]} UTC", font=font_small, fill="#805568")
+            png_buffer = io.BytesIO()
+            image.save(png_buffer, format="PNG", optimize=True)
+            st.image(png_buffer.getvalue(), caption="Manuel kontrol bilgilerine göre oluşturulan 4:5 taslak")
+            st.download_button("Instagram görselini indir (PNG)", png_buffer.getvalue(), file_name=f"daily_scope_{idx+1}.png", mime="image/png", key=f"manual_png_download_{idx}")
+            st.caption("Bilgiler yüklediğin CSV'den alınmıştır; mağaza tarafından bağımsız olarak doğrulanmış değildir. Yayın öncesi fiyatı ve stoğu yeniden kontrol et.")
+    except Exception as exc:
+        st.error(f"CSV okunamadı veya görsel üretilemedi: {exc}")
 
 st.subheader("Designer · 4:5 ürün görselleri")
 design_data = read_json(DATA / "design_results.json", {"designs":[]})
