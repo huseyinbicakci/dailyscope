@@ -38,6 +38,8 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add virtual_office/data/radar_results.json virtual_office/data/search_results.json virtual_office/data/controller_results.json virtual_office/data/content_drafts.json virtual_office/data/daily_scope_report.csv
           if ! git diff --cached --quiet; then
-            git commit -m "Update Daily Scope radar results"
-            git push
+            git commit -m "Update Daily Scope research results"
+            git fetch origin main
+            git rebase origin/main
+            git push origin HEAD:main
           fi
