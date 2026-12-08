@@ -1,6 +1,6 @@
 {
   "status": "ok",
-  "checked_at_utc": "2026-12-08T06:44:31.628013+00:00",
+  "checked_at_utc": "2026-12-08T12:19:58.972662+00:00",
   "task_count": 4,
   "fetch_count": 12,
   "retailer_count_checked": 3,
@@ -8,45 +8,45 @@
   "tasks": [
     {
       "id": "DS-001",
-      "query": "Telefon alacaklar dikkat! Fiyatlara zam kapıda: Ucuz modeller piyasadan silinebilir!",
-      "category": "tech",
+      "query": "[Thailand] Standart donanımında ön/arka araç içi kamera ve çanta taşıyıcıları bulunuyor!",
+      "category": "fashion",
       "discovery_source": "Google News RSS",
-      "discovery_url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOODgxaGRRV1JNREpHRV9SMzQ5UDhOQzNHRzNvcG9kakZyZGtsYUh1OFN3TXJGeFhBR0VNT0QyZWZyWERsNms3dmlIaEc5ZkJCaHB5VjBxd1hnR0V4N3Y5NldKYWRmU0xPTGY4X3RkOHpqNnhoclBWQ1o1WUdDdGlHZzFoN2FEcjd6YXBHZTJyREx1d3BwVGc2NmxlZkNHcmd0NWxqaGM3MU93Y2lueldMYnZoY05jcFAzMGt0dw?oc=5",
+      "discovery_url": "https://news.google.com/rss/articles/CBMirgJBVV95cUxQTE9fNVFGME1BUXdMemx6MFdxMHpyRVoyOVREMldYbWVxeVY0TW5EdkhqYVU2eWZYMWJfSEItdll5bGRBRGFZQlRfX2FmY3FESlg0TUJuV2lUOE9QY2JIV3RLMldVeGdoV2h6UFRVUU0wVUpJNEFEdTZ3RnRSYXN5WHJNU21oV1VCQUVLZC01Qm9FbUN2VHVoejZmZ1hKTEphWldoM0lTc2lGY25kNThwVDFyVGxBNTV4bWgtbGtZS1F1QThPX01fUzY1TWFYX2lNQTlOT2N1aFRMWW5kTkx1bWZWYjI3b3dFTy1SbzRpc1Nzd2xHSW5uZlpNcmZCUlluUHVldlgzam56eFVMQTk5TXJ2TlhNbEdoR25PTjR1Tkp0MUZTcm91cEdTSXY0Zw?oc=5",
       "retailer_searches": [
         {
           "retailer": "Trendyol",
-          "url": "https://www.trendyol.com/sr?q=Telefon+alacaklar+dikkat%21+Fiyatlara+zam+kap%C4%B1da%3A+Ucuz+modeller+piyasadan+silinebilir%21+teknoloji+aksesuar"
+          "url": "https://www.trendyol.com/sr?q=%5BThailand%5D+Standart+donan%C4%B1m%C4%B1nda+%C3%B6n%2Farka+ara%C3%A7+i%C3%A7i+kamera+ve+%C3%A7anta+ta%C5%9F%C4%B1y%C4%B1c%C4%B1lar%C4%B1+bulunuyor%21+moda+aksesuar"
         },
         {
           "retailer": "Amazon Türkiye",
-          "url": "https://www.amazon.com.tr/s?k=Telefon+alacaklar+dikkat%21+Fiyatlara+zam+kap%C4%B1da%3A+Ucuz+modeller+piyasadan+silinebilir%21+teknoloji+aksesuar"
+          "url": "https://www.amazon.com.tr/s?k=%5BThailand%5D+Standart+donan%C4%B1m%C4%B1nda+%C3%B6n%2Farka+ara%C3%A7+i%C3%A7i+kamera+ve+%C3%A7anta+ta%C5%9F%C4%B1y%C4%B1c%C4%B1lar%C4%B1+bulunuyor%21+moda+aksesuar"
         },
         {
           "retailer": "Hepsiburada",
-          "url": "https://www.hepsiburada.com/ara?q=Telefon+alacaklar+dikkat%21+Fiyatlara+zam+kap%C4%B1da%3A+Ucuz+modeller+piyasadan+silinebilir%21+teknoloji+aksesuar"
+          "url": "https://www.hepsiburada.com/ara?q=%5BThailand%5D+Standart+donan%C4%B1m%C4%B1nda+%C3%B6n%2Farka+ara%C3%A7+i%C3%A7i+kamera+ve+%C3%A7anta+ta%C5%9F%C4%B1y%C4%B1c%C4%B1lar%C4%B1+bulunuyor%21+moda+aksesuar"
         }
       ],
       "automated_checks": [
         {
           "retailer": "Trendyol",
-          "search_url": "https://www.trendyol.com/sr?q=Telefon+alacaklar+dikkat%21+Fiyatlara+zam+kap%C4%B1da%3A+Ucuz+modeller+piyasadan+silinebilir%21+teknoloji+aksesuar",
+          "search_url": "https://www.trendyol.com/sr?q=%5BThailand%5D+Standart+donan%C4%B1m%C4%B1nda+%C3%B6n%2Farka+ara%C3%A7+i%C3%A7i+kamera+ve+%C3%A7anta+ta%C5%9F%C4%B1y%C4%B1c%C4%B1lar%C4%B1+bulunuyor%21+moda+aksesuar",
           "fetch_status": "robots_disallowed",
           "products_found": 0,
-          "checked_at_utc": "2026-12-08T06:44:13.730336+00:00"
+          "checked_at_utc": "2026-12-08T12:19:42.171277+00:00"
         },
         {
           "retailer": "Amazon Türkiye",
-          "search_url": "https://www.amazon.com.tr/s?k=Telefon+alacaklar+dikkat%21+Fiyatlara+zam+kap%C4%B1da%3A+Ucuz+modeller+piyasadan+silinebilir%21+teknoloji+aksesuar",
+          "search_url": "https://www.amazon.com.tr/s?k=%5BThailand%5D+Standart+donan%C4%B1m%C4%B1nda+%C3%B6n%2Farka+ara%C3%A7+i%C3%A7i+kamera+ve+%C3%A7anta+ta%C5%9F%C4%B1y%C4%B1c%C4%B1lar%C4%B1+bulunuyor%21+moda+aksesuar",
           "fetch_status": "http_503",
           "products_found": 0,
-          "checked_at_utc": "2026-12-08T06:44:15.581936+00:00"
+          "checked_at_utc": "2026-12-08T12:19:44.015322+00:00"
         },
         {
           "retailer": "Hepsiburada",
-          "search_url": "https://www.hepsiburada.com/ara?q=Telefon+alacaklar+dikkat%21+Fiyatlara+zam+kap%C4%B1da%3A+Ucuz+modeller+piyasadan+silinebilir%21+teknoloji+aksesuar",
+          "search_url": "https://www.hepsiburada.com/ara?q=%5BThailand%5D+Standart+donan%C4%B1m%C4%B1nda+%C3%B6n%2Farka+ara%C3%A7+i%C3%A7i+kamera+ve+%C3%A7anta+ta%C5%9F%C4%B1y%C4%B1c%C4%B1lar%C4%B1+bulunuyor%21+moda+aksesuar",
           "fetch_status": "robots_http_403",
           "products_found": 0,
-          "checked_at_utc": "2026-12-08T06:44:16.968252+00:00"
+          "checked_at_utc": "2026-12-08T12:19:45.390394+00:00"
         }
       ],
       "verification": {
@@ -88,21 +88,21 @@
           "search_url": "https://www.trendyol.com/sr?q=HMD%27den+%C3%A7ok+ucuz+telefon+geliyor%3A+Ak%C4%B1ll%C4%B1+saat+kadar+ekran%C4%B1+var%21+teknoloji+aksesuar",
           "fetch_status": "robots_disallowed",
           "products_found": 0,
-          "checked_at_utc": "2026-12-08T06:44:18.456763+00:00"
+          "checked_at_utc": "2026-12-08T12:19:46.789877+00:00"
         },
         {
           "retailer": "Amazon Türkiye",
           "search_url": "https://www.amazon.com.tr/s?k=HMD%27den+%C3%A7ok+ucuz+telefon+geliyor%3A+Ak%C4%B1ll%C4%B1+saat+kadar+ekran%C4%B1+var%21+teknoloji+aksesuar",
           "fetch_status": "http_503",
           "products_found": 0,
-          "checked_at_utc": "2026-12-08T06:44:20.189486+00:00"
+          "checked_at_utc": "2026-12-08T12:19:48.246502+00:00"
         },
         {
           "retailer": "Hepsiburada",
           "search_url": "https://www.hepsiburada.com/ara?q=HMD%27den+%C3%A7ok+ucuz+telefon+geliyor%3A+Ak%C4%B1ll%C4%B1+saat+kadar+ekran%C4%B1+var%21+teknoloji+aksesuar",
           "fetch_status": "robots_http_403",
           "products_found": 0,
-          "checked_at_utc": "2026-12-08T06:44:21.498146+00:00"
+          "checked_at_utc": "2026-12-08T12:19:49.521420+00:00"
         }
       ],
       "verification": {
@@ -144,21 +144,21 @@
           "search_url": "https://www.trendyol.com/sr?q=Uygun+fiyatl%C4%B1+dayan%C4%B1kl%C4%B1+ak%C4%B1ll%C4%B1+saat+tan%C4%B1t%C4%B1ld%C4%B1%3A+100+g%C3%BCn+bekleme+s%C3%BCresi%2C+GPS+rota+takibi+ve+teknoloji+aksesuar",
           "fetch_status": "robots_disallowed",
           "products_found": 0,
-          "checked_at_utc": "2026-12-08T06:44:22.965849+00:00"
+          "checked_at_utc": "2026-12-08T12:19:50.921720+00:00"
         },
         {
           "retailer": "Amazon Türkiye",
           "search_url": "https://www.amazon.com.tr/s?k=Uygun+fiyatl%C4%B1+dayan%C4%B1kl%C4%B1+ak%C4%B1ll%C4%B1+saat+tan%C4%B1t%C4%B1ld%C4%B1%3A+100+g%C3%BCn+bekleme+s%C3%BCresi%2C+GPS+rota+takibi+ve+teknoloji+aksesuar",
           "fetch_status": "http_503",
           "products_found": 0,
-          "checked_at_utc": "2026-12-08T06:44:24.642048+00:00"
+          "checked_at_utc": "2026-12-08T12:19:52.361484+00:00"
         },
         {
           "retailer": "Hepsiburada",
           "search_url": "https://www.hepsiburada.com/ara?q=Uygun+fiyatl%C4%B1+dayan%C4%B1kl%C4%B1+ak%C4%B1ll%C4%B1+saat+tan%C4%B1t%C4%B1ld%C4%B1%3A+100+g%C3%BCn+bekleme+s%C3%BCresi%2C+GPS+rota+takibi+ve+teknoloji+aksesuar",
           "fetch_status": "robots_http_403",
           "products_found": 0,
-          "checked_at_utc": "2026-12-08T06:44:25.907191+00:00"
+          "checked_at_utc": "2026-12-08T12:19:53.607563+00:00"
         }
       ],
       "verification": {
@@ -200,21 +200,21 @@
           "search_url": "https://www.trendyol.com/sr?q=Uygun+Fiyatl%C4%B1+ve+Dayan%C4%B1kl%C4%B1+Ak%C4%B1ll%C4%B1+Saat+Hero+D1+Neler+Sunuyor%3F+teknoloji+aksesuar",
           "fetch_status": "robots_disallowed",
           "products_found": 0,
-          "checked_at_utc": "2026-12-08T06:44:27.385040+00:00"
+          "checked_at_utc": "2026-12-08T12:19:54.993969+00:00"
         },
         {
           "retailer": "Amazon Türkiye",
           "search_url": "https://www.amazon.com.tr/s?k=Uygun+Fiyatl%C4%B1+ve+Dayan%C4%B1kl%C4%B1+Ak%C4%B1ll%C4%B1+Saat+Hero+D1+Neler+Sunuyor%3F+teknoloji+aksesuar",
           "fetch_status": "http_503",
           "products_found": 0,
-          "checked_at_utc": "2026-12-08T06:44:29.149250+00:00"
+          "checked_at_utc": "2026-12-08T12:19:56.462343+00:00"
         },
         {
           "retailer": "Hepsiburada",
           "search_url": "https://www.hepsiburada.com/ara?q=Uygun+Fiyatl%C4%B1+ve+Dayan%C4%B1kl%C4%B1+Ak%C4%B1ll%C4%B1+Saat+Hero+D1+Neler+Sunuyor%3F+teknoloji+aksesuar",
           "fetch_status": "robots_http_403",
           "products_found": 0,
-          "checked_at_utc": "2026-12-08T06:44:30.427794+00:00"
+          "checked_at_utc": "2026-12-08T12:19:57.772493+00:00"
         }
       ],
       "verification": {
