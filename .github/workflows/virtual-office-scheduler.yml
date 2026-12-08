@@ -26,6 +26,8 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Check Python syntax
+        run: python -m py_compile virtual_office/app.py virtual_office/scripts/radar.py virtual_office/scripts/search.py virtual_office/scripts/controller.py virtual_office/scripts/content.py virtual_office/scripts/reporting.py
       - name: Run Social Media Radar
         run: python virtual_office/scripts/radar.py
       - name: Run Search agent
