@@ -90,12 +90,12 @@ def make_post(p, output):
     if prices:
         best=prices[0]; regular=max(prices,key=lambda x:x['price_try'])
         draw.rounded_rectangle((60,835,535,1190),radius=34,fill='#C9005B')
-        draw.text((105,865),'EN DÜŞÜK FİYAT',font=font(35,True),fill='white')
+        draw.text((105,865),'EN DÜŞÜK FİYAT' if len(prices)>1 else 'KONTROL EDİLEN FİYAT',font=font(30 if len(prices)==1 else 35,True),fill='white')
         draw.rounded_rectangle((88,920,510,1080),radius=26,fill='#FFF9FB')
         draw.text((125,944),f"{int(best['price_try'])} TL",font=font(82,True),fill='#B40050')
         draw.text((125,1092),best.get('store',''),font=font(34,True),fill='white')
         draw.rounded_rectangle((565,835,1020,1190),radius=34,fill='#FFF9FB',outline='#F1C5D5',width=3)
-        draw.text((610,865),'DİĞER MAĞAZALARDA',font=font(28,True),fill='#4A2035')
+        draw.text((610,865),'DİĞER MAĞAZALARDA' if len(prices)>1 else 'KAYNAK BİLGİSİ',font=font(28,True),fill='#4A2035')
         for i,row in enumerate(prices[1:4]):
             yy=930+i*75; draw.line((600,yy+57,985,yy+57),fill='#F0D5DF',width=2)
             draw.text((610,yy),row.get('store',''),font=font(24,True),fill='#4A2035')
