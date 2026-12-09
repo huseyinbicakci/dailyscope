@@ -6,6 +6,8 @@ from pathlib import Path
 
 import streamlit as st
 import streamlit.components.v1 as components
+from io import BytesIO
+from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).parent
 DATA = ROOT / "data"
@@ -78,6 +80,31 @@ def money(value):
         return f"{float(value):,.2f}".replace(",", "X").replace(".", ",").replace("X", ".")
     except (TypeError, ValueError):
         return "—"
+
+
+
+def approval_preview(image_bytes, draft):
+    """Hide stale comparison-price artwork for discovery-only approval drafts."""
+    if draft.get("image_mode") != "discovery_no_price":
+        return image_bytes
+    image = Image.open(BytesIO(image_bytes)).convert("RGB")
+    draw = ImageDraw.Draw(image)
+    draw.rounded_rectangle((42, 812, 1038, 1302), radius=34, fill="#FFF9FB")
+    try:
+        title_font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 54)
+        body_font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 31)
+        small_font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 23)
+    except OSError:
+        title_font = body_font = small_font = ImageFont.load_default()
+    draw.rounded_rectangle((76, 858, 1004, 1005), radius=30, fill="#C9005B")
+    draw.text((118, 900), "ÜRÜNÜ KEŞFET", font=title_font, fill="white")
+    draw.rounded_rectangle((76, 1030, 1004, 1192), radius=26, fill="#FCEAF0", outline="#F1C5D5", width=3)
+    draw.text((112, 1062), "Hyaluron + deniz yosunu özlü bakım", font=body_font, fill="#4A2035")
+    draw.text((112, 1122), "400 ml · Normal ve kuru saçlar için", font=small_font, fill="#65364B")
+    draw.text((80, 1230), "Fiyat karşılaştırması bu paylaşımda yer almıyor.", font=small_font, fill="#65364B")
+    output = BytesIO()
+    image.save(output, format="PNG", optimize=True)
+    return output.getvalue()
 
 
 def github_token():
@@ -506,7 +533,7 @@ with tabs[5]:
                 image_path=DATA / draft.get("image_file_png","")
                 if image_path.is_file():
                     image_bytes = image_path.read_bytes()
-                    st.image(image_bytes,caption="1080 × 1350 paylaşım görseli",use_container_width=True)
+                    st.image(approval_preview(image_bytes, draft),caption="1080 × 1350 paylaşım görseli",use_container_width=True)
                     st.download_button("PNG indir",image_bytes,file_name=image_path.name,mime="image/png",key=f"content_png_{draft.get('id')}")
                 elif draft.get("image_base64"):
                     image_bytes = base64.b64decode(draft["image_base64"])
@@ -549,7 +576,7 @@ with tabs[6]:
                     else:
                         preview_path = DATA / draft.get("image_file_png", "")
                         if preview_path.is_file():
-                            st.image(preview_path.read_bytes(), use_container_width=True)
+                            st.image(approval_preview(preview_path.read_bytes(), draft), use_container_width=True)
                         else:
                             st.warning("Bu taslağa ait görsel dosyası bulunamadı.")
                 with right:
