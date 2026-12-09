@@ -26,13 +26,25 @@ st.set_page_config(page_title="Daily Scope | Virtual Office", page_icon="🔷", 
 
 st.markdown("""
 <style>
-.stApp { background: radial-gradient(ellipse at 20% 0%, #18365a 0%, #09182b 48%, #071321 100%); }
-.block-container { max-width: 1600px; padding-top: 1.2rem; padding-bottom: 3rem; }
-[data-testid="stMetric"] { background: #122b48; border: 1px solid #294b70; border-radius: 14px; padding: 12px; }
-[data-testid="stTabs"] button { font-weight: 650; }
-.stButton button { border-radius: 10px; }
-[data-testid="stExpander"] { border: 1px solid #294766; border-radius: 12px; }
-div[data-testid="stAlert"] { border-radius: 12px; }
+:root { --ds-ink:#482235; --ds-wine:#8f1747; --ds-rose:#f5dce5; --ds-paper:#fffafc; }
+.stApp { background: linear-gradient(135deg,#fff7fa 0%,#f8e9ef 48%,#f2dce5 100%); color:var(--ds-ink); }
+.block-container { max-width: 1500px; padding-top: 1.35rem; padding-bottom: 3rem; }
+h1,h2,h3 { color:#67213b !important; letter-spacing:-.02em; }
+[data-testid="stHeader"] { background:transparent; }
+[data-testid="stMetric"] { background:rgba(255,255,255,.82); border:1px solid #e8c9d5; border-radius:18px; padding:16px 18px; box-shadow:0 6px 24px rgba(92,31,57,.06); }
+[data-testid="stMetricLabel"] { color:#86566b !important; font-weight:650; }
+[data-testid="stMetricValue"] { color:#72183e !important; }
+[data-testid="stTabs"] button { color:#78455c; font-weight:700; padding:12px 16px; }
+[data-testid="stTabs"] button[aria-selected="true"] { color:#8f1747; border-bottom-color:#b52a61; }
+.stButton button, .stDownloadButton button { border-radius:12px; border:1px solid #e1b8c9; font-weight:700; min-height:44px; }
+.stButton button[kind="primary"] { background:linear-gradient(135deg,#9d1d50,#681637); color:#fff; border:0; }
+[data-testid="stExpander"] { border:1px solid #e7c8d4; border-radius:16px; background:rgba(255,255,255,.65); }
+div[data-testid="stAlert"] { border-radius:14px; border:1px solid #ead0da; background:#fff8fb; color:#633349; }
+[data-testid="stVerticalBlockBorderWrapper"] { border-color:#e8cbd6 !important; border-radius:20px !important; background:rgba(255,255,255,.82); box-shadow:0 10px 30px rgba(92,31,57,.07); }
+[data-testid="stTextArea"] textarea { background:#fffdfd; border:1px solid #e7c8d4; border-radius:12px; color:#482235; }
+a { color:#9a1e50 !important; font-weight:650; }
+.ds-kicker { color:#9a1e50; font-size:12px; letter-spacing:2.5px; font-weight:800; }
+.ds-subtle { color:#926b7c; font-size:13px; }
 </style>
 """, unsafe_allow_html=True)
 
@@ -498,49 +510,84 @@ with tabs[5]:
         st.info("Onay bekleyen içerik yok.")
 
 with tabs[6]:
-    st.subheader("Onay Merkezi · Yalnızca bekleyenler")
-    st.write("Bu ekranda yalnızca karar vermeni bekleyen paylaşım taslakları görünür.")
-    st.info("Onay veya red verdiğinde taslak kuyruktan kaldırılır. Onaylananlar ve reddedilenler için ayrı geçmiş tutulmaz; Instagram'a otomatik paylaşım yapılmaz.")
-    st.metric("Onay bekleyen", len(pending))
+    st.markdown('<div class="ds-kicker">DAILY SCOPE / CONTENT REVIEW</div>', unsafe_allow_html=True)
+    st.title("Paylaşım Onay Merkezi")
+    st.caption("Sadece kararını bekleyen içerikler burada görünür. Onay veya red sonrasında taslak kuyruktan kaldırılır.")
+    metric_col, info_col = st.columns([1,3])
+    with metric_col:
+        st.metric("Bekleyen paylaşım", len(pending))
+    with info_col:
+        st.info("Onay vermek taslağı Instagram'da yayınlamaz. Bu ekranda yalnızca onay kuyruğundan çıkarır; yayınlama işlemi ayrıca yapılır.")
     if pending:
         for draft in pending:
             did = draft.get("id")
             with st.container(border=True):
-                st.markdown(f"**{draft.get('title','İçerik')}**")
-                st.caption(f"Karar bekliyor · {did}")
-                if draft.get("image_base64"):
-                    image_bytes = base64.b64decode(draft["image_base64"])
-                    st.image(image_bytes, caption="1080 × 1350 paylaşım görseli", use_container_width=True)
-                elif draft.get("image_svg"):
-                    st.markdown(draft["image_svg"], unsafe_allow_html=True)
-                else:
-                    preview_path = DATA / draft.get("image_file_png", "")
-                    if preview_path.is_file():
-                        st.image(preview_path.read_bytes(), caption="1080 × 1350 paylaşım görseli", use_container_width=True)
+                left, right = st.columns([1.02, 1], gap="large")
+                with left:
+                    st.markdown('<div class="ds-kicker">GÖRSEL ÖNİZLEME · 4:5</div>', unsafe_allow_html=True)
+                    if draft.get("image_base64"):
+                        image_bytes = base64.b64decode(draft["image_base64"])
+                        st.image(image_bytes, use_container_width=True)
+                    elif draft.get("image_svg"):
+                        components.html(
+                            '<div style="width:100%;background:#f8e8ee;border-radius:18px;overflow:hidden;padding:8px;">'
+                            + draft["image_svg"] +
+                            '</div><style>svg{display:block;width:100%;height:auto;max-width:100%;}</style>',
+                            height=790, scrolling=False
+                        )
                     else:
-                        st.warning("Görsel dosyası bulunamadı.")
-                st.text_area("Paylaşım açıklaması", draft.get("caption", ""), height=150, key=f"approval_caption_{did}")
-                if draft.get("product_url"):
-                    st.markdown(f"[Ürün sayfasını aç]({draft['product_url']})")
-                left, right = st.columns(2)
-                if left.button("Onayla", key=f"approve_{did}", type="primary"):
+                        preview_path = DATA / draft.get("image_file_png", "")
+                        if preview_path.is_file():
+                            st.image(preview_path.read_bytes(), use_container_width=True)
+                        else:
+                            st.warning("Bu taslağa ait görsel dosyası bulunamadı.")
+                with right:
+                    st.markdown('<div class="ds-kicker">ONAY BEKLEYEN TASLAK</div>', unsafe_allow_html=True)
+                    st.subheader(draft.get("title", "Ürün paylaşımı"))
+                    st.caption(f"Referans: {did}")
+                    if draft.get("brand") or draft.get("variant"):
+                        st.markdown(f"**{draft.get('brand','')}**  ·  {draft.get('variant','')}")
+                    if draft.get("prices"):
+                        st.markdown("#### Fiyat özeti")
+                        for price in draft.get("prices", []):
+                            price_value = money(price.get("price_try"))
+                            condition = price.get("condition", "")
+                            store = price.get("store", "Mağaza")
+                            st.markdown(
+                                f'<div style="display:flex;justify-content:space-between;gap:12px;padding:10px 12px;margin:6px 0;border-radius:10px;background:#fff3f7;border:1px solid #efd5df;">'
+                                f'<span style="color:#613247;font-weight:650;">{store}<small style="display:block;color:#987284;font-weight:400;">{condition}</small></span>'
+                                f'<strong style="color:#8f1747;white-space:nowrap;">{price_value} TL</strong></div>',
+                                unsafe_allow_html=True
+                            )
+                    st.markdown("#### Paylaşım açıklaması")
+                    st.text_area("Caption", draft.get("caption", ""), height=245, key=f"approval_caption_{did}", label_visibility="collapsed")
+                    if draft.get("product_url"):
+                        st.markdown(f"[Ürün detay sayfasını aç ↗]({draft['product_url']})")
+                    if draft.get("sources"):
+                        with st.expander("Kaynak bağlantıları"):
+                            for source in draft["sources"]:
+                                st.markdown(f"- [{source.get('name','Kaynak')}]({source.get('url','#')})")
+                st.divider()
+                left_btn, right_btn, spacer = st.columns([1,1,2])
+                if left_btn.button("✓  Onayla", key=f"approve_{did}", type="primary", use_container_width=True):
                     ok, approvals, approvals_sha = remove_resolved_draft(did, approvals, approvals_sha)
                     if ok:
-                        st.success("Onaylandı ve bekleyenler ekranından kaldırıldı. Instagram'da paylaşılmadı.")
-                    st.rerun()
-                if right.button("Reddet", key=f"reject_{did}"):
+                        st.success("Onaylandı ve bekleyenler listesinden kaldırıldı. Henüz yayınlanmadı.")
+                        st.rerun()
+                if right_btn.button("✕  Reddet", key=f"reject_{did}", use_container_width=True):
                     ok, approvals, approvals_sha = remove_resolved_draft(did, approvals, approvals_sha)
                     if ok:
-                        st.success("Reddedildi ve bekleyenler ekranından kaldırıldı.")
-                    st.rerun()
+                        st.success("Reddedildi ve bekleyenler listesinden kaldırıldı.")
+                        st.rerun()
     else:
-        st.success("Şu anda onay bekleyen paylaşım yok.")
-
-    if github_token():
-        st.success("Kuyruk ve karar işlemleri GitHub deposuna kaydedilir.")
-    else:
-        st.warning("GITHUB_TOKEN tanımlı değil. Kalıcı kuyruk güncellemesi için Streamlit Community Cloud → App settings → Secrets bölümüne repo Contents: Read and write yetkili GITHUB_TOKEN eklenmeli.")
-
+        st.markdown(
+            '<div style="padding:42px 28px;text-align:center;border:1px dashed #dcb7c6;border-radius:20px;background:#fff9fb;">'
+            '<div style="font-size:42px;">✦</div><h3 style="margin:8px 0;color:#762044;">Şimdilik bekleyen paylaşım yok</h3>'
+            '<p style="color:#916b7c;">Yeni ürün keşifleri onay için burada görünecek.</p></div>',
+            unsafe_allow_html=True
+        )
+    if not github_token():
+        st.warning("Kalıcı kuyruk işlemleri için Streamlit Secrets içinde yazma yetkili GITHUB_TOKEN tanımlı olmalı.")
 with tabs[7]:
     st.subheader("Reporting · Operasyon raporu")
     if FILES["report"].exists():
