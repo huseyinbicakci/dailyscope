@@ -184,6 +184,7 @@ def remove_resolved_draft(draft_id, approvals, approvals_sha):
     targets = [
         ("virtual_office/data/manual_drafts.json", []),
         ("virtual_office/data/content_drafts.json", {"drafts": []}),
+        ("virtual_office/data/design_results.json", {"designs": []}),
     ]
     for remote_path, fallback in targets:
         data, sha, remote_ok = github_read_json(remote_path, fallback)
@@ -192,10 +193,14 @@ def remove_resolved_draft(draft_id, approvals, approvals_sha):
             return False, approvals, approvals_sha
         if remote_path.endswith("manual_drafts.json"):
             data = [x for x in (data if isinstance(data, list) else []) if x.get("id") != draft_id]
-        else:
+        elif remote_path.endswith("content_drafts.json"):
             data = data if isinstance(data, dict) else {"drafts": []}
             data["drafts"] = [x for x in data.get("drafts", []) if x.get("id") != draft_id]
             data["draft_count"] = len(data["drafts"])
+        else:
+            data = data if isinstance(data, dict) else {"designs": []}
+            data["designs"] = [x for x in data.get("designs", []) if x.get("id") != draft_id]
+            data["design_count"] = len(data["designs"])
         if token:
             raw = json.dumps(data, ensure_ascii=False, indent=2).encode("utf-8")
             ok, _ = github_write_bytes(remote_path, raw, f"Remove resolved Daily Scope draft {draft_id}", sha)
@@ -447,7 +452,8 @@ with tabs[3]:
 
 with tabs[4]:
     st.subheader("Designer · Görsel stüdyosu")
-    designs=design_data.get("designs",[])
+    pending_ids = {x.get("id") for x in pending}
+    designs=[x for x in design_data.get("designs",[]) if x.get("id") in pending_ids]
     if designs:
         for design in designs:
             png=DATA / design.get("image_file_png","")
