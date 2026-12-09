@@ -26,25 +26,36 @@ st.set_page_config(page_title="Daily Scope | Virtual Office", page_icon="🔷", 
 
 st.markdown("""
 <style>
-:root { --ds-ink:#482235; --ds-wine:#8f1747; --ds-rose:#f5dce5; --ds-paper:#fffafc; }
-.stApp { background: linear-gradient(135deg,#fff7fa 0%,#f8e9ef 48%,#f2dce5 100%); color:var(--ds-ink); }
-.block-container { max-width: 1500px; padding-top: 1.35rem; padding-bottom: 3rem; }
-h1,h2,h3 { color:#67213b !important; letter-spacing:-.02em; }
+:root { --ds-bg:#071426; --ds-panel:#10243d; --ds-panel2:#172f4d; --ds-line:#294766; --ds-text:#f3f7fc; --ds-muted:#b6c7d9; --ds-accent:#77b8f5; }
+.stApp { background: radial-gradient(ellipse at 15% 0%,#19395d 0%,#0b1c32 48%,#061221 100%); color:var(--ds-text); }
+.block-container { max-width:1500px; padding-top:1.35rem; padding-bottom:3rem; }
+h1,h2,h3,h4,p,li,label,span,small { color:inherit; }
+h1,h2,h3,h4 { color:#f4f8ff !important; letter-spacing:-.015em; }
 [data-testid="stHeader"] { background:transparent; }
-[data-testid="stMetric"] { background:rgba(255,255,255,.82); border:1px solid #e8c9d5; border-radius:18px; padding:16px 18px; box-shadow:0 6px 24px rgba(92,31,57,.06); }
-[data-testid="stMetricLabel"] { color:#86566b !important; font-weight:650; }
-[data-testid="stMetricValue"] { color:#72183e !important; }
-[data-testid="stTabs"] button { color:#78455c; font-weight:700; padding:12px 16px; }
-[data-testid="stTabs"] button[aria-selected="true"] { color:#8f1747; border-bottom-color:#b52a61; }
-.stButton button, .stDownloadButton button { border-radius:12px; border:1px solid #e1b8c9; font-weight:700; min-height:44px; }
-.stButton button[kind="primary"] { background:linear-gradient(135deg,#9d1d50,#681637); color:#fff; border:0; }
-[data-testid="stExpander"] { border:1px solid #e7c8d4; border-radius:16px; background:rgba(255,255,255,.65); }
-div[data-testid="stAlert"] { border-radius:14px; border:1px solid #ead0da; background:#fff8fb; color:#633349; }
-[data-testid="stVerticalBlockBorderWrapper"] { border-color:#e8cbd6 !important; border-radius:20px !important; background:rgba(255,255,255,.82); box-shadow:0 10px 30px rgba(92,31,57,.07); }
-[data-testid="stTextArea"] textarea { background:#fffdfd; border:1px solid #e7c8d4; border-radius:12px; color:#482235; }
-a { color:#9a1e50 !important; font-weight:650; }
-.ds-kicker { color:#9a1e50; font-size:12px; letter-spacing:2.5px; font-weight:800; }
-.ds-subtle { color:#926b7c; font-size:13px; }
+[data-testid="stMarkdownContainer"] p, [data-testid="stMarkdownContainer"] li { color:#e2ebf5; }
+[data-testid="stMetric"] { background:linear-gradient(145deg,#173452,#10243c); border:1px solid #315575; border-radius:18px; padding:16px 18px; box-shadow:0 8px 26px rgba(0,0,0,.18); }
+[data-testid="stMetricLabel"] { color:#b8cce0 !important; font-weight:650; }
+[data-testid="stMetricValue"] { color:#ffffff !important; }
+[data-testid="stTabs"] button { color:#c3d3e4; font-weight:700; padding:12px 16px; }
+[data-testid="stTabs"] button[aria-selected="true"] { color:#ffffff; border-bottom-color:#78b9f5; }
+.stButton button, .stDownloadButton button { border-radius:12px; border:1px solid #42678c; background:#183451; color:#f6f9fd; font-weight:700; min-height:44px; }
+.stButton button:hover, .stDownloadButton button:hover { border-color:#8bc5fa; color:#fff; background:#21486d; }
+.stButton button[kind="primary"] { background:linear-gradient(135deg,#2879bd,#15518b); color:#fff; border:1px solid #68b3ef; }
+[data-testid="stExpander"] { border:1px solid #315575; border-radius:16px; background:#10243d; color:#f2f6fb; }
+[data-testid="stExpander"] summary, [data-testid="stExpander"] summary p { color:#f2f6fb !important; }
+div[data-testid="stAlert"] { border-radius:14px; border:1px solid #365a7b; background:#142c47; color:#eff6ff; }
+div[data-testid="stAlert"] p { color:#eff6ff !important; }
+[data-testid="stVerticalBlockBorderWrapper"] { border-color:#315575 !important; border-radius:20px !important; background:linear-gradient(145deg,#122a45,#0e2036); box-shadow:0 10px 30px rgba(0,0,0,.18); }
+[data-testid="stTextArea"] textarea, [data-testid="stTextInput"] input { background:#091a2d !important; border:1px solid #3b5e7e !important; border-radius:12px; color:#f5f8fc !important; }
+[data-testid="stTextArea"] label, [data-testid="stTextInput"] label { color:#d6e3f0 !important; }
+a { color:#8bc7ff !important; font-weight:650; }
+.ds-kicker { color:#8bc7ff; font-size:12px; letter-spacing:2.5px; font-weight:800; }
+.ds-subtle { color:#b5c9dd; font-size:13px; }
+/* Approval price cards: dark surface with high-contrast white text */
+.ds-price-row { display:flex; justify-content:space-between; gap:12px; padding:11px 13px; margin:7px 0; border-radius:11px; background:#1b3857; border:1px solid #355c7e; }
+.ds-price-store { color:#f2f7fd; font-weight:700; }
+.ds-price-condition { display:block; color:#c0d0e0; font-size:12px; font-weight:400; }
+.ds-price-value { color:#9bd0ff; white-space:nowrap; font-weight:800; }
 </style>
 """, unsafe_allow_html=True)
 
@@ -554,9 +565,9 @@ with tabs[6]:
                             condition = price.get("condition", "")
                             store = price.get("store", "Mağaza")
                             st.markdown(
-                                f'<div style="display:flex;justify-content:space-between;gap:12px;padding:10px 12px;margin:6px 0;border-radius:10px;background:#fff3f7;border:1px solid #efd5df;">'
-                                f'<span style="color:#613247;font-weight:650;">{store}<small style="display:block;color:#987284;font-weight:400;">{condition}</small></span>'
-                                f'<strong style="color:#8f1747;white-space:nowrap;">{price_value} TL</strong></div>',
+                                f'<div class="ds-price-row">'
+                                f'<span class="ds-price-store">{store}<small class="ds-price-condition">{condition}</small></span>'
+                                f'<strong class="ds-price-value">{price_value} TL</strong></div>',
                                 unsafe_allow_html=True
                             )
                     st.markdown("#### Paylaşım açıklaması")
@@ -581,9 +592,9 @@ with tabs[6]:
                         st.rerun()
     else:
         st.markdown(
-            '<div style="padding:42px 28px;text-align:center;border:1px dashed #dcb7c6;border-radius:20px;background:#fff9fb;">'
-            '<div style="font-size:42px;">✦</div><h3 style="margin:8px 0;color:#762044;">Şimdilik bekleyen paylaşım yok</h3>'
-            '<p style="color:#916b7c;">Yeni ürün keşifleri onay için burada görünecek.</p></div>',
+            '<div style="padding:42px 28px;text-align:center;border:1px dashed #45698a;border-radius:20px;background:#122a45;">'
+            '<div style="font-size:42px;color:#8bc7ff;">✦</div><h3 style="margin:8px 0;color:#f4f8ff;">Şimdilik bekleyen paylaşım yok</h3>'
+            '<p style="color:#c0d0e0;">Yeni ürün keşifleri onay için burada görünecek.</p></div>',
             unsafe_allow_html=True
         )
     if not github_token():
