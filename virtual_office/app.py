@@ -177,6 +177,40 @@ def save_approvals(items, current_sha=None):
     return False, current_sha
 
 
+
+def remove_resolved_draft(draft_id, approvals, approvals_sha):
+    """Remove a decided item from the live queue; do not keep an approval/rejection archive."""
+    token = github_token()
+    targets = [
+        ("virtual_office/data/manual_drafts.json", []),
+        ("virtual_office/data/content_drafts.json", {"drafts": []}),
+    ]
+    for remote_path, fallback in targets:
+        data, sha, remote_ok = github_read_json(remote_path, fallback)
+        if token and not remote_ok:
+            st.error(f"Karar verildi ancak kuyruk okunamadı: {remote_path}. İşlem tamamlanmadı.")
+            return False, approvals, approvals_sha
+        if remote_path.endswith("manual_drafts.json"):
+            data = [x for x in (data if isinstance(data, list) else []) if x.get("id") != draft_id]
+        else:
+            data = data if isinstance(data, dict) else {"drafts": []}
+            data["drafts"] = [x for x in data.get("drafts", []) if x.get("id") != draft_id]
+            data["draft_count"] = len(data["drafts"])
+        if token:
+            raw = json.dumps(data, ensure_ascii=False, indent=2).encode("utf-8")
+            ok, _ = github_write_bytes(remote_path, raw, f"Remove resolved Daily Scope draft {draft_id}", sha)
+            if not ok:
+                return False, approvals, approvals_sha
+        else:
+            local_path = DATA / remote_path.rsplit("/", 1)[-1]
+            write_json(local_path, data)
+
+    # Keep no decision history: the active queue itself is the source of truth.
+    approvals = []
+    _, new_sha = save_approvals(approvals, approvals_sha)
+    return True, approvals, new_sha
+
+
 def render_office():
     office_html = r"""
 <div id="ds-office" style="height:650px;width:100%;border:1px solid #28496d;border-radius:20px;overflow:hidden;position:relative;background:#09182a">
@@ -435,97 +469,71 @@ with tabs[4]:
 
 with tabs[5]:
     st.subheader("Content Studio · Caption & hashtag")
-    if drafts:
-        for draft in drafts:
-            status=next((a.get("status") for a in approvals if a.get("id")==draft.get("id")),"pending")
-            with st.expander(f"{draft.get('title','İçerik taslağı')} · {'Onaylandı' if status=='approved' else 'Reddedildi' if status=='rejected' else 'Bekliyor'}"):
+    if pending:
+        for draft in pending:
+            with st.expander(f"{draft.get('title','İçerik taslağı')} · Onay bekliyor"):
                 st.text_area("Paylaşım açıklaması",draft.get("caption",""),height=190,key=f"caption_{draft.get('id')}")
                 st.download_button("Caption TXT indir",draft.get("caption","").encode("utf-8"),file_name=f"{draft.get('id','daily_scope')}_caption.txt",mime="text/plain",key=f"caption_dl_{draft.get('id')}")
                 image_path=DATA / draft.get("image_file_png","")
                 if image_path.is_file():
                     image_bytes = image_path.read_bytes()
-                    st.image(image_bytes,caption="Küçük önizleme · 1080 × 1350",width=220)
-                    with st.expander("Görseli büyüt"):
-                        st.image(image_bytes,caption="Designer tarafından oluşturulan tam boy görsel",use_container_width=True)
+                    st.image(image_bytes,caption="1080 × 1350 paylaşım görseli",use_container_width=True)
                     st.download_button("PNG indir",image_bytes,file_name=image_path.name,mime="image/png",key=f"content_png_{draft.get('id')}")
                 elif draft.get("image_base64"):
                     image_bytes = base64.b64decode(draft["image_base64"])
-                    st.image(image_bytes,caption="Hazır görsel taslağı")
+                    st.image(image_bytes,caption="Hazır görsel taslağı",use_container_width=True)
                     st.download_button("PNG indir",image_bytes,file_name=f"{draft.get('id','daily_scope')}.png",mime="image/png",key=f"content_png_{draft.get('id')}")
+                elif draft.get("image_svg"):
+                    st.markdown(draft["image_svg"],unsafe_allow_html=True)
                 else:
                     st.caption("Görsel dosyası bu taslağa henüz eklenmedi.")
                 st.caption(draft.get("note",""))
     else:
-        st.info("Henüz doğrulanmış ürün yok. Radar → Search → Controller hattı uygun ürünü bulduğunda açıklama otomatik hazırlanacak.")
+        st.info("Onay bekleyen içerik yok.")
 
 with tabs[6]:
-    st.subheader("Onay Merkezi · İçerik inceleme ve karar")
-    st.write("Yayınlanmaya hazır taslakları burada görseli, açıklaması ve ürün bağlantısıyla inceleyip onaylayabilir veya reddedebilirsin.")
-    st.info("Gönderiyi incele. Sen onaylamadan hiçbir paylaşım yapılmaz. Onaydan sonra ayrıca Yayınla talimatını vermeni bekleriz.")
-    st.caption("Bu alanda yalnızca senin incelemen için hazırlanmış taslaklar gösterilir; otomatik saatlik üretim ve yayın kapalıdır.")
-    status_filter = st.selectbox("Gösterilecekler", ["Tümü", "Onay bekleyenler", "Onaylananlar", "Reddedilenler"], key="approval_filter")
-    if drafts:
-        for draft in drafts:
-            did=draft.get("id")
-            current=next((a.get("status") for a in approvals if a.get("id")==did),"pending")
-            if status_filter == "Onay bekleyenler" and current != "pending": continue
-            if status_filter == "Onaylananlar" and current != "approved": continue
-            if status_filter == "Reddedilenler" and current != "rejected": continue
+    st.subheader("Onay Merkezi · Yalnızca bekleyenler")
+    st.write("Bu ekranda yalnızca karar vermeni bekleyen paylaşım taslakları görünür.")
+    st.info("Onay veya red verdiğinde taslak kuyruktan kaldırılır. Onaylananlar ve reddedilenler için ayrı geçmiş tutulmaz; Instagram'a otomatik paylaşım yapılmaz.")
+    st.metric("Onay bekleyen", len(pending))
+    if pending:
+        for draft in pending:
+            did = draft.get("id")
             with st.container(border=True):
                 st.markdown(f"**{draft.get('title','İçerik')}**")
-                st.caption(f"Durum: { {'pending':'Onay bekliyor','approved':'Onaylandı','rejected':'Reddedildi'}.get(current,current) } · {did}")
+                st.caption(f"Karar bekliyor · {did}")
                 if draft.get("image_base64"):
                     image_bytes = base64.b64decode(draft["image_base64"])
-                    st.image(image_bytes, caption="Küçük önizleme", width=220)
-                    with st.expander("Görseli büyüt"):
-                        st.image(image_bytes, caption="Tam boy paylaşım görseli", use_container_width=True)
+                    st.image(image_bytes, caption="1080 × 1350 paylaşım görseli", use_container_width=True)
                 elif draft.get("image_svg"):
                     st.markdown(draft["image_svg"], unsafe_allow_html=True)
                 else:
                     preview_path = DATA / draft.get("image_file_png", "")
                     if preview_path.is_file():
-                        image_bytes = preview_path.read_bytes()
-                        st.image(image_bytes, caption="Küçük önizleme", width=220)
-                        with st.expander("Görseli büyüt"):
-                            st.image(image_bytes, caption="Tam boy paylaşım görseli", use_container_width=True)
+                        st.image(preview_path.read_bytes(), caption="1080 × 1350 paylaşım görseli", use_container_width=True)
                     else:
-                        st.caption("Designer görseli henüz bulunamadı; görsel olmadan onay verilemez.")
+                        st.warning("Görsel dosyası bulunamadı.")
                 st.text_area("Paylaşım açıklaması", draft.get("caption", ""), height=150, key=f"approval_caption_{did}")
-                if draft.get("product_url"): st.markdown(f"[Ürün sayfasını aç]({draft['product_url']})")
-                if current=="pending":
-                    left,right=st.columns(2)
-                    if left.button("Taslağı onayla",key=f"approve_{did}",type="primary"):
-                        approvals=[a for a in approvals if a.get("id")!=did]+[{"id":did,"status":"approved"}]
-                        approvals_remote, approvals_sha = save_approvals(approvals, approvals_sha)
-                        if approvals_remote:
-                            st.success("Onay GitHub'a kalıcı olarak kaydedildi. Instagram'a gönderilmedi.")
-                        else:
-                            st.warning("Onay yalnızca uygulama dosyasına kaydedildi. Kalıcı kayıt için GITHUB_TOKEN secret ekle.")
-                        st.rerun()
-                    if right.button("Taslağı reddet",key=f"reject_{did}"):
-                        approvals=[a for a in approvals if a.get("id")!=did]+[{"id":did,"status":"rejected"}]
-                        approvals_remote, approvals_sha = save_approvals(approvals, approvals_sha)
-                        if approvals_remote:
-                            st.success("Red kararı GitHub'a kaydedildi.")
-                        else:
-                            st.warning("Red kararı yalnızca uygulama dosyasına kaydedildi. Kalıcı kayıt için GITHUB_TOKEN secret ekle.")
-                        st.rerun()
-                else:
-                    if current == "approved":
-                        st.success("Gönderi onaylandı. Henüz yayınlanmadı; ayrıca yayın talimatın bekleniyor.")
-                        st.warning("Instagram yayın bağlantısı şu anda etkin değil. Onay kaydedilir; yayın için ayrıca bağlantı kurulması gerekir.")
-                    if st.button("Durumu sıfırla",key=f"reset_{did}"):
-                        approvals=[a for a in approvals if a.get("id")!=did]
-                        approvals_remote, approvals_sha = save_approvals(approvals, approvals_sha)
-                        if not approvals_remote:
-                            st.warning("Durum sıfırlama yalnızca uygulama dosyasına kaydedildi; kalıcı kayıt için GITHUB_TOKEN secret ekle.")
-                        st.rerun()
+                if draft.get("product_url"):
+                    st.markdown(f"[Ürün sayfasını aç]({draft['product_url']})")
+                left, right = st.columns(2)
+                if left.button("Onayla", key=f"approve_{did}", type="primary"):
+                    ok, approvals, approvals_sha = remove_resolved_draft(did, approvals, approvals_sha)
+                    if ok:
+                        st.success("Onaylandı ve bekleyenler ekranından kaldırıldı. Instagram'da paylaşılmadı.")
+                    st.rerun()
+                if right.button("Reddet", key=f"reject_{did}"):
+                    ok, approvals, approvals_sha = remove_resolved_draft(did, approvals, approvals_sha)
+                    if ok:
+                        st.success("Reddedildi ve bekleyenler ekranından kaldırıldı.")
+                    st.rerun()
     else:
-        st.info("Onay kuyruğu boş. Otomatik doğrulanan ürünler içerik taslağına dönüştüğünde burada görünecek.")
+        st.success("Şu anda onay bekleyen paylaşım yok.")
+
     if github_token():
-        st.success("GitHub kalıcı onay bağlantısı etkin." if approvals_remote else "GitHub token tanımlı ancak okuma başarısız oldu; erişim izinlerini kontrol et.")
+        st.success("Kuyruk ve karar işlemleri GitHub deposuna kaydedilir.")
     else:
-        st.warning("Kalıcı onay kaydı henüz etkin değil. Streamlit Community Cloud → App settings → Secrets bölümüne GITHUB_TOKEN eklenmeli (repo Contents: Read and write).")
+        st.warning("GITHUB_TOKEN tanımlı değil. Kalıcı kuyruk güncellemesi için Streamlit Community Cloud → App settings → Secrets bölümüne repo Contents: Read and write yetkili GITHUB_TOKEN eklenmeli.")
 
 with tabs[7]:
     st.subheader("Reporting · Operasyon raporu")
