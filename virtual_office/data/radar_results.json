@@ -1,7 +1,7 @@
 {
   "status": "ok",
   "country": "TR",
-  "checked_at_utc": "2026-12-17T22:48:52.443903+00:00",
+  "checked_at_utc": "2026-12-18T02:17:52.654973+00:00",
   "source_count_ok": 7,
   "source_status": [
     {
@@ -22,7 +22,7 @@
     {
       "source": "Google News · home",
       "status": "ok",
-      "items": 19
+      "items": 16
     },
     {
       "source": "Google News · tech",
@@ -40,7 +40,7 @@
       "items": 2
     }
   ],
-  "items_found_in_feeds": 339,
+  "items_found_in_feeds": 336,
   "shopping_signals": [
     {
       "query": "Türk kozmetik sektöründen ihracat hamlesi! 190 ülkeye ihracatta parfüm ilk sırada - A Haber",
@@ -91,6 +91,22 @@
       "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
     },
     {
+      "query": "Güzellik yarışmasında makyaj sildirme şoku: Gerçek yüzleri ortaya çıktı - Halk TV",
+      "categories": [
+        "beauty"
+      ],
+      "published": "Mon, 14 Dec 2026 14:33:17 GMT",
+      "source_name": "Google News RSS",
+      "source": "https://news.google.com/rss/search?q=g%C3%BCzellik+OR+kozmetik+OR+cilt+bak%C4%B1m%C4%B1+OR+makyaj+OR+parf%C3%BCm+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
+      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQSF9MSVg0cUo4TlBodkN0aUVvdFpzdGhWZmlZbGZfdzg5ZWhyZzFvR2MtNUtaaG51d0lGZTg2aThlNVdvMzd4eDEyZm0telZ4RE1rNUxPbHVzY1hXVmdreXItbnpKalNVS1FlalM2cEtUalVHTjRMam52N2dPS3VTMXNhS2JIa0pRZkpVQlI3TkFMTEVSV21NYUlFRllJQThGb1M4UkRnRGtoaVlTbXc?oc=5",
+      "signal_type": "news_discovery",
+      "buying_intent_hint": false,
+      "traffic": "",
+      "note": "Keşif sinyali; satış hacmi, stok veya fiyat doğrulaması değildir.",
+      "opportunity_score": 45,
+      "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
+    },
+    {
       "query": "Ankara'da Dermatoloji Uzmanı Kış Aylarında Cilt Bakımı Hakkında Uyarılarda Bulundu - Mersin Haber",
       "categories": [
         "beauty"
@@ -131,6 +147,22 @@
       "source_name": "Google News RSS",
       "source": "https://news.google.com/rss/search?q=g%C3%BCzellik+OR+kozmetik+OR+cilt+bak%C4%B1m%C4%B1+OR+makyaj+OR+parf%C3%BCm+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
       "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOb0FZX25aR19vUzN3M1dpQlFHSmY5RVh4M2YyUVpMNWNwYWI1REh0U2VHMDRmekdVWmV4ejJYbHlSOXMxUW1rS2NXMmxXdzJhLWU3VDFoc1ZSUGZ1bzdYNkxld1NuVDR6SjZRZHMyMF9zbVViNWpYSm1rbXhlbkVjeVl4cnpyLXluN2plMlRtMkQyVXM?oc=5",
+      "signal_type": "news_discovery",
+      "buying_intent_hint": false,
+      "traffic": "",
+      "note": "Keşif sinyali; satış hacmi, stok veya fiyat doğrulaması değildir.",
+      "opportunity_score": 45,
+      "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
+    },
+    {
+      "query": "Chanel’in güzellik rönesansı Roma’da - Gazete Oksijen",
+      "categories": [
+        "beauty"
+      ],
+      "published": "Fri, 18 Dec 2026 01:30:00 GMT",
+      "source_name": "Google News RSS",
+      "source": "https://news.google.com/rss/search?q=g%C3%BCzellik+OR+kozmetik+OR+cilt+bak%C4%B1m%C4%B1+OR+makyaj+OR+parf%C3%BCm+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
+      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQUDlhVlJvaUVFUDRZQVZhNlQ3Mm5FWU5ydzdtVWswaDI5aE16R0Y2VlpUZDhoTHprRENKaXl3c2NyN2daTlNlRlNLYndiYXR3ekhaRy1wQl9tWGxWMTlPR2hnanJ4TURPem0zdUUwcU9tWHFtN09KV3FZZUdTb0hodHRaY05Lc2hTdUpSX1l3d1ZuUVFI?oc=5",
       "signal_type": "news_discovery",
       "buying_intent_hint": false,
       "traffic": "",
@@ -267,38 +299,6 @@
       "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
     },
     {
-      "query": "Cilt Yenilemede Altın İğne Dönemi! Doç. Dr. Burcu Timur Anlattı - Hayat Gazetesi Ordu",
-      "categories": [
-        "beauty"
-      ],
-      "published": "Mon, 14 Dec 2026 12:25:00 GMT",
-      "source_name": "Google News RSS",
-      "source": "https://news.google.com/rss/search?q=g%C3%BCzellik+OR+kozmetik+OR+cilt+bak%C4%B1m%C4%B1+OR+makyaj+OR+parf%C3%BCm+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
-      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNanUzWkplNGVlVFFJTjhfbE41TXFIWnN4YnJRb3pLSEdCbDdPMmVGZDAwU1VqdThRT3V2NDJmSzNTeUpaZXdLbTZNMFJnalBDSFRIMHhPbEJUMXRLakYwaDZQSFQyNFVXeWJldkYyWjQxLVZxTkNtZXMxc2VBZHZFX2lmaXhmT1N0VE5URmlGRFgwXzY4a0txSlBXZXVud3lJei1TYVIyRjfSAa4BQVVfeXFMUHA5S09fZEVSTFR3QXV3MUdCYTdhaVpIc0JGVUY5eHZsYl9KYkdvRkRWeWwtaU9zUWhyNi1YaXlSVVVHVTd5OEw4RDluS2RPTTg4THcyY3h1VzBqSEN0Qlkyd1hobXhaYXJDNGtfWk9OQkduZTFzbTBjdHkxMnlFQ3czbEhPTmlmUVJWSldpTmJxTDVaUWgxa0RPTjdUUmpqOC1LeDRDLVFRS1Z3V3FB?oc=5",
-      "signal_type": "news_discovery",
-      "buying_intent_hint": false,
-      "traffic": "",
-      "note": "Keşif sinyali; satış hacmi, stok veya fiyat doğrulaması değildir.",
-      "opportunity_score": 45,
-      "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
-    },
-    {
-      "query": "Çukurambar'da güzellik ve bakımın adresi Sion Vip: Rümeysa Nur Özel anlattı - Yeni Ankara",
-      "categories": [
-        "beauty"
-      ],
-      "published": "Mon, 14 Dec 2026 05:00:00 GMT",
-      "source_name": "Google News RSS",
-      "source": "https://news.google.com/rss/search?q=g%C3%BCzellik+OR+kozmetik+OR+cilt+bak%C4%B1m%C4%B1+OR+makyaj+OR+parf%C3%BCm+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
-      "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPd0JvN1VTYjBid0VKSW55eFVjbUxmMVNjRjJoQ3ZmMGQtSV9nWUtwZkJXU0JiQ2JPMllfUk1aMlo2dEN6YVJ5cmNjR3JCWlZ2Zl83MC1OaFRxbWxIUUdnUWY4M2JsVVI2a1d6TTNfZWs3ZlhGc0tXZUtiLWpLVlZFS2duX25iakpmdEYxY2ZyMGZNR3YwZi1MYndwVG92UThjcVhlckVhZ3d4UUltcTF5Z2hnNVJmaU9tdGNIemJ2VktNdHo3?oc=5",
-      "signal_type": "news_discovery",
-      "buying_intent_hint": false,
-      "traffic": "",
-      "note": "Keşif sinyali; satış hacmi, stok veya fiyat doğrulaması değildir.",
-      "opportunity_score": 45,
-      "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
-    },
-    {
       "query": "Güzellik tutkunları için küçük ama lüks 10 yılbaşı hediyesi - Marie Claire Türkiye",
       "categories": [
         "beauty"
@@ -339,6 +339,38 @@
       "source_name": "Google News RSS",
       "source": "https://news.google.com/rss/search?q=g%C3%BCzellik+OR+kozmetik+OR+cilt+bak%C4%B1m%C4%B1+OR+makyaj+OR+parf%C3%BCm+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
       "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNMUtYUXpsaldYeDZZQUMwalJ6dnBvbW95dUJLRFp0RkFyNkZZTVRyV2Z2a1p3a2VBaGN6eVhkSEE3dGh4OXBjbHZMRmxGRUdpb3ZRdmZqdnFKWDdzcGlvSkZHcjRzMXR0bkdSQmtsTkE5SDVxREQ1SjhBTUJxeWZiSXFFa3dPMlVlY3pXNXo0WTlITVNnNVRVdEhoTjh0em9zcTJxM1BSelNNR0xDNktEODI0RHgzWnM4N0duSw?oc=5",
+      "signal_type": "news_discovery",
+      "buying_intent_hint": false,
+      "traffic": "",
+      "note": "Keşif sinyali; satış hacmi, stok veya fiyat doğrulaması değildir.",
+      "opportunity_score": 45,
+      "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
+    },
+    {
+      "query": "Cilt Yenilemede Altın İğne Dönemi! Doç. Dr. Burcu Timur Anlattı - Hayat Gazetesi Ordu",
+      "categories": [
+        "beauty"
+      ],
+      "published": "Mon, 14 Dec 2026 12:25:00 GMT",
+      "source_name": "Google News RSS",
+      "source": "https://news.google.com/rss/search?q=g%C3%BCzellik+OR+kozmetik+OR+cilt+bak%C4%B1m%C4%B1+OR+makyaj+OR+parf%C3%BCm+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
+      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNanUzWkplNGVlVFFJTjhfbE41TXFIWnN4YnJRb3pLSEdCbDdPMmVGZDAwU1VqdThRT3V2NDJmSzNTeUpaZXdLbTZNMFJnalBDSFRIMHhPbEJUMXRLakYwaDZQSFQyNFVXeWJldkYyWjQxLVZxTkNtZXMxc2VBZHZFX2lmaXhmT1N0VE5URmlGRFgwXzY4a0txSlBXZXVud3lJei1TYVIyRjfSAa4BQVVfeXFMUHA5S09fZEVSTFR3QXV3MUdCYTdhaVpIc0JGVUY5eHZsYl9KYkdvRkRWeWwtaU9zUWhyNi1YaXlSVVVHVTd5OEw4RDluS2RPTTg4THcyY3h1VzBqSEN0Qlkyd1hobXhaYXJDNGtfWk9OQkduZTFzbTBjdHkxMnlFQ3czbEhPTmlmUVJWSldpTmJxTDVaUWgxa0RPTjdUUmpqOC1LeDRDLVFRS1Z3V3FB?oc=5",
+      "signal_type": "news_discovery",
+      "buying_intent_hint": false,
+      "traffic": "",
+      "note": "Keşif sinyali; satış hacmi, stok veya fiyat doğrulaması değildir.",
+      "opportunity_score": 45,
+      "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
+    },
+    {
+      "query": "Çukurambar'da güzellik ve bakımın adresi Sion Vip: Rümeysa Nur Özel anlattı - Yeni Ankara",
+      "categories": [
+        "beauty"
+      ],
+      "published": "Mon, 14 Dec 2026 05:00:00 GMT",
+      "source_name": "Google News RSS",
+      "source": "https://news.google.com/rss/search?q=g%C3%BCzellik+OR+kozmetik+OR+cilt+bak%C4%B1m%C4%B1+OR+makyaj+OR+parf%C3%BCm+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
+      "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPd0JvN1VTYjBid0VKSW55eFVjbUxmMVNjRjJoQ3ZmMGQtSV9nWUtwZkJXU0JiQ2JPMllfUk1aMlo2dEN6YVJ5cmNjR3JCWlZ2Zl83MC1OaFRxbWxIUUdnUWY4M2JsVVI2a1d6TTNfZWs3ZlhGc0tXZUtiLWpLVlZFS2duX25iakpmdEYxY2ZyMGZNR3YwZi1MYndwVG92UThjcVhlckVhZ3d4UUltcTF5Z2hnNVJmaU9tdGNIemJ2VktNdHo3?oc=5",
       "signal_type": "news_discovery",
       "buying_intent_hint": false,
       "traffic": "",
@@ -491,38 +523,6 @@
       "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
     },
     {
-      "query": "Güzellik yarışmasında makyaj sildirme şoku: Gerçek yüzleri ortaya çıktı - Halk TV",
-      "categories": [
-        "beauty"
-      ],
-      "published": "Mon, 14 Dec 2026 14:33:17 GMT",
-      "source_name": "Google News RSS",
-      "source": "https://news.google.com/rss/search?q=g%C3%BCzellik+OR+kozmetik+OR+cilt+bak%C4%B1m%C4%B1+OR+makyaj+OR+parf%C3%BCm+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
-      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQSF9MSVg0cUo4TlBodkN0aUVvdFpzdGhWZmlZbGZfdzg5ZWhyZzFvR2MtNUtaaG51d0lGZTg2aThlNVdvMzd4eDEyZm0telZ4RE1rNUxPbHVzY1hXVmdreXItbnpKalNVS1FlalM2cEtUalVHTjRMam52N2dPS3VTMXNhS2JIa0pRZkpVQlI3TkFMTEVSV21NYUlFRllJQThGb1M4UkRnRGtoaVlTbXc?oc=5",
-      "signal_type": "news_discovery",
-      "buying_intent_hint": false,
-      "traffic": "",
-      "note": "Keşif sinyali; satış hacmi, stok veya fiyat doğrulaması değildir.",
-      "opportunity_score": 45,
-      "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
-    },
-    {
-      "query": "Kış Aylarında Cilt Bakımına Yeni Bir Rutin - MedyaPress",
-      "categories": [
-        "beauty"
-      ],
-      "published": "Mon, 14 Dec 2026 21:11:42 GMT",
-      "source_name": "Google News RSS",
-      "source": "https://news.google.com/rss/search?q=g%C3%BCzellik+OR+kozmetik+OR+cilt+bak%C4%B1m%C4%B1+OR+makyaj+OR+parf%C3%BCm+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
-      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE05WW5xWkZxamVKM1Nibm1QbkZpb2NVcjJfMm5ER2t1Nk9YcVlRUURRandmR3FmdGJCN2wyX3d3RWlpaDVCU1dqQXE0X3JQRDN1WnlXRjIyT2FZNW91dm1DR2VwWnpGNnlTNHdTNlNlVFc?oc=5",
-      "signal_type": "news_discovery",
-      "buying_intent_hint": false,
-      "traffic": "",
-      "note": "Keşif sinyali; satış hacmi, stok veya fiyat doğrulaması değildir.",
-      "opportunity_score": 45,
-      "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
-    },
-    {
       "query": "Zengin İngilizler Noel'i kutlamak için binlerce doları dolgu ve botoks işlemlerine harcıyor. - Vietnam.vn",
       "categories": [
         "beauty"
@@ -539,14 +539,14 @@
       "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
     },
     {
-      "query": "Dak Lak'ta 105 kursiyere meslek sertifikaları verildi, iş imkanları açıldı. - Vietnam.vn",
+      "query": "Kış Aylarında Cilt Bakımına Yeni Bir Rutin - MedyaPress",
       "categories": [
         "beauty"
       ],
-      "published": "Fri, 11 Dec 2026 11:19:40 GMT",
+      "published": "Mon, 14 Dec 2026 21:11:42 GMT",
       "source_name": "Google News RSS",
       "source": "https://news.google.com/rss/search?q=g%C3%BCzellik+OR+kozmetik+OR+cilt+bak%C4%B1m%C4%B1+OR+makyaj+OR+parf%C3%BCm+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
-      "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQQ3pMUXM1RXgwLThUb2FSZW5CN1hFLXVYdWYzb3RzSGw0dEgzbWRnUDM4aXZUVFZ0MUFlY1lhMG5DS1NNVXFMODRuc3ZiTmwyRC04bHFlMkUwdFhycEZkam55TmJMdzZXa21SVlVudGU1ZE9OM2RvbllTcl85NnBCUlBKNENLamJPdTVDVnQ3VUVBYW1QSVE?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE05WW5xWkZxamVKM1Nibm1QbkZpb2NVcjJfMm5ER2t1Nk9YcVlRUURRandmR3FmdGJCN2wyX3d3RWlpaDVCU1dqQXE0X3JQRDN1WnlXRjIyT2FZNW91dm1DR2VwWnpGNnlTNHdTNlNlVFc?oc=5",
       "signal_type": "news_discovery",
       "buying_intent_hint": false,
       "traffic": "",
@@ -635,22 +635,6 @@
       "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
     },
     {
-      "query": "Tayland'daki güzellik yarışmasında adaylar sahnede makyaj sildi - Yorumla",
-      "categories": [
-        "beauty"
-      ],
-      "published": "Mon, 14 Dec 2026 14:27:28 GMT",
-      "source_name": "Google News RSS",
-      "source": "https://news.google.com/rss/search?q=g%C3%BCzellik+OR+kozmetik+OR+cilt+bak%C4%B1m%C4%B1+OR+makyaj+OR+parf%C3%BCm+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
-      "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQRllKeGFLTmtreHRVbEk4MDBEVXVOQzFpT2FFM25uVlRDUDV6d281SEwzZHNtbWtsdHRsT1c3bFd5b1FvajhhMHdjaFpucGN4cEM2aU9FQ2piS1RrV05RVGxnQVVJOVlYbWl3Z2xMekdyQlpYS1hGNjdiS1dsdHY1Tml1TjRfMFAxTFJyczBuUHZuU0U5SHRRYnNJTTl1d1NZMHhjbQ?oc=5",
-      "signal_type": "news_discovery",
-      "buying_intent_hint": true,
-      "traffic": "",
-      "note": "Keşif sinyali; satış hacmi, stok veya fiyat doğrulaması değildir.",
-      "opportunity_score": 65,
-      "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
-    },
-    {
       "query": "Antalya’da 10. Uluslararası Kozmetik Kongresi başladı - https://www.ensondakika.com.tr/",
       "categories": [
         "beauty"
@@ -731,22 +715,6 @@
       "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
     },
     {
-      "query": "53 güzellik yarışmacısı canlı yayında makyajını sildi! İşte çok konuşulan makyajsız tur - Şok Gazetesi",
-      "categories": [
-        "beauty"
-      ],
-      "published": "Mon, 14 Dec 2026 12:32:04 GMT",
-      "source_name": "Google News RSS",
-      "source": "https://news.google.com/rss/search?q=g%C3%BCzellik+OR+kozmetik+OR+cilt+bak%C4%B1m%C4%B1+OR+makyaj+OR+parf%C3%BCm+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
-      "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOdEg5VG9iSGJNRUVsU3AwRjNJSkw3dEdodnc2NWR4dnZIeFJFYUJLcVdOYWdpSFBSV0E0NHlGNHBrN3k1ME5WMlJlNWVXeFdpNmFlZi1HYWpXdHF5ay1hQTR0Xzh1a2Z0UDUzZk1xc0dXNngza2VJM1ViaktGQTVKaEp0RmFQNkp2d3FoSlBmaGVuY0VRTncyTDZ5ZWxlbV9KYXdTMUtuRy1RMThoeUZ6bllJYjVrN19hMjdtS001bUJJdHZfRXBxbFh6eko?oc=5",
-      "signal_type": "news_discovery",
-      "buying_intent_hint": false,
-      "traffic": "",
-      "note": "Keşif sinyali; satış hacmi, stok veya fiyat doğrulaması değildir.",
-      "opportunity_score": 45,
-      "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
-    },
-    {
       "query": "Betül Küsmüş Şahin Bölgesel İncelme ve Güzellik Salonu yeni yerinde - Elbistanın Sesi",
       "categories": [
         "beauty"
@@ -755,6 +723,39 @@
       "source_name": "Google News RSS",
       "source": "https://news.google.com/rss/search?q=g%C3%BCzellik+OR+kozmetik+OR+cilt+bak%C4%B1m%C4%B1+OR+makyaj+OR+parf%C3%BCm+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
       "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNZzI3N3dFa01tMXVENGVJMHplM0NtZ2dBSFN2endzMnkweHk3Umtvbl9jRXgxVGg5MUVDX2VtZEJ2cllXdjBveFV5TGpNQXFJVjRla0h4ZzVUZjVtb0wwUTdKWlZzc2g0U1dFRjMyYkJQSE85bEhuQ0xCX2RYY1hiWXlTeXVSSndzcmk5ZUZFbHpOSi1HRTBwUE96THB4LXRRckxVa1F6cnJCMkJ2bWdxMk1aVdIBuAFBVV95cUxOQWlqNmFYbTdERzg0MHlaRk84Yk91S1dMYzhNMUhadEl0RHp3M1R5cGpmZGxRdU9sSWRrTFpOZnZQamhGM3BzbWlXS0xoS2htLWNHNGFibnVHZkJrd1N0WTdUSGpPMUloX2U5b0h6U2pVRDhlVXItd2pHLTZaQjF2X1lNOElOSXhUcEoyQldWai1RRjF0SF9kaTRKdkt2c1g5MjVTWHdwNGhqU2R3ZXhlZ0RhMWxqRzRV?oc=5",
+      "signal_type": "news_discovery",
+      "buying_intent_hint": false,
+      "traffic": "",
+      "note": "Keşif sinyali; satış hacmi, stok veya fiyat doğrulaması değildir.",
+      "opportunity_score": 45,
+      "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
+    },
+    {
+      "query": "Uzmanlar duşta yüz yıkarken su sıcaklığına dikkat edilmesini öneriyor - Yorumla.Net",
+      "categories": [
+        "fashion",
+        "beauty"
+      ],
+      "published": "Thu, 17 Dec 2026 19:54:55 GMT",
+      "source_name": "Google News RSS",
+      "source": "https://news.google.com/rss/search?q=g%C3%BCzellik+OR+kozmetik+OR+cilt+bak%C4%B1m%C4%B1+OR+makyaj+OR+parf%C3%BCm+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
+      "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNNDdFSFhjUjc5VzVaRjEzS1pidkI5SjkzRTZFMVBNTnMtaDJBdnpocE5ySXpLRHotNkRzTUpxWXp4b281ZE9FMGhZYnNIWjdSckY1Y1lYellZT3BjT3Y2akcxejIyYXhYQzVseEpQMUJkOTB3ckYybVdYMk8ySGRYbFI3SGlIcjdXZG5mWWhNeGZtbGdGamdsUmtJZDZnei0xckRqSXFLWDNQbmc?oc=5",
+      "signal_type": "news_discovery",
+      "buying_intent_hint": true,
+      "traffic": "",
+      "note": "Keşif sinyali; satış hacmi, stok veya fiyat doğrulaması değildir.",
+      "opportunity_score": 65,
+      "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
+    },
+    {
+      "query": "53 güzellik yarışmacısı canlı yayında makyajını sildi! İşte çok konuşulan makyajsız tur - Şok Gazetesi",
+      "categories": [
+        "beauty"
+      ],
+      "published": "Mon, 14 Dec 2026 12:32:04 GMT",
+      "source_name": "Google News RSS",
+      "source": "https://news.google.com/rss/search?q=g%C3%BCzellik+OR+kozmetik+OR+cilt+bak%C4%B1m%C4%B1+OR+makyaj+OR+parf%C3%BCm+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
+      "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOdEg5VG9iSGJNRUVsU3AwRjNJSkw3dEdodnc2NWR4dnZIeFJFYUJLcVdOYWdpSFBSV0E0NHlGNHBrN3k1ME5WMlJlNWVXeFdpNmFlZi1HYWpXdHF5ay1hQTR0Xzh1a2Z0UDUzZk1xc0dXNngza2VJM1ViaktGQTVKaEp0RmFQNkp2d3FoSlBmaGVuY0VRTncyTDZ5ZWxlbV9KYXdTMUtuRy1RMThoeUZ6bllJYjVrN19hMjdtS001bUJJdHZfRXBxbFh6eko?oc=5",
       "signal_type": "news_discovery",
       "buying_intent_hint": false,
       "traffic": "",
@@ -1056,7 +1057,7 @@
       "categories": [
         "fashion"
       ],
-      "published": "Thu, 17 Dec 2026 21:09:57 GMT",
+      "published": "Fri, 18 Dec 2026 00:12:09 GMT",
       "source_name": "Google News RSS",
       "source": "https://news.google.com/rss/search?q=moda+OR+sneaker+OR+%C3%A7anta+OR+ayakkab%C4%B1+OR+giyim+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
       "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNMW5NQ0EwM19EeWszcERQR20xVEl5MF9tT2lyMjdGbzZZRjdVN3dra2VIcEFMVDRBbk4xX1M4SmRoamhkRDFIWVlXa3hkOWRmZnNDOGJUM1h5VjZDRU9YSENGMTNudEFDSTVoZjl5QklXQ0JoaE1PMTFhQlpoNUtnMVVVSmZMVkRzbEZrbkx5ckNIVVVrcThIVg?oc=5",
@@ -1100,6 +1101,22 @@
       "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
     },
     {
+      "query": "A101'de satışa çıkan milyonluk lüks çanta tartışma yarattı - Dünya Gazetesi",
+      "categories": [
+        "fashion"
+      ],
+      "published": "Thu, 17 Dec 2026 06:28:00 GMT",
+      "source_name": "Google News RSS",
+      "source": "https://news.google.com/rss/search?q=moda+OR+sneaker+OR+%C3%A7anta+OR+ayakkab%C4%B1+OR+giyim+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
+      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQR1JiUkNsekd0MU1CU05GOXlVZ2dOZXRsdkZ4ZURaczBCYktEcjFJS0RFNmZOTE44WXVzanR6eHc1b3F6ZmJBeDJOenpJRThVZ1V0OUFwaUlhSHdLeXZXZTJGZVlEZFJuQVFvTTRjWUdOTlJ1NDZtRlIzajV3SFR1WVNlRHlSd3lpdWRWekJwRFZjRHFOTW82cmVYS0ZKTTZVTzdn?oc=5",
+      "signal_type": "news_discovery",
+      "buying_intent_hint": false,
+      "traffic": "",
+      "note": "Keşif sinyali; satış hacmi, stok veya fiyat doğrulaması değildir.",
+      "opportunity_score": 45,
+      "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
+    },
+    {
       "query": "Lüks moda ürünleri gardıroptan çıkıp yatırım aracına dönüşüyor - Anadolu Ajansı",
       "categories": [
         "fashion"
@@ -1140,22 +1157,6 @@
       "source_name": "Google News RSS",
       "source": "https://news.google.com/rss/search?q=moda+OR+sneaker+OR+%C3%A7anta+OR+ayakkab%C4%B1+OR+giyim+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
       "url": "https://news.google.com/rss/articles/CBMihAJBVV95cUxOX2lZTG5RcGN5akxQdHVVU3hLZnd6RGRTU1pPWE4zX2Z6UUdrYlNlNGVSZUg5eExjcVc3QmJhcTBPV285dXpWYWE1UE5jcC1HQ2YxUFp3S0s0aVlEcExBYXF2ZFFmUUZmblkwY1JSYVJ4RjZ6V0J1eWpyTFVLNDA4VTlEWmtXYTU5emhQR3U1V0puUVlMRkxsZUhVdlU4c0M0MzJZRi1XSk9IXzU2Ykc5Tl85VnhHRC1RWW54aUlrcWdzSXpkVkZGRnJva0dObGlZTnVTdVBNSTlvRjc4WkthMHRuNGpVM1NwalZZeWlieGhZaW5BVlhHTVlDMzFfaUFERGVLRA?oc=5",
-      "signal_type": "news_discovery",
-      "buying_intent_hint": false,
-      "traffic": "",
-      "note": "Keşif sinyali; satış hacmi, stok veya fiyat doğrulaması değildir.",
-      "opportunity_score": 45,
-      "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
-    },
-    {
-      "query": "A101'de satışa çıkan milyonluk lüks çanta tartışma yarattı - Dünya Gazetesi",
-      "categories": [
-        "fashion"
-      ],
-      "published": "Thu, 17 Dec 2026 06:28:00 GMT",
-      "source_name": "Google News RSS",
-      "source": "https://news.google.com/rss/search?q=moda+OR+sneaker+OR+%C3%A7anta+OR+ayakkab%C4%B1+OR+giyim+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
-      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQR1JiUkNsekd0MU1CU05GOXlVZ2dOZXRsdkZ4ZURaczBCYktEcjFJS0RFNmZOTE44WXVzanR6eHc1b3F6ZmJBeDJOenpJRThVZ1V0OUFwaUlhSHdLeXZXZTJGZVlEZFJuQVFvTTRjWUdOTlJ1NDZtRlIzajV3SFR1WVNlRHlSd3lpdWRWekJwRFZjRHFOTW82cmVYS0ZKTTZVTzdn?oc=5",
       "signal_type": "news_discovery",
       "buying_intent_hint": false,
       "traffic": "",
@@ -1245,6 +1246,22 @@
       "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
     },
     {
+      "query": "A101’de 1 milyon 249 bin TL’ye Hermès çanta satılacak - gdh dijital",
+      "categories": [
+        "fashion"
+      ],
+      "published": "Thu, 17 Dec 2026 10:25:44 GMT",
+      "source_name": "Google News RSS",
+      "source": "https://news.google.com/rss/search?q=moda+OR+sneaker+OR+%C3%A7anta+OR+ayakkab%C4%B1+OR+giyim+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
+      "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPWHZxZ1VJNUlrczh1Z3FOTnJIRDNFU01TVlVCa0J3bGh0czNqT3FYMEF3RHZMWnMwTHIwTDhhd0VBajlGbWZlWG9fYzVQd0p5UEFYLXBDY1pienktQU5DeTdQWF9yNkg3YzVMN1pxRndlc01ZellQWndDUlIwX1RPY180ZEY2SnBGX3NURGxUcEZIdWdzcVNhSmpn?oc=5",
+      "signal_type": "news_discovery",
+      "buying_intent_hint": false,
+      "traffic": "",
+      "note": "Keşif sinyali; satış hacmi, stok veya fiyat doğrulaması değildir.",
+      "opportunity_score": 45,
+      "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
+    },
+    {
       "query": "Market raflarına dünyaca ünlü çanta! Fiyatı dudak uçuklattı - Sözcü Gazetesi",
       "categories": [
         "fashion"
@@ -1285,22 +1302,6 @@
       "source_name": "Google News RSS",
       "source": "https://news.google.com/rss/search?q=moda+OR+sneaker+OR+%C3%A7anta+OR+ayakkab%C4%B1+OR+giyim+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
       "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNQjhfMjIzWXh2TnhVcjZQTl9YUTFSRy1nN3R0NHJENElRSzV4WUN6VTNYTC15TjBJSDF3SVladWthQXB4ZlpKS1FULXpDY081ZDhCZ1htM0tOZkhaYTIzWXdvaW1wZTB5M1luRFhLa1YwaUtpb3EwSTdmelpnSktxcVBOQWY4WHJOdFJOUEE5X1k?oc=5",
-      "signal_type": "news_discovery",
-      "buying_intent_hint": false,
-      "traffic": "",
-      "note": "Keşif sinyali; satış hacmi, stok veya fiyat doğrulaması değildir.",
-      "opportunity_score": 45,
-      "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
-    },
-    {
-      "query": "A101’de 1 milyon 249 bin TL’ye Hermès çanta satılacak - gdh dijital",
-      "categories": [
-        "fashion"
-      ],
-      "published": "Thu, 17 Dec 2026 10:25:44 GMT",
-      "source_name": "Google News RSS",
-      "source": "https://news.google.com/rss/search?q=moda+OR+sneaker+OR+%C3%A7anta+OR+ayakkab%C4%B1+OR+giyim+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
-      "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPWHZxZ1VJNUlrczh1Z3FOTnJIRDNFU01TVlVCa0J3bGh0czNqT3FYMEF3RHZMWnMwTHIwTDhhd0VBajlGbWZlWG9fYzVQd0p5UEFYLXBDY1pienktQU5DeTdQWF9yNkg3YzVMN1pxRndlc01ZellQWndDUlIwX1RPY180ZEY2SnBGX3NURGxUcEZIdWdzcVNhSmpn?oc=5",
       "signal_type": "news_discovery",
       "buying_intent_hint": false,
       "traffic": "",
@@ -1357,22 +1358,6 @@
       "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
     },
     {
-      "query": "Abdullah Kiğılı kimdir, neden öldü? Kiğılı giyim mağazalarının kurucusu Abdullah Kiğılı'nın hayatı - NTV Haber",
-      "categories": [
-        "fashion"
-      ],
-      "published": "Mon, 14 Dec 2026 07:34:24 GMT",
-      "source_name": "Google News RSS",
-      "source": "https://news.google.com/rss/search?q=moda+OR+sneaker+OR+%C3%A7anta+OR+ayakkab%C4%B1+OR+giyim+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
-      "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxQcEc4ckV4RUNNR09QN2hyVnJ3NGU4YTR4N1FZTFVYTVRuZ1hYQTQxem5UN3I3SE1PT1RaSDFWakd2YUNYSWNrVU05RkVpYTBDMUxHRDlybnRXd3RlUTlNa0I5SHNZNDR0WWFUcFZMVUVHMVphV0lsNTUyQjhVYkc2eUg0RGJIbTJpOEczY0pQaFNMMk43UUF2ZWczZVlEbGowVEZUUG9DYWU5YjVOMG8wS1dKekozUk5WbDFSX0NhMzhpMUR2bEphcGdjS1V4YVHSAdQBQVVfeXFMTmltT19TaGY2MlZCSUJiRmVucWJBOGtXajU5c3BnLTdCblNJaXlkcTVrck9tbVdKeWFjS0x0MzVqem1ESEUyLUEzZ3NuaXB0cDRPN0h2emVvRjNVWE11UXJuR2xnbFhvNnUxc2hyd3FzVUE4UXVCNWhDbG9iUThYdU5ENV9xQXFBdEZLN2lUaU5admhSQi1xUlk5bHBWbWN3Q21fdjE3bjQtbDlBMHBybHQybG1hQ3ZaVTRLMGluMEl0cnAzdjdzVXVVcmp3dDU2V0ZsMUc?oc=5",
-      "signal_type": "news_discovery",
-      "buying_intent_hint": false,
-      "traffic": "",
-      "note": "Keşif sinyali; satış hacmi, stok veya fiyat doğrulaması değildir.",
-      "opportunity_score": 45,
-      "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
-    },
-    {
       "query": "AB giyim pazarındaki kayıp 2 yılda 2,5 puan - Ekonomim",
       "categories": [
         "fashion"
@@ -1389,78 +1374,14 @@
       "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
     },
     {
-      "query": "Abdullah Kiğılı kaç yaşında, neden öldü? Kiğılı giyim mağazaları kurucusu kimdir nereli? - Sözcü Gazetesi",
+      "query": "Abdullah Kiğılı kimdir, neden öldü? Kiğılı giyim mağazalarının kurucusu Abdullah Kiğılı'nın hayatı - NTV Haber",
       "categories": [
         "fashion"
       ],
-      "published": "Mon, 14 Dec 2026 07:13:00 GMT",
+      "published": "Mon, 14 Dec 2026 07:34:24 GMT",
       "source_name": "Google News RSS",
       "source": "https://news.google.com/rss/search?q=moda+OR+sneaker+OR+%C3%A7anta+OR+ayakkab%C4%B1+OR+giyim+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
-      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPQzBLNGYxNjJZeFQtVHV4OGNzWlZtTzhveUNxaTFQNFhtaGNUV2lMTFhvanlwTzdzV0pySXBMY3JMcEJ0NkRRVXVjaV9jMmlNaTBacXppNzFLbXlFMjI0VFRtUUxUblBPck1lRHd0N1JIdDFpQS14MnZ6akxZT1RPaHBIMEl4Mm9wV1pWZWEwXzZmc2pneTZjdXVNVE5lQjNCSXNTRE55M2VRY3VLb3FqQ3ZoM3llR1FZYVE?oc=5",
-      "signal_type": "news_discovery",
-      "buying_intent_hint": false,
-      "traffic": "",
-      "note": "Keşif sinyali; satış hacmi, stok veya fiyat doğrulaması değildir.",
-      "opportunity_score": 45,
-      "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
-    },
-    {
-      "query": "Askeri personelin giyim kuşam istihkakı değişti! 49 kalemlik liste Resmi Gazete'de - Ses Kocaeli Gazetesi",
-      "categories": [
-        "fashion"
-      ],
-      "published": "Thu, 17 Dec 2026 06:10:00 GMT",
-      "source_name": "Google News RSS",
-      "source": "https://news.google.com/rss/search?q=moda+OR+sneaker+OR+%C3%A7anta+OR+ayakkab%C4%B1+OR+giyim+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
-      "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPTUR1Zk5ld2p2WC1lVWhzX095bTc5V2FIRnJPQnl2dVljcXJ5T1d4czhNcWVCTUNISC1VRUwycGxsaUFfeFNDd3hqTC01d2J1M0tGRTdibnZzTWxPSGVxc2FWcWhldnhkT3JmeVhaMVdPeHhOcVJONWhaa0NzMFEtOHRacmQ5bjJrM25KbGpnU08wMXk2dTMteEwtMDhodXhBRDdBV0xtVGRKemxCazExaWc1dDl1bEI4ZEdsSDdFNNIBxAFBVV95cUxQeGdpSktkUFB4VDVyWHBfRWJXRVpvclBWZUJwRl9zdGgzc05VcEMwUlBIOXZzcWdKd3FZRG5tZ1RBdWUwSjktak5BbG1YUU5LbGQ4LVpvdW14LXR1dzZwemZhbmIwcE9JSmlxczVMSjEzY2kxR1ZtVTdvZ0ZfbGwxYk1tLUVrSUpSZjRjQ2w4LUgtZklnd2d3M2hJczdvcDZrOUJyeVJFQnFiV3ByYjNZbXJ0RFVYTzM0T3VtZHRKVHZwN2ht?oc=5",
-      "signal_type": "news_discovery",
-      "buying_intent_hint": false,
-      "traffic": "",
-      "note": "Keşif sinyali; satış hacmi, stok veya fiyat doğrulaması değildir.",
-      "opportunity_score": 45,
-      "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
-    },
-    {
-      "query": "A101’de 1 milyon 249 bin TL’lik Hermès Birkin çanta satışa çıktı - İlke TV",
-      "categories": [
-        "fashion"
-      ],
-      "published": "Thu, 17 Dec 2026 08:30:19 GMT",
-      "source_name": "Google News RSS",
-      "source": "https://news.google.com/rss/search?q=moda+OR+sneaker+OR+%C3%A7anta+OR+ayakkab%C4%B1+OR+giyim+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
-      "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQUVdBcU96Q0p2a0szUzhBSWE0MDlXYTR1RndYWlJEci1aTzRaQTJ1UEtYQXE0VFRrTFVlWW9LU2dEY1FrR2xxc3ZTQlhwbHpMby05Y0F4X0FoY2U3T1RvLVRnX1pteHphQXBLU1hqMXBFWXdGY1dheHN1QzhEZXFFenVNbkE5UkV3ZDNPNmJn?oc=5",
-      "signal_type": "news_discovery",
-      "buying_intent_hint": false,
-      "traffic": "",
-      "note": "Keşif sinyali; satış hacmi, stok veya fiyat doğrulaması değildir.",
-      "opportunity_score": 45,
-      "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
-    },
-    {
-      "query": "Hermès Hermès olalı böyle zulüm görmedi - Odatv",
-      "categories": [
-        "fashion"
-      ],
-      "published": "Thu, 17 Dec 2026 10:43:00 GMT",
-      "source_name": "Google News RSS",
-      "source": "https://news.google.com/rss/search?q=moda+OR+sneaker+OR+%C3%A7anta+OR+ayakkab%C4%B1+OR+giyim+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
-      "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQZXlUejgxYjczb256WVJ5RXZRWDlMX3IxVkJYSFhCNHBjSkM0T2dtM2lPcmE1ZHdqanNzTk16Rk5kTkptUUlVMzJ4WVUxTFliNEE1WElmZGxzR2l5T013ZE1kcDJSX3YzdWYzV2ZySFI2eEVPZVc4bnVFRDZCcFk0RHNGNnFvbXpFcE9KVGNoVkwxeXZZMWlKYlM0Tjd6aFppR0IyYy1KRTN6bGdMTVBsY0lLY1BIWlVXdjR3?oc=5",
-      "signal_type": "news_discovery",
-      "buying_intent_hint": false,
-      "traffic": "",
-      "note": "Keşif sinyali; satış hacmi, stok veya fiyat doğrulaması değildir.",
-      "opportunity_score": 45,
-      "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
-    },
-    {
-      "query": "Temperley London, yatak çarşafı koleksiyonu sunan en son moda markasıdır - FashionNetwork France",
-      "categories": [
-        "fashion"
-      ],
-      "published": "Thu, 17 Dec 2026 07:19:18 GMT",
-      "source_name": "Google News RSS",
-      "source": "https://news.google.com/rss/search?q=moda+OR+sneaker+OR+%C3%A7anta+OR+ayakkab%C4%B1+OR+giyim+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
-      "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNbjhTZnh4QWZTOGFRaFJjdVJGUGJNYnRSTE5VVUFuX0ctVHpKaW9qN0tNMHFpREg4UEY1T1Q0T1VraE5PejdVZXUzOWJGN3piSldJSFU2ZnR4bmNEMTQxV051QnlMeFBBOGh1NGN0QU5qNDRtQlozUE9tZExsNjNuN1g3Y3RWclI4ZTIyQTMtbDJ1Tll6Y2JWeGhYTEEtNjZCUG9PX1BKQmEyWlVGOFlTWHRhcHF2Y0R5dVRn?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxQcEc4ckV4RUNNR09QN2hyVnJ3NGU4YTR4N1FZTFVYTVRuZ1hYQTQxem5UN3I3SE1PT1RaSDFWakd2YUNYSWNrVU05RkVpYTBDMUxHRDlybnRXd3RlUTlNa0I5SHNZNDR0WWFUcFZMVUVHMVphV0lsNTUyQjhVYkc2eUg0RGJIbTJpOEczY0pQaFNMMk43UUF2ZWczZVlEbGowVEZUUG9DYWU5YjVOMG8wS1dKekozUk5WbDFSX0NhMzhpMUR2bEphcGdjS1V4YVHSAdQBQVVfeXFMTmltT19TaGY2MlZCSUJiRmVucWJBOGtXajU5c3BnLTdCblNJaXlkcTVrck9tbVdKeWFjS0x0MzVqem1ESEUyLUEzZ3NuaXB0cDRPN0h2emVvRjNVWE11UXJuR2xnbFhvNnUxc2hyd3FzVUE4UXVCNWhDbG9iUThYdU5ENV9xQXFBdEZLN2lUaU5admhSQi1xUlk5bHBWbWN3Q21fdjE3bjQtbDlBMHBybHQybG1hQ3ZaVTRLMGluMEl0cnAzdjdzVXVVcmp3dDU2V0ZsMUc?oc=5",
       "signal_type": "news_discovery",
       "buying_intent_hint": false,
       "traffic": "",
@@ -1485,6 +1406,86 @@
       "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
     },
     {
+      "query": "Askeri personelin giyim kuşam istihkakı değişti! 49 kalemlik liste Resmi Gazete'de - Ses Kocaeli Gazetesi",
+      "categories": [
+        "fashion"
+      ],
+      "published": "Thu, 17 Dec 2026 06:10:00 GMT",
+      "source_name": "Google News RSS",
+      "source": "https://news.google.com/rss/search?q=moda+OR+sneaker+OR+%C3%A7anta+OR+ayakkab%C4%B1+OR+giyim+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
+      "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPTUR1Zk5ld2p2WC1lVWhzX095bTc5V2FIRnJPQnl2dVljcXJ5T1d4czhNcWVCTUNISC1VRUwycGxsaUFfeFNDd3hqTC01d2J1M0tGRTdibnZzTWxPSGVxc2FWcWhldnhkT3JmeVhaMVdPeHhOcVJONWhaa0NzMFEtOHRacmQ5bjJrM25KbGpnU08wMXk2dTMteEwtMDhodXhBRDdBV0xtVGRKemxCazExaWc1dDl1bEI4ZEdsSDdFNNIBxAFBVV95cUxQeGdpSktkUFB4VDVyWHBfRWJXRVpvclBWZUJwRl9zdGgzc05VcEMwUlBIOXZzcWdKd3FZRG5tZ1RBdWUwSjktak5BbG1YUU5LbGQ4LVpvdW14LXR1dzZwemZhbmIwcE9JSmlxczVMSjEzY2kxR1ZtVTdvZ0ZfbGwxYk1tLUVrSUpSZjRjQ2w4LUgtZklnd2d3M2hJczdvcDZrOUJyeVJFQnFiV3ByYjNZbXJ0RFVYTzM0T3VtZHRKVHZwN2ht?oc=5",
+      "signal_type": "news_discovery",
+      "buying_intent_hint": false,
+      "traffic": "",
+      "note": "Keşif sinyali; satış hacmi, stok veya fiyat doğrulaması değildir.",
+      "opportunity_score": 45,
+      "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
+    },
+    {
+      "query": "Abdullah Kiğılı kaç yaşında, neden öldü? Kiğılı giyim mağazaları kurucusu kimdir nereli? - Sözcü Gazetesi",
+      "categories": [
+        "fashion"
+      ],
+      "published": "Mon, 14 Dec 2026 07:13:00 GMT",
+      "source_name": "Google News RSS",
+      "source": "https://news.google.com/rss/search?q=moda+OR+sneaker+OR+%C3%A7anta+OR+ayakkab%C4%B1+OR+giyim+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
+      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPQzBLNGYxNjJZeFQtVHV4OGNzWlZtTzhveUNxaTFQNFhtaGNUV2lMTFhvanlwTzdzV0pySXBMY3JMcEJ0NkRRVXVjaV9jMmlNaTBacXppNzFLbXlFMjI0VFRtUUxUblBPck1lRHd0N1JIdDFpQS14MnZ6akxZT1RPaHBIMEl4Mm9wV1pWZWEwXzZmc2pneTZjdXVNVE5lQjNCSXNTRE55M2VRY3VLb3FqQ3ZoM3llR1FZYVE?oc=5",
+      "signal_type": "news_discovery",
+      "buying_intent_hint": false,
+      "traffic": "",
+      "note": "Keşif sinyali; satış hacmi, stok veya fiyat doğrulaması değildir.",
+      "opportunity_score": 45,
+      "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
+    },
+    {
+      "query": "Hermès Hermès olalı böyle zulüm görmedi - Odatv",
+      "categories": [
+        "fashion"
+      ],
+      "published": "Thu, 17 Dec 2026 10:43:00 GMT",
+      "source_name": "Google News RSS",
+      "source": "https://news.google.com/rss/search?q=moda+OR+sneaker+OR+%C3%A7anta+OR+ayakkab%C4%B1+OR+giyim+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
+      "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQZXlUejgxYjczb256WVJ5RXZRWDlMX3IxVkJYSFhCNHBjSkM0T2dtM2lPcmE1ZHdqanNzTk16Rk5kTkptUUlVMzJ4WVUxTFliNEE1WElmZGxzR2l5T013ZE1kcDJSX3YzdWYzV2ZySFI2eEVPZVc4bnVFRDZCcFk0RHNGNnFvbXpFcE9KVGNoVkwxeXZZMWlKYlM0Tjd6aFppR0IyYy1KRTN6bGdMTVBsY0lLY1BIWlVXdjR3?oc=5",
+      "signal_type": "news_discovery",
+      "buying_intent_hint": false,
+      "traffic": "",
+      "note": "Keşif sinyali; satış hacmi, stok veya fiyat doğrulaması değildir.",
+      "opportunity_score": 45,
+      "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
+    },
+    {
+      "query": "A101’de 1 milyon 249 bin TL’lik Hermès Birkin çanta satışa çıktı - İlke TV",
+      "categories": [
+        "fashion"
+      ],
+      "published": "Thu, 17 Dec 2026 08:30:19 GMT",
+      "source_name": "Google News RSS",
+      "source": "https://news.google.com/rss/search?q=moda+OR+sneaker+OR+%C3%A7anta+OR+ayakkab%C4%B1+OR+giyim+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
+      "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQUVdBcU96Q0p2a0szUzhBSWE0MDlXYTR1RndYWlJEci1aTzRaQTJ1UEtYQXE0VFRrTFVlWW9LU2dEY1FrR2xxc3ZTQlhwbHpMby05Y0F4X0FoY2U3T1RvLVRnX1pteHphQXBLU1hqMXBFWXdGY1dheHN1QzhEZXFFenVNbkE5UkV3ZDNPNmJn?oc=5",
+      "signal_type": "news_discovery",
+      "buying_intent_hint": false,
+      "traffic": "",
+      "note": "Keşif sinyali; satış hacmi, stok veya fiyat doğrulaması değildir.",
+      "opportunity_score": 45,
+      "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
+    },
+    {
+      "query": "Temperley London, yatak çarşafı koleksiyonu sunan en son moda markasıdır - FashionNetwork France",
+      "categories": [
+        "fashion"
+      ],
+      "published": "Thu, 17 Dec 2026 07:19:18 GMT",
+      "source_name": "Google News RSS",
+      "source": "https://news.google.com/rss/search?q=moda+OR+sneaker+OR+%C3%A7anta+OR+ayakkab%C4%B1+OR+giyim+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
+      "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNbjhTZnh4QWZTOGFRaFJjdVJGUGJNYnRSTE5VVUFuX0ctVHpKaW9qN0tNMHFpREg4UEY1T1Q0T1VraE5PejdVZXUzOWJGN3piSldJSFU2ZnR4bmNEMTQxV051QnlMeFBBOGh1NGN0QU5qNDRtQlozUE9tZExsNjNuN1g3Y3RWclI4ZTIyQTMtbDJ1Tll6Y2JWeGhYTEEtNjZCUG9PX1BKQmEyWlVGOFlTWHRhcHF2Y0R5dVRn?oc=5",
+      "signal_type": "news_discovery",
+      "buying_intent_hint": false,
+      "traffic": "",
+      "note": "Keşif sinyali; satış hacmi, stok veya fiyat doğrulaması değildir.",
+      "opportunity_score": 45,
+      "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
+    },
+    {
       "query": "1 milyon 249 bin TL’lik çanta zincir markette satışa çıktı - Yeni Asır",
       "categories": [
         "fashion"
@@ -1493,38 +1494,6 @@
       "source_name": "Google News RSS",
       "source": "https://news.google.com/rss/search?q=moda+OR+sneaker+OR+%C3%A7anta+OR+ayakkab%C4%B1+OR+giyim+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
       "url": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxOVFRzOWNidXZtb3pIU05mTWUwV2stT1d3M2dQNmNqMVY5d2JNNDQzQTlxTVZXSlJuZ2NlVVRuWGhVUm5HYVA4RjVFVGN6aTRJYmlnaFh3NjR5SEZRNkZuRFdIdUpfaHZHMjFRQTB2QTRaVl9XeTFFODliRlkyTkdacDlnbmNoV2p5TkxIUHd4aDIyQV9qVlBWQlJhX21nMGJWNklYNGpMaHR0QkdEeTlMdWxDam83TVpvbmliMVRmNGRsWlF6bHFUNnRmQkNjdXBCS0FMTXBNZFhucUZfYWV3aWJPVmJJemdteDdSOGMyQTRjdw?oc=5",
-      "signal_type": "news_discovery",
-      "buying_intent_hint": false,
-      "traffic": "",
-      "note": "Keşif sinyali; satış hacmi, stok veya fiyat doğrulaması değildir.",
-      "opportunity_score": 45,
-      "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
-    },
-    {
-      "query": "A101’de 1 milyon 249 bin TL’lik Birkin çanta yok sattı: Hermès’in Türkiye birimi satışı inceliyor - Serbestiyet",
-      "categories": [
-        "fashion"
-      ],
-      "published": "Thu, 17 Dec 2026 18:24:49 GMT",
-      "source_name": "Google News RSS",
-      "source": "https://news.google.com/rss/search?q=moda+OR+sneaker+OR+%C3%A7anta+OR+ayakkab%C4%B1+OR+giyim+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
-      "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxOQVZ0ZVU4T1hwcGhCVDgzRXp1bjY2RExjeDFuNFpzc0dSR2RQLVIxSVNIRlVkOTZTenlWRTBZcFpMMGJ3Y1h2dVVxSU03SXFTVnJTNUtzYzUwdUk0X09SRGNmMmxQaUpUb0R0d3BUU2dMTTZQX2pjaFlkRTdJN0Y1VW9JYmJWLUQtWXFOX04yXzRxNEJyVUdPZWs0QWpTLURSZ3NqZE5XcDBQWjRnQjJXS3U0a3N2UzNMc08tRG14anBoX0lNOWxONW95clBIWHc?oc=5",
-      "signal_type": "news_discovery",
-      "buying_intent_hint": false,
-      "traffic": "",
-      "note": "Keşif sinyali; satış hacmi, stok veya fiyat doğrulaması değildir.",
-      "opportunity_score": 45,
-      "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
-    },
-    {
-      "query": "A101’de 1 milyon 249 bin liralık Hermès çanta kapışıldı! Saat 09.05’te stoklar tükenmişti - Gıda Bülteni",
-      "categories": [
-        "fashion"
-      ],
-      "published": "Thu, 17 Dec 2026 07:17:00 GMT",
-      "source_name": "Google News RSS",
-      "source": "https://news.google.com/rss/search?q=moda+OR+sneaker+OR+%C3%A7anta+OR+ayakkab%C4%B1+OR+giyim+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
-      "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOa1pud2JqZFNIRTlKQk9pTEV2VTVUeUdQcWoxcGJzX1V5QzVJVDYteVZJRGliMjRDWjFDcncwWHZnUXplalBmQ2ZxYVpWZThuY3Nxa3ByWmlOZmVXSXU3QnI0TVRLbVBBUlNrNFR3Nl9pUkxJUnlqSkJWZVNxZE1uWmVaa2dhbG5VWnFqSnFiQ0FvcXYxN3VDRjRjZ0MxYkNKT25oWm1NN1JfZXRteVY1alF3LVJvVGl2SHhMSXVuOG9jdw?oc=5",
       "signal_type": "news_discovery",
       "buying_intent_hint": false,
       "traffic": "",
@@ -1549,14 +1518,30 @@
       "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
     },
     {
-      "query": "Lüks çanta ve saatler yatırım aracına dönüşüyor: Bazı modellerin ikinci el değeri 10 yılda yüzde 924 arttı - CNN Türk",
+      "query": "A101’de 1 milyon 249 bin liralık Hermès çanta kapışıldı! Saat 09.05’te stoklar tükenmişti - Gıda Bülteni",
       "categories": [
         "fashion"
       ],
-      "published": "Wed, 16 Dec 2026 09:59:58 GMT",
+      "published": "Thu, 17 Dec 2026 07:17:00 GMT",
       "source_name": "Google News RSS",
       "source": "https://news.google.com/rss/search?q=moda+OR+sneaker+OR+%C3%A7anta+OR+ayakkab%C4%B1+OR+giyim+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
-      "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxQd2tydW8tMG5IRnlOUmw4R2dqSHZ5Z0llTk9MRDdQczg4alRZLS1QTGN5X0ZMTlJ4VTh6VWYyV1ROT181SnNSd2Q5ZUNXR0R6VEcyMzBBWUZycWFzMEZCeHI3MFNkVk9INFNZQ0wyYzJ6c0tDbFdzdUR2aGIxRzBMNmNKOEZjNlgwN2JtbjBsaUdkYVZoSFRQUmY0RXVicGY4QkZpTVE1a251QllUNDhTdm9KRDgzd3RzMDJBWVA0WlVzLWR6ZTFGZ1lDRDg4RGJrb0hUS0FxV2JpN3ZWVmc?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOa1pud2JqZFNIRTlKQk9pTEV2VTVUeUdQcWoxcGJzX1V5QzVJVDYteVZJRGliMjRDWjFDcncwWHZnUXplalBmQ2ZxYVpWZThuY3Nxa3ByWmlOZmVXSXU3QnI0TVRLbVBBUlNrNFR3Nl9pUkxJUnlqSkJWZVNxZE1uWmVaa2dhbG5VWnFqSnFiQ0FvcXYxN3VDRjRjZ0MxYkNKT25oWm1NN1JfZXRteVY1alF3LVJvVGl2SHhMSXVuOG9jdw?oc=5",
+      "signal_type": "news_discovery",
+      "buying_intent_hint": false,
+      "traffic": "",
+      "note": "Keşif sinyali; satış hacmi, stok veya fiyat doğrulaması değildir.",
+      "opportunity_score": 45,
+      "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
+    },
+    {
+      "query": "A101’de 1 milyon 249 bin TL’lik Birkin çanta yok sattı: Hermès’in Türkiye birimi satışı inceliyor - Serbestiyet",
+      "categories": [
+        "fashion"
+      ],
+      "published": "Thu, 17 Dec 2026 18:24:49 GMT",
+      "source_name": "Google News RSS",
+      "source": "https://news.google.com/rss/search?q=moda+OR+sneaker+OR+%C3%A7anta+OR+ayakkab%C4%B1+OR+giyim+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
+      "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxOQVZ0ZVU4T1hwcGhCVDgzRXp1bjY2RExjeDFuNFpzc0dSR2RQLVIxSVNIRlVkOTZTenlWRTBZcFpMMGJ3Y1h2dVVxSU03SXFTVnJTNUtzYzUwdUk0X09SRGNmMmxQaUpUb0R0d3BUU2dMTTZQX2pjaFlkRTdJN0Y1VW9JYmJWLUQtWXFOX04yXzRxNEJyVUdPZWs0QWpTLURSZ3NqZE5XcDBQWjRnQjJXS3U0a3N2UzNMc08tRG14anBoX0lNOWxONW95clBIWHc?oc=5",
       "signal_type": "news_discovery",
       "buying_intent_hint": false,
       "traffic": "",
@@ -1581,14 +1566,14 @@
       "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
     },
     {
-      "query": "Dünyaca ünlü spor giyim devine ortağından 30 milyon euroluk darbe - Dünya Gazetesi",
+      "query": "Lüks çanta ve saatler yatırım aracına dönüşüyor: Bazı modellerin ikinci el değeri 10 yılda yüzde 924 arttı - CNN Türk",
       "categories": [
         "fashion"
       ],
-      "published": "Sat, 12 Dec 2026 19:41:00 GMT",
+      "published": "Wed, 16 Dec 2026 09:59:58 GMT",
       "source_name": "Google News RSS",
       "source": "https://news.google.com/rss/search?q=moda+OR+sneaker+OR+%C3%A7anta+OR+ayakkab%C4%B1+OR+giyim+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
-      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPUTN5RzI5QXNsbHR6QUhxdDhGMXdVaHNsQmkzUUpxaEV2WV9zWDVXY1hLdkRWNVpxWTBPdmdpUTlfQzByZzQ0R282X0JFUDdyUlN0ME1MT0did0hVbWxzaHcwMGt6YjdDa3M2OENIRTh2a3FCNUs2NnRGaHB5X2JkUXNUQW53Z0ZYLUNuNFpfUVMzMkFLZ2w3ZXZ4RU5WY3hhbzZBZENta0tvN0liRkVocQ?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxQd2tydW8tMG5IRnlOUmw4R2dqSHZ5Z0llTk9MRDdQczg4alRZLS1QTGN5X0ZMTlJ4VTh6VWYyV1ROT181SnNSd2Q5ZUNXR0R6VEcyMzBBWUZycWFzMEZCeHI3MFNkVk9INFNZQ0wyYzJ6c0tDbFdzdUR2aGIxRzBMNmNKOEZjNlgwN2JtbjBsaUdkYVZoSFRQUmY0RXVicGY4QkZpTVE1a251QllUNDhTdm9KRDgzd3RzMDJBWVA0WlVzLWR6ZTFGZ1lDRDg4RGJrb0hUS0FxV2JpN3ZWVmc?oc=5",
       "signal_type": "news_discovery",
       "buying_intent_hint": false,
       "traffic": "",
@@ -1605,6 +1590,22 @@
       "source_name": "Google News RSS",
       "source": "https://news.google.com/rss/search?q=moda+OR+sneaker+OR+%C3%A7anta+OR+ayakkab%C4%B1+OR+giyim+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
       "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPc205V2R4SG5nVmYwUDdmay0yTTlwRC1WTlRQeGZuZW9kdHQ4WkZJeFRCUEdla2d5UVgxb3VOLVpiNVVCekY4d193TjdiZ3VPSnVhLXJMZXM5M01XOURmTEJsY240X08zMWZlcF9USzN5T0ZmTDlEYlFLSVhiWTU4QlFfSEV1bDBkTWRYNmVRR09PeXlKY1hfU2t1WVRXMzBSdkZENnpUTzhGZjhaV2c?oc=5",
+      "signal_type": "news_discovery",
+      "buying_intent_hint": false,
+      "traffic": "",
+      "note": "Keşif sinyali; satış hacmi, stok veya fiyat doğrulaması değildir.",
+      "opportunity_score": 45,
+      "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
+    },
+    {
+      "query": "Dünyaca ünlü spor giyim devine ortağından 30 milyon euroluk darbe - Dünya Gazetesi",
+      "categories": [
+        "fashion"
+      ],
+      "published": "Sat, 12 Dec 2026 19:41:00 GMT",
+      "source_name": "Google News RSS",
+      "source": "https://news.google.com/rss/search?q=moda+OR+sneaker+OR+%C3%A7anta+OR+ayakkab%C4%B1+OR+giyim+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
+      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPUTN5RzI5QXNsbHR6QUhxdDhGMXdVaHNsQmkzUUpxaEV2WV9zWDVXY1hLdkRWNVpxWTBPdmdpUTlfQzByZzQ0R282X0JFUDdyUlN0ME1MT0did0hVbWxzaHcwMGt6YjdDa3M2OENIRTh2a3FCNUs2NnRGaHB5X2JkUXNUQW53Z0ZYLUNuNFpfUVMzMkFLZ2w3ZXZ4RU5WY3hhbzZBZENta0tvN0liRkVocQ?oc=5",
       "signal_type": "news_discovery",
       "buying_intent_hint": false,
       "traffic": "",
@@ -1661,6 +1662,22 @@
       "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
     },
     {
+      "query": "A101 Hermes çanta fiyatı ne kadar, tükendi mi? A101 Birkin 25 - Gündem - Sporx.com",
+      "categories": [
+        "fashion"
+      ],
+      "published": "Thu, 17 Dec 2026 23:40:03 GMT",
+      "source_name": "Google News RSS",
+      "source": "https://news.google.com/rss/search?q=moda+OR+sneaker+OR+%C3%A7anta+OR+ayakkab%C4%B1+OR+giyim+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
+      "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOV2s2RVpLSHMxWXVpNHh2UklXTV9jR04wbU5lM3RkcDhxUUYyeFhMODl2ZTNucFZCaEVaQmIydnhhQ1gzZE55NDhBQWlDOTM0cWpEWUdQMENyLWlTcE82MXZvRlkyOTBadWpfbUhqekJuSVFNTGR5QTc1aVBadGJFS2ZiV0VHd1RkaWd4VGRyNDcxVFNnZTJZemNlQjJxQ3lSWHlqNko4RnFOSXNETVlfdllJbG5XdjdiVWxCaXRvR3RXbG5hbEpUeQ?oc=5",
+      "signal_type": "news_discovery",
+      "buying_intent_hint": true,
+      "traffic": "",
+      "note": "Keşif sinyali; satış hacmi, stok veya fiyat doğrulaması değildir.",
+      "opportunity_score": 65,
+      "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
+    },
+    {
       "query": "İstanbul Modern’de moda ve sanatın kesişiminde yeni bir sergi: Vitrin: Taşıdığımız Hikâyeler - Habertürk",
       "categories": [
         "fashion"
@@ -1693,19 +1710,19 @@
       "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
     },
     {
-      "query": "Kişiye özel olduğunu düşünüyorum dedi! Esra Erol moda anlayışını böyle anlattı... - Sabah",
+      "query": "Avrupa hazır giyim pazarında Çin yükselirken Türkiye geriledi: İki yılda pazar payının yüzde 23'ü kaybedildi - T24",
       "categories": [
         "fashion"
       ],
-      "published": "Thu, 17 Dec 2026 07:57:44 GMT",
+      "published": "Thu, 17 Dec 2026 12:03:00 GMT",
       "source_name": "Google News RSS",
       "source": "https://news.google.com/rss/search?q=moda+OR+sneaker+OR+%C3%A7anta+OR+ayakkab%C4%B1+OR+giyim+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
-      "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOTGo1T2NlZjBuZ1B5TkQ3NVFfX3dwUlpDQ3hGVFMxbWN6bkEzMWxzVGFhdFlvaTBlUkY2WEZlWGdGZGdFUEJGcVhuaWJ0WjdsZmdIRlNfSThfejhzekF4SFVGOEJZV3B6NUFCUHZlbW93OVFTc1RZdy1ZaTN3eEhJcUVRV2ZSVzhjMFNucGV1cFFqRm9zMVlTT011T0xIbi1UbUNRY3hMMXZxZVktUEdlZXhjN3BFN0hFVEdETm1VOUHSAcMBQVVfeXFMUE56bnJ3bHNrMzdCOE1Ha0N6S0d6bW9EMGxZMlBFWmJmOGR4RUxaU081T19ScWtuZXhDTTZMT1d1dEtBZGNwelRYeC1QTzRBaHpWUGJBN0JrZ0JPOFgybHNHMkFIMV8tMVNrUld0cEJHYllJdm15RHJlYzY2cS1oeVdzbWRvXzhlbnlialZHM3djZDVFSXpQRDN6dER3MzB6c0EwM2g5aGVVbnlJdE5oakp0M2NDSk1EQjgyZzh6NDFnQ21j?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxNa1NGanktZlRpeWN6NC1xelJReVJfMjZWazdadDNhLV9YeXJWcXBIS3lEektfcURHYkNMUVFKTVZKb3lDdkxmSzMwc1V1dFN4dE44V294ZHc1SkFJRUZRMnJwUWVKR1liakVheFI5SG53OThiS1VKbHpQNnd4YlNwZ2pKRFBNZ01wb1p2eTVtWDNBOFowZWFPQVNBNFRlVjFDSDdNdTVTYUFramRyV3dYMnFqaWN3V3Jnbl90eTNXNEJfSk1WMDlUb3o1QjR3dVExQ0ZwcHZmQUc?oc=5",
       "signal_type": "news_discovery",
-      "buying_intent_hint": true,
+      "buying_intent_hint": false,
       "traffic": "",
       "note": "Keşif sinyali; satış hacmi, stok veya fiyat doğrulaması değildir.",
-      "opportunity_score": 65,
+      "opportunity_score": 45,
       "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
     },
     {
@@ -1725,78 +1742,14 @@
       "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
     },
     {
-      "query": "Avrupa hazır giyim pazarında Çin yükselirken Türkiye geriledi: İki yılda pazar payının yüzde 23'ü kaybedildi - T24",
+      "query": "A101'in 1,2 milyon liraya satışa çıkardığı Hermès çanta saatler içinde tükendi; Avrupa'da ne kadara satılıyor? - T24",
       "categories": [
         "fashion"
       ],
-      "published": "Thu, 17 Dec 2026 12:03:00 GMT",
+      "published": "Thu, 17 Dec 2026 06:46:00 GMT",
       "source_name": "Google News RSS",
       "source": "https://news.google.com/rss/search?q=moda+OR+sneaker+OR+%C3%A7anta+OR+ayakkab%C4%B1+OR+giyim+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
-      "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxNa1NGanktZlRpeWN6NC1xelJReVJfMjZWazdadDNhLV9YeXJWcXBIS3lEektfcURHYkNMUVFKTVZKb3lDdkxmSzMwc1V1dFN4dE44V294ZHc1SkFJRUZRMnJwUWVKR1liakVheFI5SG53OThiS1VKbHpQNnd4YlNwZ2pKRFBNZ01wb1p2eTVtWDNBOFowZWFPQVNBNFRlVjFDSDdNdTVTYUFramRyV3dYMnFqaWN3V3Jnbl90eTNXNEJfSk1WMDlUb3o1QjR3dVExQ0ZwcHZmQUc?oc=5",
-      "signal_type": "news_discovery",
-      "buying_intent_hint": false,
-      "traffic": "",
-      "note": "Keşif sinyali; satış hacmi, stok veya fiyat doğrulaması değildir.",
-      "opportunity_score": 45,
-      "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
-    },
-    {
-      "query": "EN MODA UNIVERSE 2026 finale hazırlanıyor - Giynik Gazetesi",
-      "categories": [
-        "fashion"
-      ],
-      "published": "Wed, 16 Dec 2026 19:03:13 GMT",
-      "source_name": "Google News RSS",
-      "source": "https://news.google.com/rss/search?q=moda+OR+sneaker+OR+%C3%A7anta+OR+ayakkab%C4%B1+OR+giyim+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
-      "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE9mU1JtU1VDOHhUN3V4eEJmVklGaEVYRHNhVk1hZVFOeS1LbTVIZ0RkU2diMHlLWVJTYmU4NVBJRXpiczdxLTEzN2JsQzBFdmhKemtESDVSZFI5bTNNUzRZemtZS3BOZzUwamlDMkMwbHpmMUVoak5YaA?oc=5",
-      "signal_type": "news_discovery",
-      "buying_intent_hint": false,
-      "traffic": "",
-      "note": "Keşif sinyali; satış hacmi, stok veya fiyat doğrulaması değildir.",
-      "opportunity_score": 45,
-      "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
-    },
-    {
-      "query": "Giorgio Armani'nin vasiyeti için anlaşma sağlandı, moda evinin yüzde 10'u L'Oréal'e, yüzde 2'si EssilorLuxottica'ya, yüzde 3'ü mirasçılara geçiyor - Patronlar Dünyası",
-      "categories": [
-        "fashion"
-      ],
-      "published": "Wed, 16 Dec 2026 22:57:41 GMT",
-      "source_name": "Google News RSS",
-      "source": "https://news.google.com/rss/search?q=moda+OR+sneaker+OR+%C3%A7anta+OR+ayakkab%C4%B1+OR+giyim+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
-      "url": "https://news.google.com/rss/articles/CBMi_gFBVV95cUxOejdJYV91YUdCWENMNm1Kb25OaXozMEVqVFgxenZvNHUxcHJWWGExWGYzX3J5TXlNLW96NTE3dzN3bFFNUXVNRVpLS29YMFg3MXRNX2ZjcEwwSzBvMmJPcWdCT3Q4eWdzOVJjY0lkR3VJTDdFUnM2elpsc0J5U2dFSXEtNzhaN1k2cUtyUGRwa3RkR1QxZV9jVDROb1FSS015WGUyZm9pQU9LSjVsZzRwMERqcGlPWVdwTjNJM1VyUG9RVUhZQUx0ZFEwdi1mc3A4aUdOUExUZE5XbnU4N3I3NEpES0NxM0stNGx5MWRFOG1wVm11bDQ1ampNYmtOQQ?oc=5",
-      "signal_type": "news_discovery",
-      "buying_intent_hint": false,
-      "traffic": "",
-      "note": "Keşif sinyali; satış hacmi, stok veya fiyat doğrulaması değildir.",
-      "opportunity_score": 45,
-      "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
-    },
-    {
-      "query": "A101’E HERMES KADIN ÇANTA GELİYOR: A101 EKSTRA KATALOĞUNDA YENİ NELER VAR? (A101 17-23 ARALIK) - Ekonomim",
-      "categories": [
-        "fashion"
-      ],
-      "published": "Thu, 17 Dec 2026 06:12:00 GMT",
-      "source_name": "Google News RSS",
-      "source": "https://news.google.com/rss/search?q=moda+OR+sneaker+OR+%C3%A7anta+OR+ayakkab%C4%B1+OR+giyim+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
-      "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxNOEVvUEhENE1EaVRmNW5vZnZmWWMwcllQYmxROUZ4OGR6cmpGdUZVTkhhQW0zM3R1Zk05eVdvYlZ4V3pYMy1UUXpUaHR2MU5SYkpTMDhMUy1ubjV0aVVxV3lHdHYydFJWaUJna2RzNVVUMWRHVW1TaGJ3eUtTSFQ2ZFY2WUZsQ3dIRnF6c3hadGtrZmYxUzB5SEVxUVhDQW84bktVb2RiZjhxZEs4UHJCXzYxbEdDT3NoMUdhb1V5LXc4MkhsdlczYThqc25iZ090NTBXMEhEWHV5dldKTVRpUFRsTmc?oc=5",
-      "signal_type": "news_discovery",
-      "buying_intent_hint": false,
-      "traffic": "",
-      "note": "Keşif sinyali; satış hacmi, stok veya fiyat doğrulaması değildir.",
-      "opportunity_score": 45,
-      "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
-    },
-    {
-      "query": "İtalyan moda devleri Gucci, Prada, Loro Piana ve Brunello Cucinelli kendilerine Emperador diyen bir grubun siber saldırısına uğradı - Patronlar Dünyası",
-      "categories": [
-        "fashion"
-      ],
-      "published": "Wed, 16 Dec 2026 14:13:06 GMT",
-      "source_name": "Google News RSS",
-      "source": "https://news.google.com/rss/search?q=moda+OR+sneaker+OR+%C3%A7anta+OR+ayakkab%C4%B1+OR+giyim+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
-      "url": "https://news.google.com/rss/articles/CBMi9AFBVV95cUxOTzlneXNLaTc5QkNiYUtnQ1ZmVmFtVXQyV2hIWVFtdVNFMnREanNBcy11THM2dUZSM291T2lmeUxDUjV5VFBtRjVXMTdVLWZQMG9LeVJTMDB5dnM1R2dmSmFYYW00SnpfcFN5VTVVaVdBWUZHWkFMS3RyV01PUDN5ckszTlBadW11b3lES2FUcW54U291LXlGTnlMMVJzdDZCMDZfUDJMUks5VkFzMUtuTXE0NmhBTVVURU04d1pfVHBVeWkyU0c3VjVCS201dnFibWVFOXlZQnNtdEE5elhnQjBMU0h5VXFpTk83cEt5a1BTTEJR?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxPRmNLNUZjTjhoMWNMTkhicTJPNXBwZVdHZEZ3SDZ4ckg1ZmJUZGM3ckVnbUtRbVUtSERoUUV3U215NWJlb003RlJlVFdiWE9TTmpZT29uTENNS2JyQWNzSUloUnBlTGQyTmJkZm5DU0x0NXIwS1A3b0tfdzdzdmZBQURod0tScU1EWDl2dkxnblRyZ2VIbnJCZXVqZ3hXMm1LQllvMHZWbnNSVlZMdlIwRFAwWllNUGlndHp1X3VYY3NyeXg0Z0RNR294Vm1fZlpIT0Rz?oc=5",
       "signal_type": "news_discovery",
       "buying_intent_hint": false,
       "traffic": "",
@@ -1821,14 +1774,30 @@
       "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
     },
     {
-      "query": "65 Yıllık ayakkabı ustası yalnız kaldı - Batman Çağdaş",
+      "query": "Kişiye özel olduğunu düşünüyorum dedi! Esra Erol moda anlayışını böyle anlattı... - Sabah",
       "categories": [
         "fashion"
       ],
-      "published": "Thu, 17 Dec 2026 13:46:00 GMT",
+      "published": "Thu, 17 Dec 2026 07:57:44 GMT",
       "source_name": "Google News RSS",
       "source": "https://news.google.com/rss/search?q=moda+OR+sneaker+OR+%C3%A7anta+OR+ayakkab%C4%B1+OR+giyim+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
-      "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE8xWEtDY1JuXzdoVy1ZYWhRV2NfU1hqNUJwTnhlNmpra1F6eDF3N2hYdnM4X08xUzc1UjFwU2lMUG9QOC1mMU9BLVBQNGsyV1VfblBGdnAwS3MtSkFOeFFRVlY4c2RvTEt1ajQxT3doT29CUWJjbWc?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOTGo1T2NlZjBuZ1B5TkQ3NVFfX3dwUlpDQ3hGVFMxbWN6bkEzMWxzVGFhdFlvaTBlUkY2WEZlWGdGZGdFUEJGcVhuaWJ0WjdsZmdIRlNfSThfejhzekF4SFVGOEJZV3B6NUFCUHZlbW93OVFTc1RZdy1ZaTN3eEhJcUVRV2ZSVzhjMFNucGV1cFFqRm9zMVlTT011T0xIbi1UbUNRY3hMMXZxZVktUEdlZXhjN3BFN0hFVEdETm1VOUHSAcMBQVVfeXFMUE56bnJ3bHNrMzdCOE1Ha0N6S0d6bW9EMGxZMlBFWmJmOGR4RUxaU081T19ScWtuZXhDTTZMT1d1dEtBZGNwelRYeC1QTzRBaHpWUGJBN0JrZ0JPOFgybHNHMkFIMV8tMVNrUld0cEJHYllJdm15RHJlYzY2cS1oeVdzbWRvXzhlbnlialZHM3djZDVFSXpQRDN6dER3MzB6c0EwM2g5aGVVbnlJdE5oakp0M2NDSk1EQjgyZzh6NDFnQ21j?oc=5",
+      "signal_type": "news_discovery",
+      "buying_intent_hint": true,
+      "traffic": "",
+      "note": "Keşif sinyali; satış hacmi, stok veya fiyat doğrulaması değildir.",
+      "opportunity_score": 65,
+      "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
+    },
+    {
+      "query": "EN MODA UNIVERSE 2026 finale hazırlanıyor - Giynik Gazetesi",
+      "categories": [
+        "fashion"
+      ],
+      "published": "Wed, 16 Dec 2026 19:03:13 GMT",
+      "source_name": "Google News RSS",
+      "source": "https://news.google.com/rss/search?q=moda+OR+sneaker+OR+%C3%A7anta+OR+ayakkab%C4%B1+OR+giyim+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
+      "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE9mU1JtU1VDOHhUN3V4eEJmVklGaEVYRHNhVk1hZVFOeS1LbTVIZ0RkU2diMHlLWVJTYmU4NVBJRXpiczdxLTEzN2JsQzBFdmhKemtESDVSZFI5bTNNUzRZemtZS3BOZzUwamlDMkMwbHpmMUVoak5YaA?oc=5",
       "signal_type": "news_discovery",
       "buying_intent_hint": false,
       "traffic": "",
@@ -1837,14 +1806,14 @@
       "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
     },
     {
-      "query": "A101'in 1,2 milyon liraya satışa çıkardığı Hermès çanta saatler içinde tükendi; Avrupa'da ne kadara satılıyor? - T24",
+      "query": "İtalyan moda devleri Gucci, Prada, Loro Piana ve Brunello Cucinelli kendilerine Emperador diyen bir grubun siber saldırısına uğradı - Patronlar Dünyası",
       "categories": [
         "fashion"
       ],
-      "published": "Thu, 17 Dec 2026 06:46:00 GMT",
+      "published": "Wed, 16 Dec 2026 14:13:06 GMT",
       "source_name": "Google News RSS",
       "source": "https://news.google.com/rss/search?q=moda+OR+sneaker+OR+%C3%A7anta+OR+ayakkab%C4%B1+OR+giyim+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
-      "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxPRmNLNUZjTjhoMWNMTkhicTJPNXBwZVdHZEZ3SDZ4ckg1ZmJUZGM3ckVnbUtRbVUtSERoUUV3U215NWJlb003RlJlVFdiWE9TTmpZT29uTENNS2JyQWNzSUloUnBlTGQyTmJkZm5DU0x0NXIwS1A3b0tfdzdzdmZBQURod0tScU1EWDl2dkxnblRyZ2VIbnJCZXVqZ3hXMm1LQllvMHZWbnNSVlZMdlIwRFAwWllNUGlndHp1X3VYY3NyeXg0Z0RNR294Vm1fZlpIT0Rz?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMi9AFBVV95cUxOTzlneXNLaTc5QkNiYUtnQ1ZmVmFtVXQyV2hIWVFtdVNFMnREanNBcy11THM2dUZSM291T2lmeUxDUjV5VFBtRjVXMTdVLWZQMG9LeVJTMDB5dnM1R2dmSmFYYW00SnpfcFN5VTVVaVdBWUZHWkFMS3RyV01PUDN5ckszTlBadW11b3lES2FUcW54U291LXlGTnlMMVJzdDZCMDZfUDJMUks5VkFzMUtuTXE0NmhBTVVURU04d1pfVHBVeWkyU0c3VjVCS201dnFibWVFOXlZQnNtdEE5elhnQjBMU0h5VXFpTk83cEt5a1BTTEJR?oc=5",
       "signal_type": "news_discovery",
       "buying_intent_hint": false,
       "traffic": "",
@@ -1869,22 +1838,6 @@
       "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
     },
     {
-      "query": "Zincir markette milyonluk çanta saatler içinde tükendi - Amida Haber",
-      "categories": [
-        "fashion"
-      ],
-      "published": "Thu, 17 Dec 2026 07:39:56 GMT",
-      "source_name": "Google News RSS",
-      "source": "https://news.google.com/rss/search?q=moda+OR+sneaker+OR+%C3%A7anta+OR+ayakkab%C4%B1+OR+giyim+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
-      "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQV215SGg1LUhtREdYOHdjZlh3bEgyYUI1cEl1V3ZnTjZWaVdDdGZFUHFvNGRkRThLdWQtTlBPS2dRUEpQZ3VFRXZJOVBYUW4xQnk4U1h1bXFxSnVzZ3MwR3IxbW85S2N2WXkyenpHMy00YWN6SGxpdDExbVU0MkJtdWFoMnBWNHVkcUFHWUZWTngxbEZkeWtr?oc=5",
-      "signal_type": "news_discovery",
-      "buying_intent_hint": false,
-      "traffic": "",
-      "note": "Keşif sinyali; satış hacmi, stok veya fiyat doğrulaması değildir.",
-      "opportunity_score": 45,
-      "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
-    },
-    {
       "query": "Dünya Moda Endüstrisinin Geleceği Brics+ Fashion Summit’te Ele Alındı - KLASS Magazin",
       "categories": [
         "fashion"
@@ -1893,22 +1846,6 @@
       "source_name": "Google News RSS",
       "source": "https://news.google.com/rss/search?q=moda+OR+sneaker+OR+%C3%A7anta+OR+ayakkab%C4%B1+OR+giyim+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
       "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNTHFvYlBuV2JSdUlCV0lwU2lKWGRNVnVZOUtuQllDeFljNGxnTHZEOU5DQzJ3WVEzV0hSWUk5VGJfUDk3LXpzN1R1RWEyS0ZENkhnMVN5dHBsZHJUNEFxSFVINnlQSnZXTm43eUxyXzZLZUFXZ19Rd3lGMGpGTkpLbHhjdThhTGwyTlBvYmFvdTdVUExUbEI0YWdZa0w?oc=5",
-      "signal_type": "news_discovery",
-      "buying_intent_hint": false,
-      "traffic": "",
-      "note": "Keşif sinyali; satış hacmi, stok veya fiyat doğrulaması değildir.",
-      "opportunity_score": 45,
-      "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
-    },
-    {
-      "query": "Zincir markette 1 milyon 249 bin liralık çanta! Stoklar tükendi - Son Dakika",
-      "categories": [
-        "fashion"
-      ],
-      "published": "Thu, 17 Dec 2026 07:00:20 GMT",
-      "source_name": "Google News RSS",
-      "source": "https://news.google.com/rss/search?q=moda+OR+sneaker+OR+%C3%A7anta+OR+ayakkab%C4%B1+OR+giyim+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
-      "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPd2pNNUZaTHFRWXRoZWVZQmhIVi1RaFh6VDBQdFBaeHNMWEtQWmhQOExKRnVxVlRsWk5hVm1GNFdlYUpCYTVvM1otZExkME9TZndLYlpYaVdCUUZMOWM3QmFWaDRlX0R3VUZNelN6amtIdVZKMVZubGF2czBMaVExYXRYU0pFX1lRSlJURWF5elNnLXpuTm4zVTJR0gGXAUFVX3lxTE9UTXljU004UmNXYTd3Z013dUthTm5uN0E2OXhPZ2xHMzlZRGFucU9pMVZyV25mX0NpZHVOUTItNWFZYmxYQ0NpdHRROEZqb3YxZG5CUG5PNUx2VmNtU1BIaUhWR0VGV2Iyd3hZb3dFZDNvSldTenYybkM3UHdTeG1nNmo5VWVLc3Fsa1cyU2lfMGpNRG9Jc2c?oc=5",
       "signal_type": "news_discovery",
       "buying_intent_hint": false,
       "traffic": "",
@@ -1933,6 +1870,70 @@
       "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
     },
     {
+      "query": "Giorgio Armani'nin vasiyeti için anlaşma sağlandı, moda evinin yüzde 10'u L'Oréal'e, yüzde 2'si EssilorLuxottica'ya, yüzde 3'ü mirasçılara geçiyor - Patronlar Dünyası",
+      "categories": [
+        "fashion"
+      ],
+      "published": "Wed, 16 Dec 2026 22:57:41 GMT",
+      "source_name": "Google News RSS",
+      "source": "https://news.google.com/rss/search?q=moda+OR+sneaker+OR+%C3%A7anta+OR+ayakkab%C4%B1+OR+giyim+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
+      "url": "https://news.google.com/rss/articles/CBMi_gFBVV95cUxOejdJYV91YUdCWENMNm1Kb25OaXozMEVqVFgxenZvNHUxcHJWWGExWGYzX3J5TXlNLW96NTE3dzN3bFFNUXVNRVpLS29YMFg3MXRNX2ZjcEwwSzBvMmJPcWdCT3Q4eWdzOVJjY0lkR3VJTDdFUnM2elpsc0J5U2dFSXEtNzhaN1k2cUtyUGRwa3RkR1QxZV9jVDROb1FSS015WGUyZm9pQU9LSjVsZzRwMERqcGlPWVdwTjNJM1VyUG9RVUhZQUx0ZFEwdi1mc3A4aUdOUExUZE5XbnU4N3I3NEpES0NxM0stNGx5MWRFOG1wVm11bDQ1ampNYmtOQQ?oc=5",
+      "signal_type": "news_discovery",
+      "buying_intent_hint": false,
+      "traffic": "",
+      "note": "Keşif sinyali; satış hacmi, stok veya fiyat doğrulaması değildir.",
+      "opportunity_score": 45,
+      "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
+    },
+    {
+      "query": "65 Yıllık ayakkabı ustası yalnız kaldı - Batman Çağdaş",
+      "categories": [
+        "fashion"
+      ],
+      "published": "Thu, 17 Dec 2026 13:46:00 GMT",
+      "source_name": "Google News RSS",
+      "source": "https://news.google.com/rss/search?q=moda+OR+sneaker+OR+%C3%A7anta+OR+ayakkab%C4%B1+OR+giyim+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
+      "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE8xWEtDY1JuXzdoVy1ZYWhRV2NfU1hqNUJwTnhlNmpra1F6eDF3N2hYdnM4X08xUzc1UjFwU2lMUG9QOC1mMU9BLVBQNGsyV1VfblBGdnAwS3MtSkFOeFFRVlY4c2RvTEt1ajQxT3doT29CUWJjbWc?oc=5",
+      "signal_type": "news_discovery",
+      "buying_intent_hint": false,
+      "traffic": "",
+      "note": "Keşif sinyali; satış hacmi, stok veya fiyat doğrulaması değildir.",
+      "opportunity_score": 45,
+      "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
+    },
+    {
+      "query": "A101’E HERMES KADIN ÇANTA GELİYOR: A101 EKSTRA KATALOĞUNDA YENİ NELER VAR? (A101 17-23 ARALIK) - Ekonomim",
+      "categories": [
+        "fashion"
+      ],
+      "published": "Thu, 17 Dec 2026 06:12:00 GMT",
+      "source_name": "Google News RSS",
+      "source": "https://news.google.com/rss/search?q=moda+OR+sneaker+OR+%C3%A7anta+OR+ayakkab%C4%B1+OR+giyim+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
+      "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxNOEVvUEhENE1EaVRmNW5vZnZmWWMwcllQYmxROUZ4OGR6cmpGdUZVTkhhQW0zM3R1Zk05eVdvYlZ4V3pYMy1UUXpUaHR2MU5SYkpTMDhMUy1ubjV0aVVxV3lHdHYydFJWaUJna2RzNVVUMWRHVW1TaGJ3eUtTSFQ2ZFY2WUZsQ3dIRnF6c3hadGtrZmYxUzB5SEVxUVhDQW84bktVb2RiZjhxZEs4UHJCXzYxbEdDT3NoMUdhb1V5LXc4MkhsdlczYThqc25iZ090NTBXMEhEWHV5dldKTVRpUFRsTmc?oc=5",
+      "signal_type": "news_discovery",
+      "buying_intent_hint": false,
+      "traffic": "",
+      "note": "Keşif sinyali; satış hacmi, stok veya fiyat doğrulaması değildir.",
+      "opportunity_score": 45,
+      "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
+    },
+    {
+      "query": "Zincir markette milyonluk çanta saatler içinde tükendi - Amida Haber",
+      "categories": [
+        "fashion"
+      ],
+      "published": "Thu, 17 Dec 2026 07:39:56 GMT",
+      "source_name": "Google News RSS",
+      "source": "https://news.google.com/rss/search?q=moda+OR+sneaker+OR+%C3%A7anta+OR+ayakkab%C4%B1+OR+giyim+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
+      "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQV215SGg1LUhtREdYOHdjZlh3bEgyYUI1cEl1V3ZnTjZWaVdDdGZFUHFvNGRkRThLdWQtTlBPS2dRUEpQZ3VFRXZJOVBYUW4xQnk4U1h1bXFxSnVzZ3MwR3IxbW85S2N2WXkyenpHMy00YWN6SGxpdDExbVU0MkJtdWFoMnBWNHVkcUFHWUZWTngxbEZkeWtr?oc=5",
+      "signal_type": "news_discovery",
+      "buying_intent_hint": false,
+      "traffic": "",
+      "note": "Keşif sinyali; satış hacmi, stok veya fiyat doğrulaması değildir.",
+      "opportunity_score": 45,
+      "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
+    },
+    {
       "query": "Engellilere yönelik kapsayıcı moda projesi LCW Limitless’a Avrupa’dan ödül - Dünya Gazetesi",
       "categories": [
         "fashion"
@@ -1949,14 +1950,14 @@
       "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
     },
     {
-      "query": "İş insanı Abdullah Kiğılı hayatını kaybetti - BirGün Gazetesi",
+      "query": "Zincir markette 1 milyon 249 bin liralık çanta! Stoklar tükendi - Son Dakika",
       "categories": [
         "fashion"
       ],
-      "published": "Mon, 14 Dec 2026 07:04:00 GMT",
+      "published": "Thu, 17 Dec 2026 07:00:20 GMT",
       "source_name": "Google News RSS",
       "source": "https://news.google.com/rss/search?q=moda+OR+sneaker+OR+%C3%A7anta+OR+ayakkab%C4%B1+OR+giyim+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
-      "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxQZWp2Y1lTNnUtS1pmV0tvMkgtNFk1VFZuS0tKdlJIZzQ4NDdvS3NGa0R2WS10ZXAwWDVob18yTUt3Y0RtZDZHemhmZTRlckxzU014alZ0N3puUS1DWTI4RnI1ZEtWUEJRUDBlRm1XX056c1FJNldySzNBUjBxSzAyUHhNSHBpZw?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPd2pNNUZaTHFRWXRoZWVZQmhIVi1RaFh6VDBQdFBaeHNMWEtQWmhQOExKRnVxVlRsWk5hVm1GNFdlYUpCYTVvM1otZExkME9TZndLYlpYaVdCUUZMOWM3QmFWaDRlX0R3VUZNelN6amtIdVZKMVZubGF2czBMaVExYXRYU0pFX1lRSlJURWF5elNnLXpuTm4zVTJR0gGXAUFVX3lxTE9UTXljU004UmNXYTd3Z013dUthTm5uN0E2OXhPZ2xHMzlZRGFucU9pMVZyV25mX0NpZHVOUTItNWFZYmxYQ0NpdHRROEZqb3YxZG5CUG5PNUx2VmNtU1BIaUhWR0VGV2Iyd3hZb3dFZDNvSldTenYybkM3UHdTeG1nNmo5VWVLc3Fsa1cyU2lfMGpNRG9Jc2c?oc=5",
       "signal_type": "news_discovery",
       "buying_intent_hint": false,
       "traffic": "",
@@ -1981,22 +1982,6 @@
       "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
     },
     {
-      "query": "A101’den lüks Hermes çanta kampanyası: Taksidi bile 208 bin TL - Velev",
-      "categories": [
-        "fashion"
-      ],
-      "published": "Thu, 17 Dec 2026 05:29:26 GMT",
-      "source_name": "Google News RSS",
-      "source": "https://news.google.com/rss/search?q=moda+OR+sneaker+OR+%C3%A7anta+OR+ayakkab%C4%B1+OR+giyim+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
-      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPeHRtSXB6dmtJc0dLVjBQT01xRHJpeEc3Y1IwNldjWlNnZGdsYTBFcTF1alMzT3JtdnlheU1hRDlkblV2RTlnM2lOaFQ0V1R2ZzV0T29Fc3VHNFZWVVF6dnJHSDJ3Y3JwVlJIdXFMUVVXeGdUZXZMSnFpQWdieVJ6d3hhY2RlM0F4cjMteTdHVGt5UTQ?oc=5",
-      "signal_type": "news_discovery",
-      "buying_intent_hint": true,
-      "traffic": "",
-      "note": "Keşif sinyali; satış hacmi, stok veya fiyat doğrulaması değildir.",
-      "opportunity_score": 65,
-      "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
-    },
-    {
       "query": "A101’de milyonluk çanta satışa çıktı! Fiyatı dudak uçuklattı - Saray Medya",
       "categories": [
         "fashion"
@@ -2010,22 +1995,6 @@
       "traffic": "",
       "note": "Keşif sinyali; satış hacmi, stok veya fiyat doğrulaması değildir.",
       "opportunity_score": 65,
-      "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
-    },
-    {
-      "query": "Konya ayakkabı sektörü GAFSHOES Fuarı’nda - Haber Dairesi",
-      "categories": [
-        "fashion"
-      ],
-      "published": "Wed, 16 Dec 2026 13:52:18 GMT",
-      "source_name": "Google News RSS",
-      "source": "https://news.google.com/rss/search?q=moda+OR+sneaker+OR+%C3%A7anta+OR+ayakkab%C4%B1+OR+giyim+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
-      "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOOTNWYUU5c1ZqVDJ5UWJOSXBJWkM4c2N0d3VCUUdEUk5RNXg2clZ5M2JZSk9ucENzd1hHelowbW56QXB3cWZBZ2RlalhkOUtTQTlEaVhOcTVGUmp0cU42cUt1LUJTOXBFbHVZcFJoRVdMWHpxTW9GSUJhcm5SWVAtZmtEVXRxbGts?oc=5",
-      "signal_type": "news_discovery",
-      "buying_intent_hint": false,
-      "traffic": "",
-      "note": "Keşif sinyali; satış hacmi, stok veya fiyat doğrulaması değildir.",
-      "opportunity_score": 45,
       "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
     },
     {
@@ -2045,46 +2014,14 @@
       "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
     },
     {
-      "query": "Milano Erkek Moda Haftası Sonbahar/Kış 2027 Takvimi Açıklandı - ELLE",
+      "query": "A101’den lüks Hermes çanta kampanyası: Taksidi bile 208 bin TL - Velev",
       "categories": [
         "fashion"
       ],
-      "published": "Wed, 16 Dec 2026 11:20:35 GMT",
+      "published": "Thu, 17 Dec 2026 05:29:26 GMT",
       "source_name": "Google News RSS",
       "source": "https://news.google.com/rss/search?q=moda+OR+sneaker+OR+%C3%A7anta+OR+ayakkab%C4%B1+OR+giyim+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
-      "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPS2NYVkZPb3ZZRXBXNHZaMXdIckhHc29MVUE3TmdtSWlVUWlvQld5Z21YTW9KSFRjdGduR1lzS3NHTlNuZDNnelFmTVVlMWpXUjhKS1FVSEJ1VE1DbkJ2NWtNZkxjeDgtWjlyVmNkY3l4MmExZUdTUVhfSklRbUZuSDd4WjhueUE4SC01WTdOWURCUU1aM3NnOWlVdk1keEV2MUdiLdIBqgFBVV95cUxOUDdjeU1PTENRbDlYa0tnZWFYWGhyTFBzM1JZS0plRFRPc2hJQUhKOTdRU0tWTkVHbEV6YW5kWlBoUVhRa3p5VGNLX003MnBjeGRSVm04TmhfX0RCc1Q5MlJBLXVmaTZuSE42aHpDNDZqUGE4V01ZZHdHenRyZUFqbnNvMWFVMU5ZTFlXcU1jc09aMmxpeUQ3Rm1hc0h0ODRuc1dmRkJjWG5RQQ?oc=5",
-      "signal_type": "news_discovery",
-      "buying_intent_hint": false,
-      "traffic": "",
-      "note": "Keşif sinyali; satış hacmi, stok veya fiyat doğrulaması değildir.",
-      "opportunity_score": 45,
-      "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
-    },
-    {
-      "query": "Süvari, Türkiye Basketbol Süper Ligi Resmi Giyim Sponsoru Olarak İş Birliğini Yeni Döneme Taşıyor - Mall Report",
-      "categories": [
-        "fashion"
-      ],
-      "published": "Wed, 16 Dec 2026 20:41:12 GMT",
-      "source_name": "Google News RSS",
-      "source": "https://news.google.com/rss/search?q=moda+OR+sneaker+OR+%C3%A7anta+OR+ayakkab%C4%B1+OR+giyim+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
-      "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPM1RmOVhOa09jWUdVQ3hlX09zRDRYdGU1RWJQaklxQ0dURURER0JVQ3kwMG5VdTlJS2gyd3ZEQ2h1N3E5aHg0U2pGeTFRZDBjT0FLYnVEY0p3bE91bWR4RVpCS3kxX08tU2t5QXhkVExrSDZoUDhraWVBQW1QeXNIaVV2NUx2c3MybTFTVkZROW9fUlJ4UWo4ZXJENjNDYTJkQUlmUUdZQ3NvN2loU0ZoVjNiREVTcUotYzdDSFpKN00?oc=5",
-      "signal_type": "news_discovery",
-      "buying_intent_hint": false,
-      "traffic": "",
-      "note": "Keşif sinyali; satış hacmi, stok veya fiyat doğrulaması değildir.",
-      "opportunity_score": 45,
-      "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
-    },
-    {
-      "query": "A101'de görenler gözlerine inanamadı! Araba fiyatına çanta - Köroğlu Gazetesi | Bolu",
-      "categories": [
-        "fashion"
-      ],
-      "published": "Thu, 17 Dec 2026 08:19:00 GMT",
-      "source_name": "Google News RSS",
-      "source": "https://news.google.com/rss/search?q=moda+OR+sneaker+OR+%C3%A7anta+OR+ayakkab%C4%B1+OR+giyim+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
-      "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOWTQ1b1BnQWxLOEFFRmhVTHhLQ0hROUJ6dTJKZ2NMSFFJbnVLa2VfSFoyQmU5SmwySThrMFROaU9XaERPV2wyTmMteTdiWlU0Y2dZaGZGQkRwcVpFTTI2LUtfVVhGb01rX3FjYUx6TGdRUC1fendRTmtoSXVlSkV4U1RZRnR5LUVkRWktTVdXaGduUQ?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPeHRtSXB6dmtJc0dLVjBQT01xRHJpeEc3Y1IwNldjWlNnZGdsYTBFcTF1alMzT3JtdnlheU1hRDlkblV2RTlnM2lOaFQ0V1R2ZzV0T29Fc3VHNFZWVVF6dnJHSDJ3Y3JwVlJIdXFMUVVXeGdUZXZMSnFpQWdieVJ6d3hhY2RlM0F4cjMteTdHVGt5UTQ?oc=5",
       "signal_type": "news_discovery",
       "buying_intent_hint": true,
       "traffic": "",
@@ -2110,14 +2047,14 @@
       "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
     },
     {
-      "query": "A101 Aldın Aldın’da Milyonluk Hermès Çanta: Taksidi Kaç TL? - Sonsöz Gazetesi",
+      "query": "Milano Erkek Moda Haftası Sonbahar/Kış 2027 Takvimi Açıklandı - ELLE",
       "categories": [
         "fashion"
       ],
-      "published": "Thu, 17 Dec 2026 04:03:00 GMT",
+      "published": "Wed, 16 Dec 2026 11:20:35 GMT",
       "source_name": "Google News RSS",
       "source": "https://news.google.com/rss/search?q=moda+OR+sneaker+OR+%C3%A7anta+OR+ayakkab%C4%B1+OR+giyim+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
-      "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxOQ3pLc0tDdi1BOVhHSzVhVzAtNE5DLXBVZzZCdk01UFNTRE1nd2FIUzJab0Q1Zm5ZSTVXcUdJdWVGUUZXQk5MMnViNzFaUFh0RWRZc3R2RzNkak1vVUZ5VnQwOHdEU0d3RWxGRmlWYVZsV3ZuNTdUakh5dUljTmtLZTVsUGQ5clk?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPS2NYVkZPb3ZZRXBXNHZaMXdIckhHc29MVUE3TmdtSWlVUWlvQld5Z21YTW9KSFRjdGduR1lzS3NHTlNuZDNnelFmTVVlMWpXUjhKS1FVSEJ1VE1DbkJ2NWtNZkxjeDgtWjlyVmNkY3l4MmExZUdTUVhfSklRbUZuSDd4WjhueUE4SC01WTdOWURCUU1aM3NnOWlVdk1keEV2MUdiLdIBqgFBVV95cUxOUDdjeU1PTENRbDlYa0tnZWFYWGhyTFBzM1JZS0plRFRPc2hJQUhKOTdRU0tWTkVHbEV6YW5kWlBoUVhRa3p5VGNLX003MnBjeGRSVm04TmhfX0RCc1Q5MlJBLXVmaTZuSE42aHpDNDZqUGE4V01ZZHdHenRyZUFqbnNvMWFVMU5ZTFlXcU1jc09aMmxpeUQ3Rm1hc0h0ODRuc1dmRkJjWG5RQQ?oc=5",
       "signal_type": "news_discovery",
       "buying_intent_hint": false,
       "traffic": "",
@@ -2126,14 +2063,14 @@
       "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
     },
     {
-      "query": "Hermes Birkin çanta A101'e mi geliyor? Ne zaman gelir? - Nirvana Haber",
+      "query": "Konya ayakkabı sektörü GAFSHOES Fuarı’nda - Haber Dairesi",
       "categories": [
         "fashion"
       ],
-      "published": "Thu, 17 Dec 2026 13:16:00 GMT",
+      "published": "Wed, 16 Dec 2026 13:52:18 GMT",
       "source_name": "Google News RSS",
       "source": "https://news.google.com/rss/search?q=moda+OR+sneaker+OR+%C3%A7anta+OR+ayakkab%C4%B1+OR+giyim+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
-      "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNVXVWY0Z3NWNuWFdjb3QwYlFSYk5Ib3FTUW52WTFpbUpmUXRDa3pyYTRjeFpKWFNaR3h1Rl84UXZhd1h3OERfR0M3S19OUG9SX3pSNW9NLTBXTmFHZW43YmdPcFFBZ2lJNzFZMlM3WEVzSklBVzFhMTBFT2toTVRoVmp3OXg5dmEwUEdz?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOOTNWYUU5c1ZqVDJ5UWJOSXBJWkM4c2N0d3VCUUdEUk5RNXg2clZ5M2JZSk9ucENzd1hHelowbW56QXB3cWZBZ2RlalhkOUtTQTlEaVhOcTVGUmp0cU42cUt1LUJTOXBFbHVZcFJoRVdMWHpxTW9GSUJhcm5SWVAtZmtEVXRxbGts?oc=5",
       "signal_type": "news_discovery",
       "buying_intent_hint": false,
       "traffic": "",
@@ -2142,14 +2079,14 @@
       "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
     },
     {
-      "query": "PSG'ye 'Ayakkabı Boyası ve Piyano' tuzağı uyarısı! Sundowns teknik direktörü Miguel Cardoso, Fransız gol makinesine karşı topyekûn mücadele istiyor - Goal.com",
+      "query": "Süvari, Türkiye Basketbol Süper Ligi Resmi Giyim Sponsoru Olarak İş Birliğini Yeni Döneme Taşıyor - Mall Report",
       "categories": [
         "fashion"
       ],
-      "published": "Wed, 16 Dec 2026 07:44:43 GMT",
+      "published": "Wed, 16 Dec 2026 20:41:12 GMT",
       "source_name": "Google News RSS",
       "source": "https://news.google.com/rss/search?q=moda+OR+sneaker+OR+%C3%A7anta+OR+ayakkab%C4%B1+OR+giyim+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
-      "url": "https://news.google.com/rss/articles/CBMingJBVV95cUxQNjRvbm83UzJOMnNLY1FXcVFpUnd4ZnJrWU1YNFdKU3NLenlhdEhLNzhYTS02NnQ1NHpRZVVEMFpwVUJGS2ZVdFB4bFZEX2VzQUZUYjFkc05HZFdscll3YTZQUWRFRElQMU1YN3FjUHpBeDJZWU81S0VralA1a3lmcHdkMjkxY19OODhWSW9CRndXaFpJbVBBS1VFOERjUjhDMlM4V3BfMUlxS3YxTEtxaGNJN1ZTM2o0elhocWdaNHZ0NE5GOTIyX1RrN01xVER5OTUwN2RZR0xXaFhWdktpOXkxZUoxOTZDM3Etenl4bF93WEU5aURKU3V4Z2I0c1AyVFg2VldhREpaaUdPUjN2X3ZDQWpmbnYwNHFacGN3?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPM1RmOVhOa09jWUdVQ3hlX09zRDRYdGU1RWJQaklxQ0dURURER0JVQ3kwMG5VdTlJS2gyd3ZEQ2h1N3E5aHg0U2pGeTFRZDBjT0FLYnVEY0p3bE91bWR4RVpCS3kxX08tU2t5QXhkVExrSDZoUDhraWVBQW1QeXNIaVV2NUx2c3MybTFTVkZROW9fUlJ4UWo4ZXJENjNDYTJkQUlmUUdZQ3NvN2loU0ZoVjNiREVTcUotYzdDSFpKN00?oc=5",
       "signal_type": "news_discovery",
       "buying_intent_hint": false,
       "traffic": "",
@@ -2158,14 +2095,14 @@
       "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
     },
     {
-      "query": "AVM'de 9 bin 400 dolarlık çanta hırsızlığı: 3 kişi tutuklandı - Milliyet",
+      "query": "İş insanı Abdullah Kiğılı hayatını kaybetti - BirGün Gazetesi",
       "categories": [
         "fashion"
       ],
-      "published": "Wed, 16 Dec 2026 07:40:00 GMT",
+      "published": "Mon, 14 Dec 2026 07:04:00 GMT",
       "source_name": "Google News RSS",
       "source": "https://news.google.com/rss/search?q=moda+OR+sneaker+OR+%C3%A7anta+OR+ayakkab%C4%B1+OR+giyim+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
-      "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQd09XRkxtSERlcjQzcGhCOGVndmVLZUJtWjFkZmZfZ1k4VWt0NHl2RHhvTWhxWURpNFNBNHZsNkNzaWZUbFlITmJzR2FTOWpSSkMwUmFHZURudURLYUZmOGtNN3EwYzJmZWsweHU0b284RXZXc09QT01sZEp2NEtvUm5ZaGlhcUdJT3NIM2VGSWlrdnpqbUZKSWs5YW9VOXhDbjA1dA?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxQZWp2Y1lTNnUtS1pmV0tvMkgtNFk1VFZuS0tKdlJIZzQ4NDdvS3NGa0R2WS10ZXAwWDVob18yTUt3Y0RtZDZHemhmZTRlckxzU014alZ0N3puUS1DWTI4RnI1ZEtWUEJRUDBlRm1XX056c1FJNldySzNBUjBxSzAyUHhNSHBpZw?oc=5",
       "signal_type": "news_discovery",
       "buying_intent_hint": false,
       "traffic": "",
@@ -2191,6 +2128,38 @@
       "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
     },
     {
+      "query": "A101'in milyonluk Hermes çantası tükendi! 17 Aralık aktüel kataloğu ve indirimli ürünler - Fotomaç",
+      "categories": [
+        "fashion"
+      ],
+      "published": "Thu, 17 Dec 2026 07:21:00 GMT",
+      "source_name": "Google News RSS",
+      "source": "https://news.google.com/rss/search?q=moda+OR+sneaker+OR+%C3%A7anta+OR+ayakkab%C4%B1+OR+giyim+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
+      "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPTmFYNGJUeTJnYlJIaEhlV0JnbzhVdG9qODA4eWtJWGlfalN0Y1V0YjBRY2dPQ3Rzekh0SGZKZkpLUFpNc1BuejQtY09VNk5QTkVJczkxUDlCQ3A2d1JoZDV5Vm5jZzZFc1JCa1JTRWs3U052cm0xSm5lTFRhUVJCSVFvVTVXYXhXZTJ2X25xUTNyTmo2NGxzMGkyY2xTd3laaHE0ek9CUUxhYnhwYlZv0gG0AUFVX3lxTE5nQlY2aEVPWUlWeUY1UlJ3T21lU0ViVDNNUWt4VDVvdGlyUXRZM0FxeGpjZWNrSEl5U1FHNmU3THRjV2lrdlQ4YWhndk42OE5rMXpjMU5RWUdidHZpdnZxR2lrMnhwOFEzT0t5bjBHVHdmMDFnenluWGw2b29QaFotTVBmenlmS19lQmRjSlRxa1dteDlrbXNWTGVhNzRXU0ZnY3ZxbDdVcGRqaFZxXzJrTlpxTw?oc=5",
+      "signal_type": "news_discovery",
+      "buying_intent_hint": true,
+      "traffic": "",
+      "note": "Keşif sinyali; satış hacmi, stok veya fiyat doğrulaması değildir.",
+      "opportunity_score": 65,
+      "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
+    },
+    {
+      "query": "A101'de görenler gözlerine inanamadı! Araba fiyatına çanta - Köroğlu Gazetesi | Bolu",
+      "categories": [
+        "fashion"
+      ],
+      "published": "Thu, 17 Dec 2026 08:19:00 GMT",
+      "source_name": "Google News RSS",
+      "source": "https://news.google.com/rss/search?q=moda+OR+sneaker+OR+%C3%A7anta+OR+ayakkab%C4%B1+OR+giyim+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
+      "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOWTQ1b1BnQWxLOEFFRmhVTHhLQ0hROUJ6dTJKZ2NMSFFJbnVLa2VfSFoyQmU5SmwySThrMFROaU9XaERPV2wyTmMteTdiWlU0Y2dZaGZGQkRwcVpFTTI2LUtfVVhGb01rX3FjYUx6TGdRUC1fendRTmtoSXVlSkV4U1RZRnR5LUVkRWktTVdXaGduUQ?oc=5",
+      "signal_type": "news_discovery",
+      "buying_intent_hint": true,
+      "traffic": "",
+      "note": "Keşif sinyali; satış hacmi, stok veya fiyat doğrulaması değildir.",
+      "opportunity_score": 65,
+      "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
+    },
+    {
       "query": "Moskova Moda Haftası’ndan öne çıkan 10 trend - InStyle Türkiye",
       "categories": [
         "fashion"
@@ -2207,62 +2176,14 @@
       "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
     },
     {
-      "query": "Alanya dondu kaldı! Peynir zeytin değil, 1.2 milyon TL’ye çanta! - Gazete Alanya",
+      "query": "A101 Aldın Aldın’da Milyonluk Hermès Çanta: Taksidi Kaç TL? - Sonsöz Gazetesi",
       "categories": [
         "fashion"
       ],
-      "published": "Thu, 17 Dec 2026 14:04:00 GMT",
+      "published": "Thu, 17 Dec 2026 04:03:00 GMT",
       "source_name": "Google News RSS",
       "source": "https://news.google.com/rss/search?q=moda+OR+sneaker+OR+%C3%A7anta+OR+ayakkab%C4%B1+OR+giyim+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
-      "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOWkNEUXNDSEFBMUF1eVd4UFVrUXgtYk14R3Y1MDY2VWJmVmgyWmVtQ2ZJZ01hTjQyMjMzdzZ2cm1yZFpRUzVrX0I5Ylp1eFUwZ1BKV0dRWG50QktydmxCR1NHYm5QWUVKRlM0LU5fMjVjN1cyRThVQlFZZURMNFhwTTd3NlNCWUlHYzZrOTJENGVMUQ?oc=5",
-      "signal_type": "news_discovery",
-      "buying_intent_hint": false,
-      "traffic": "",
-      "note": "Keşif sinyali; satış hacmi, stok veya fiyat doğrulaması değildir.",
-      "opportunity_score": 45,
-      "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
-    },
-    {
-      "query": "A101'de 1 milyon 249 bin liralık çanta satışa çıkıyor! - Bursa Hakimiyet",
-      "categories": [
-        "fashion"
-      ],
-      "published": "Thu, 17 Dec 2026 08:59:45 GMT",
-      "source_name": "Google News RSS",
-      "source": "https://news.google.com/rss/search?q=moda+OR+sneaker+OR+%C3%A7anta+OR+ayakkab%C4%B1+OR+giyim+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
-      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOd2R2ckFoYWtjUmNjOU5OY05LcXZCa20wX3dmekcwUE1kWTROZFFjTzE0NThON2xDMFBsMVVSSHFMODAxb1VVTzMxaWkwb050MUNTdlZpR1pZLWtyU3A5bmJ2RHg0WjdHM1J2RXN5cEV2OGt1SGRTQnNWNlV0UXc3NlBSQU5pVVRfY1ZFSktNNGpUdWt2Z21BN2Q0MVNoenlsek9DOG93?oc=5",
-      "signal_type": "news_discovery",
-      "buying_intent_hint": false,
-      "traffic": "",
-      "note": "Keşif sinyali; satış hacmi, stok veya fiyat doğrulaması değildir.",
-      "opportunity_score": 45,
-      "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
-    },
-    {
-      "query": "Türk hazır giyim sektörü Avrupa'da kan kaybediyor: 2 yılda 2,5 puan kayıp - Bursa Saati Gazetesi",
-      "categories": [
-        "fashion"
-      ],
-      "published": "Thu, 17 Dec 2026 11:06:00 GMT",
-      "source_name": "Google News RSS",
-      "source": "https://news.google.com/rss/search?q=moda+OR+sneaker+OR+%C3%A7anta+OR+ayakkab%C4%B1+OR+giyim+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
-      "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNYkVMWVdhVThYR1RvZ1d5UE5CQkVmX0d6cDNLaVZpbklfOEhrNFBhaXpNOGQ1OGVlREpOellyUW9nQ1pCemVVQ0cxWWNjS1B3YzZrb2JfR0hqN3p1ckRqMEpqUWtvZGVQWF9JSnR5ZTN0U05mQnQwTVQ3SHdCWlJGbmEzamRrYXcyZmxhd3M0SlU1NzZGTTc0YUI1X2RIRUxGU1E?oc=5",
-      "signal_type": "news_discovery",
-      "buying_intent_hint": false,
-      "traffic": "",
-      "note": "Keşif sinyali; satış hacmi, stok veya fiyat doğrulaması değildir.",
-      "opportunity_score": 45,
-      "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
-    },
-    {
-      "query": "A101 çıtayı yükseltti: 1 milyon 249 bin TL’lik Hermès çanta satıyor! - Haber61",
-      "categories": [
-        "fashion"
-      ],
-      "published": "Thu, 17 Dec 2026 08:49:23 GMT",
-      "source_name": "Google News RSS",
-      "source": "https://news.google.com/rss/search?q=moda+OR+sneaker+OR+%C3%A7anta+OR+ayakkab%C4%B1+OR+giyim+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
-      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNTFBkU08wMFkyTmdPd3B6YVE2R2NodzRsb2s4NlRrbzVpVjdJRi1xc0J4UFN5bklkc0ROaW93cnNBR01ZWFNycUhvMHI0bDNfZ0xuWXRsQlVYamwzWHp4ckVHdmo0bjN1eGE5N3FyWlZOMDA1bTEtZWgwRGtFaE5UeVRaUnNzdnNMSmxhNGhMdi1aakFzVUNaRDQ5c2VoSXI5N1lDSUVjaw?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxOQ3pLc0tDdi1BOVhHSzVhVzAtNE5DLXBVZzZCdk01UFNTRE1nd2FIUzJab0Q1Zm5ZSTVXcUdJdWVGUUZXQk5MMnViNzFaUFh0RWRZc3R2RzNkak1vVUZ5VnQwOHdEU0d3RWxGRmlWYVZsV3ZuNTdUakh5dUljTmtLZTVsUGQ5clk?oc=5",
       "signal_type": "news_discovery",
       "buying_intent_hint": false,
       "traffic": "",
@@ -2287,19 +2208,35 @@
       "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
     },
     {
-      "query": "A101'in milyonluk Hermes çantası tükendi! 17 Aralık aktüel kataloğu ve indirimli ürünler - Fotomaç",
+      "query": "Hermes Birkin çanta A101'e mi geliyor? Ne zaman gelir? - Nirvana Haber",
       "categories": [
         "fashion"
       ],
-      "published": "Thu, 17 Dec 2026 07:21:00 GMT",
+      "published": "Thu, 17 Dec 2026 13:16:00 GMT",
       "source_name": "Google News RSS",
       "source": "https://news.google.com/rss/search?q=moda+OR+sneaker+OR+%C3%A7anta+OR+ayakkab%C4%B1+OR+giyim+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
-      "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPTmFYNGJUeTJnYlJIaEhlV0JnbzhVdG9qODA4eWtJWGlfalN0Y1V0YjBRY2dPQ3Rzekh0SGZKZkpLUFpNc1BuejQtY09VNk5QTkVJczkxUDlCQ3A2d1JoZDV5Vm5jZzZFc1JCa1JTRWs3U052cm0xSm5lTFRhUVJCSVFvVTVXYXhXZTJ2X25xUTNyTmo2NGxzMGkyY2xTd3laaHE0ek9CUUxhYnhwYlZv0gG0AUFVX3lxTE5nQlY2aEVPWUlWeUY1UlJ3T21lU0ViVDNNUWt4VDVvdGlyUXRZM0FxeGpjZWNrSEl5U1FHNmU3THRjV2lrdlQ4YWhndk42OE5rMXpjMU5RWUdidHZpdnZxR2lrMnhwOFEzT0t5bjBHVHdmMDFnenluWGw2b29QaFotTVBmenlmS19lQmRjSlRxa1dteDlrbXNWTGVhNzRXU0ZnY3ZxbDdVcGRqaFZxXzJrTlpxTw?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNVXVWY0Z3NWNuWFdjb3QwYlFSYk5Ib3FTUW52WTFpbUpmUXRDa3pyYTRjeFpKWFNaR3h1Rl84UXZhd1h3OERfR0M3S19OUG9SX3pSNW9NLTBXTmFHZW43YmdPcFFBZ2lJNzFZMlM3WEVzSklBVzFhMTBFT2toTVRoVmp3OXg5dmEwUEdz?oc=5",
       "signal_type": "news_discovery",
-      "buying_intent_hint": true,
+      "buying_intent_hint": false,
       "traffic": "",
       "note": "Keşif sinyali; satış hacmi, stok veya fiyat doğrulaması değildir.",
-      "opportunity_score": 65,
+      "opportunity_score": 45,
+      "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
+    },
+    {
+      "query": "Türk hazır giyim sektörü Avrupa'da kan kaybediyor: 2 yılda 2,5 puan kayıp - Bursa Saati Gazetesi",
+      "categories": [
+        "fashion"
+      ],
+      "published": "Thu, 17 Dec 2026 11:06:00 GMT",
+      "source_name": "Google News RSS",
+      "source": "https://news.google.com/rss/search?q=moda+OR+sneaker+OR+%C3%A7anta+OR+ayakkab%C4%B1+OR+giyim+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
+      "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNYkVMWVdhVThYR1RvZ1d5UE5CQkVmX0d6cDNLaVZpbklfOEhrNFBhaXpNOGQ1OGVlREpOellyUW9nQ1pCemVVQ0cxWWNjS1B3YzZrb2JfR0hqN3p1ckRqMEpqUWtvZGVQWF9JSnR5ZTN0U05mQnQwTVQ3SHdCWlJGbmEzamRrYXcyZmxhd3M0SlU1NzZGTTc0YUI1X2RIRUxGU1E?oc=5",
+      "signal_type": "news_discovery",
+      "buying_intent_hint": false,
+      "traffic": "",
+      "note": "Keşif sinyali; satış hacmi, stok veya fiyat doğrulaması değildir.",
+      "opportunity_score": 45,
       "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
     },
     {
@@ -2311,22 +2248,6 @@
       "source_name": "Google News RSS",
       "source": "https://news.google.com/rss/search?q=moda+OR+sneaker+OR+%C3%A7anta+OR+ayakkab%C4%B1+OR+giyim+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
       "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxObFRvaWZ1RGMzUmF5anJtM0lxYXY4b2MzSVg5RTd2R2tyZHVSLWVwT19jZ2lCb3BCdVp0Y0M4TTVjVDJTX1VYTnJPN3NVZVhwNXFxT0ZCa2wtNWJPcjh4S0NTYjFxNkFsbXA0LVZEeXdvX0hTMzhfWTVqMndBRS1Hb0J5LXp3U0hQTzJ0bFFIRkVXS1NpRlgyT1pUVUktZE0?oc=5",
-      "signal_type": "news_discovery",
-      "buying_intent_hint": false,
-      "traffic": "",
-      "note": "Keşif sinyali; satış hacmi, stok veya fiyat doğrulaması değildir.",
-      "opportunity_score": 45,
-      "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
-    },
-    {
-      "query": "Bir saraç ustasının emeğiyle başladı, dört kuşağa ulaştı: Kurtuluş Çanta’nın 72 yıllık başarı hikâyesi - Milliyet",
-      "categories": [
-        "fashion"
-      ],
-      "published": "Wed, 16 Dec 2026 08:03:43 GMT",
-      "source_name": "Google News RSS",
-      "source": "https://news.google.com/rss/search?q=moda+OR+sneaker+OR+%C3%A7anta+OR+ayakkab%C4%B1+OR+giyim+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
-      "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxQVWYzUkQ2WmxDNmRHT3hlVHY1Q01iLVo3blBQeVRUMjJORXNiY0dqMFBUNlNsbVk1MV9qZmRjMjR3Q3FWUE1DeWlBWXVfNVJzQmlKTTBWRl9xRml1T1FtRDgtZmIzZGt2bnJCenA2cVRhS0d0ZXJoNE55NjB1MGZubWR1Q19xTzl0LXRsbUc0TWdfUElSM1NoTE9uR2NBTTNjUExlWW41RldoRUpkUWpQM2ExeW9rUVZ5NS1GdnoxWkZOeDF1QVc4dXVSTXVleUpEMl9Uem9ZU3IyaGg3T0Qxdg?oc=5",
       "signal_type": "news_discovery",
       "buying_intent_hint": false,
       "traffic": "",
@@ -2351,14 +2272,14 @@
       "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
     },
     {
-      "query": "Zincir markette bir milyonluk Herms çanta - Gün Haber",
+      "query": "Alanya dondu kaldı! Peynir zeytin değil, 1.2 milyon TL’ye çanta! - Gazete Alanya",
       "categories": [
         "fashion"
       ],
-      "published": "Thu, 17 Dec 2026 05:14:00 GMT",
+      "published": "Thu, 17 Dec 2026 14:04:00 GMT",
       "source_name": "Google News RSS",
       "source": "https://news.google.com/rss/search?q=moda+OR+sneaker+OR+%C3%A7anta+OR+ayakkab%C4%B1+OR+giyim+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
-      "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPRmFJZEk3V0ZDeFp4cWxBUnVKVUJvQmZNT1FveUQ1enB5cHdReHIxUmlyMHhXcnMxb0dXeVpzX3FGRnhfS2VqNzRsdTBaVnpUYjZFaHNIUXgwbUJaQlE5V1FGemZFcGxuSUk4bWppYWZ2MmhfOTMxN3U3dDYxNXRiZDBNYWoyTnpjWEFn?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOWkNEUXNDSEFBMUF1eVd4UFVrUXgtYk14R3Y1MDY2VWJmVmgyWmVtQ2ZJZ01hTjQyMjMzdzZ2cm1yZFpRUzVrX0I5Ylp1eFUwZ1BKV0dRWG50QktydmxCR1NHYm5QWUVKRlM0LU5fMjVjN1cyRThVQlFZZURMNFhwTTd3NlNCWUlHYzZrOTJENGVMUQ?oc=5",
       "signal_type": "news_discovery",
       "buying_intent_hint": false,
       "traffic": "",
@@ -2367,14 +2288,14 @@
       "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
     },
     {
-      "query": "Hayatını kaybeden iş insanı Abdullah Kiğılı kimdir? - BBC",
+      "query": "A101 çıtayı yükseltti: 1 milyon 249 bin TL’lik Hermès çanta satıyor! - Haber61",
       "categories": [
         "fashion"
       ],
-      "published": "Mon, 14 Dec 2026 09:39:59 GMT",
+      "published": "Thu, 17 Dec 2026 08:49:23 GMT",
       "source_name": "Google News RSS",
       "source": "https://news.google.com/rss/search?q=moda+OR+sneaker+OR+%C3%A7anta+OR+ayakkab%C4%B1+OR+giyim+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
-      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE80SFFsa3hteUZfdXBFZVdvUUd1T2VUUnZ2OWRleEY0YkNsSWo1T3BYN3JjeWl4YmxGRkhoRVRoVEI1NHZGRERFTGNINHNGMUtUcUFWTUpOMWVGUHJHNEHSAWNBVV95cUxPRlJwazVoTWxLU0I3OGZ6T0wza1VWbUdzQ2F3NXhVazRxaDVwMzI2RXpOTW5KUnd0cEFXNXIyWEVsbXo0c3NMV2RyZGxyQW9mWTk1a2lObHhVem1ud2c4MnZyNlE?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNTFBkU08wMFkyTmdPd3B6YVE2R2NodzRsb2s4NlRrbzVpVjdJRi1xc0J4UFN5bklkc0ROaW93cnNBR01ZWFNycUhvMHI0bDNfZ0xuWXRsQlVYamwzWHp4ckVHdmo0bjN1eGE5N3FyWlZOMDA1bTEtZWgwRGtFaE5UeVRaUnNzdnNMSmxhNGhMdi1aakFzVUNaRDQ5c2VoSXI5N1lDSUVjaw?oc=5",
       "signal_type": "news_discovery",
       "buying_intent_hint": false,
       "traffic": "",
@@ -2383,31 +2304,14 @@
       "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
     },
     {
-      "query": "Lüks ürünler altın ve borsaya alternatif olabilir mi? Lüks çanta ve saatlerin şaşırtan yatırım performansı - Ekonomist",
-      "categories": [
-        "beauty",
-        "fashion"
-      ],
-      "published": "Wed, 16 Dec 2026 12:40:53 GMT",
-      "source_name": "Google News RSS",
-      "source": "https://news.google.com/rss/search?q=moda+OR+sneaker+OR+%C3%A7anta+OR+ayakkab%C4%B1+OR+giyim+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
-      "url": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxQQnFWdVRtMThBR3ZFdkVsT0NuVlhaYjJqaWU2M1Qzc09HSlJwYWI2UFhRSXBYeFBMRXR5OVVvU2tySFBBNFVZaDZCSEt0NE4teDNkb2NqYUZ6ZW94V0pUeVZseGVkOXhLVTFZOWlGcEhIekNjZGlNbHZXRFFSY1V1Y3p1MHRnR0RjSjhoeDBfekNSWEEyQkFGWjNKNjFnaGdHMXRzVll2VjlsNzI3bHNzU2I4bVZIekVvYUtscUJXeUlhSmZmMU8zN0ZZZk1ZeWtCSWNZSjJRUjdnTHc4YTNyOXdWSi0tQk5kMzlybEJUZw?oc=5",
-      "signal_type": "news_discovery",
-      "buying_intent_hint": true,
-      "traffic": "",
-      "note": "Keşif sinyali; satış hacmi, stok veya fiyat doğrulaması değildir.",
-      "opportunity_score": 65,
-      "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
-    },
-    {
-      "query": "HBB’den ayakkabı sektörünün kalifiye eleman ihtiyacına yönelik kurs İhlas Haber Ajansı - İhlas Haber Ajansı",
+      "query": "Bir saraç ustasının emeğiyle başladı, dört kuşağa ulaştı: Kurtuluş Çanta’nın 72 yıllık başarı hikâyesi - Milliyet",
       "categories": [
         "fashion"
       ],
-      "published": "Wed, 16 Dec 2026 06:14:04 GMT",
+      "published": "Wed, 16 Dec 2026 08:03:43 GMT",
       "source_name": "Google News RSS",
       "source": "https://news.google.com/rss/search?q=moda+OR+sneaker+OR+%C3%A7anta+OR+ayakkab%C4%B1+OR+giyim+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
-      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNU3NEanozM2R1NFRjUUUzYjhMZXZQR1NKYmNfYTVqb3gzclNEOEFnRi1XdkxFNENlU21PekRkaXFEVDRYbVgyQ3RLWFRBN3dFN0dqNHFKSkcwU21SaU9iZklkLXdsSTRKTlByLTU5QzlXcnM0V3VaWUxpVVI4T25HNm1yQXF5ZnBtQm9tRXk3Mkt6M0d6aXVaSm1oTXFUaUhUMFA4QzA4OVUwSzF4NDhSY3BqSkZNZw?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxQVWYzUkQ2WmxDNmRHT3hlVHY1Q01iLVo3blBQeVRUMjJORXNiY0dqMFBUNlNsbVk1MV9qZmRjMjR3Q3FWUE1DeWlBWXVfNVJzQmlKTTBWRl9xRml1T1FtRDgtZmIzZGt2bnJCenA2cVRhS0d0ZXJoNE55NjB1MGZubWR1Q19xTzl0LXRsbUc0TWdfUElSM1NoTE9uR2NBTTNjUExlWW41RldoRUpkUWpQM2ExeW9rUVZ5NS1GdnoxWkZOeDF1QVc4dXVSTXVleUpEMl9Uem9ZU3IyaGg3T0Qxdg?oc=5",
       "signal_type": "news_discovery",
       "buying_intent_hint": false,
       "traffic": "",
@@ -2416,31 +2320,14 @@
       "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
     },
     {
-      "query": "Gaziantep'te ayakkabı ve terlik fuarı 100 firmanın katılımıyla ziyarete açıldı - Son Dakika",
+      "query": "AVM'de 9 bin 400 dolarlık çanta hırsızlığı: 3 kişi tutuklandı - Milliyet",
       "categories": [
         "fashion"
       ],
-      "published": "Wed, 16 Dec 2026 11:15:34 GMT",
+      "published": "Wed, 16 Dec 2026 07:40:00 GMT",
       "source_name": "Google News RSS",
       "source": "https://news.google.com/rss/search?q=moda+OR+sneaker+OR+%C3%A7anta+OR+ayakkab%C4%B1+OR+giyim+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
-      "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOVnBhLTF0S2Rfd3hRc3ZaX3djYWx2dmg0dXZ0aWpwRmFjYmZvVjhMUWVZOU9PU04wWWVPdHFKaThhYUFoUjU3SGJ6Vy1jX0hmRnM4UXFIelg4SW9LVnhGU3hRdXBQSWN2bk4tTWItTGtncDl6OWY3dzRnTno0QUFNVmluMHNIc0xsekZHdFRaRnVURm5zeFU5ZGc5ZkVRSk5lNGfSAZwBQVVfeXFMUGJ1cXI1bkppU3hoaUdFWkU2OWhNR0V3NXBZeWFOa0ZBb1hoWVJPb3JVc28tdHhiUVdoYThEZUVRUEVnSlc4UHhHVXk4dzNFMzNCbGsyb3BtMlRtOVhvSkJMdzNrMEx1V25NU29jVTBMWm1LTUJCeEhJNlV5ZUs0QjVvelpJazhwSzItNkN5ZWNBdkRPWXcwZ1FYY3Mx?oc=5",
-      "signal_type": "news_discovery",
-      "buying_intent_hint": false,
-      "traffic": "",
-      "note": "Keşif sinyali; satış hacmi, stok veya fiyat doğrulaması değildir.",
-      "opportunity_score": 45,
-      "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
-    },
-    {
-      "query": "A101 Hermes Çanta Hangi Mağazalarda Var, Her Mağazada Hermes Birkin Çanta Var Mı? - Bursada Bugün",
-      "categories": [
-        "beauty",
-        "fashion"
-      ],
-      "published": "Thu, 17 Dec 2026 05:15:16 GMT",
-      "source_name": "Google News RSS",
-      "source": "https://news.google.com/rss/search?q=moda+OR+sneaker+OR+%C3%A7anta+OR+ayakkab%C4%B1+OR+giyim+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
-      "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxOTTJDbjVuSWcwTWtNcUo2cTBJd2JpT2NGZURvWVhEWkhiWDNXNDlSSTBUWEwyZ0ExQlNscTYtWGF1WF9oTC1veURuZzVJTVVLU3dUNHMxSEcyTnc2RUJSZkdaT2VpOWY2NWROelJSNnd0cC10UWNXcTV6eWJRdmtLdTBlaV9DRkN6d3VfN0hvM0MwdlRCbzRDVHh2QU5UcmFiNkpETHdVTC1vakpyWHZkVGpHR05GNFltMFVfaDNVdTNhZTNIVXfSAcgBQVVfeXFMUDVBS0dablVrUUFWdmJOVkNmSm5hWG5mM3FuVWtqMzdXNzIwaXIxV2lfR0lOU3BrRkFEM2h5c2lFQmx4aUpUZjByZWR5d3lUNFlNQTRVWDE2SmplaTUxUEp2MkRjeUFpTmwxZndMOVRVRER5M29EQTlPdnhodllSQk93T2hCZXF5Mm1TdjgzUW5ib2x5Rjc5cXhUNFpZZjhYSXRrZmxaX0tSd09UT2tESDhGbUJlcGp6ZGt1UjNLRVA4VFhnTjl0Rl8?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQd09XRkxtSERlcjQzcGhCOGVndmVLZUJtWjFkZmZfZ1k4VWt0NHl2RHhvTWhxWURpNFNBNHZsNkNzaWZUbFlITmJzR2FTOWpSSkMwUmFHZURudURLYUZmOGtNN3EwYzJmZWsweHU0b284RXZXc09QT01sZEp2NEtvUm5ZaGlhcUdJT3NIM2VGSWlrdnpqbUZKSWs5YW9VOXhDbjA1dA?oc=5",
       "signal_type": "news_discovery",
       "buying_intent_hint": false,
       "traffic": "",
@@ -2465,14 +2352,14 @@
       "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
     },
     {
-      "query": "Milyonluk çanta A101'de 6 taksitle satışa çıktı - Yeni Alanya",
+      "query": "Zincir markette bir milyonluk Herms çanta - Gün Haber",
       "categories": [
         "fashion"
       ],
-      "published": "Thu, 17 Dec 2026 13:45:00 GMT",
+      "published": "Thu, 17 Dec 2026 05:14:00 GMT",
       "source_name": "Google News RSS",
       "source": "https://news.google.com/rss/search?q=moda+OR+sneaker+OR+%C3%A7anta+OR+ayakkab%C4%B1+OR+giyim+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
-      "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTFBxRlZQYy1aMUZhOEFybW54NEw4T1NCaFpSRmgyQWtNNFVXejNqZllBVjVaa1NjWkd4dGxTWXRkNnRhTUd5Q0lleGNMYTl3clZQZEV0N2JnU1BJc3NYdW5adGM3b1JqU3I5SGd2N0RqZGJ6czhueTZ3V3AwUnRwQQ?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPRmFJZEk3V0ZDeFp4cWxBUnVKVUJvQmZNT1FveUQ1enB5cHdReHIxUmlyMHhXcnMxb0dXeVpzX3FGRnhfS2VqNzRsdTBaVnpUYjZFaHNIUXgwbUJaQlE5V1FGemZFcGxuSUk4bWppYWZ2MmhfOTMxN3U3dDYxNXRiZDBNYWoyTnpjWEFn?oc=5",
       "signal_type": "news_discovery",
       "buying_intent_hint": false,
       "traffic": "",
@@ -2481,14 +2368,79 @@
       "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
     },
     {
-      "query": "A101'de 1 milyon 249 bin TL'lik Hermès çanta! Market alışverişinde lüks dönem - ekovitrin",
+      "query": "Yücelen Giyim’de her hafta yeni ürünler sizlerle - Haber Extra",
       "categories": [
         "fashion"
       ],
-      "published": "Thu, 17 Dec 2026 08:05:00 GMT",
+      "published": "Wed, 16 Dec 2026 13:13:23 GMT",
       "source_name": "Google News RSS",
       "source": "https://news.google.com/rss/search?q=moda+OR+sneaker+OR+%C3%A7anta+OR+ayakkab%C4%B1+OR+giyim+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
-      "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPMjB4M2RxR3ZsS1hFZlBQbHE3NGVzdkd3MmF1alU1LVBEQmEwODVYeVYyLVRiRzJZYnR2b2sta1QtcmJoaWZ6LWpJbjdPSUVfLXUyM1RoTUExR0VGdlNuWGNpS2RUZWk5UXZGSWxxSGxxOWJkWjhna1FHQkNxUnZYRVlwU2Q3Vk56SDJndVhiTmpXYV9NNmdoU01RM0hwNlJwY1E?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOaHZXUXZTNzhSbUJxOG9taENZSnhfVWp5T1l4RnBHTEttY0N0Vk5Qd2FOUGdydkFLRVFpZFBrcDhtaXd6UVhCOWo4ZURHbUxTNFZPRHlWc0MtTFhRVDRUejFSRTdhY0RuUFRVMUgwMlBodjQ3bTE5RzZVQnZNRXBKMkdIUzh0TWpxR2pF?oc=5",
+      "signal_type": "news_discovery",
+      "buying_intent_hint": true,
+      "traffic": "",
+      "note": "Keşif sinyali; satış hacmi, stok veya fiyat doğrulaması değildir.",
+      "opportunity_score": 65,
+      "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
+    },
+    {
+      "query": "Lüks ürünler altın ve borsaya alternatif olabilir mi? Lüks çanta ve saatlerin şaşırtan yatırım performansı - Ekonomist",
+      "categories": [
+        "beauty",
+        "fashion"
+      ],
+      "published": "Wed, 16 Dec 2026 12:40:53 GMT",
+      "source_name": "Google News RSS",
+      "source": "https://news.google.com/rss/search?q=moda+OR+sneaker+OR+%C3%A7anta+OR+ayakkab%C4%B1+OR+giyim+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
+      "url": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxQQnFWdVRtMThBR3ZFdkVsT0NuVlhaYjJqaWU2M1Qzc09HSlJwYWI2UFhRSXBYeFBMRXR5OVVvU2tySFBBNFVZaDZCSEt0NE4teDNkb2NqYUZ6ZW94V0pUeVZseGVkOXhLVTFZOWlGcEhIekNjZGlNbHZXRFFSY1V1Y3p1MHRnR0RjSjhoeDBfekNSWEEyQkFGWjNKNjFnaGdHMXRzVll2VjlsNzI3bHNzU2I4bVZIekVvYUtscUJXeUlhSmZmMU8zN0ZZZk1ZeWtCSWNZSjJRUjdnTHc4YTNyOXdWSi0tQk5kMzlybEJUZw?oc=5",
+      "signal_type": "news_discovery",
+      "buying_intent_hint": true,
+      "traffic": "",
+      "note": "Keşif sinyali; satış hacmi, stok veya fiyat doğrulaması değildir.",
+      "opportunity_score": 65,
+      "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
+    },
+    {
+      "query": "A101'de 1 milyon 249 bin liralık çanta satışa çıkıyor! - Bursa Hakimiyet",
+      "categories": [
+        "fashion"
+      ],
+      "published": "Thu, 17 Dec 2026 08:59:45 GMT",
+      "source_name": "Google News RSS",
+      "source": "https://news.google.com/rss/search?q=moda+OR+sneaker+OR+%C3%A7anta+OR+ayakkab%C4%B1+OR+giyim+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
+      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOd2R2ckFoYWtjUmNjOU5OY05LcXZCa20wX3dmekcwUE1kWTROZFFjTzE0NThON2xDMFBsMVVSSHFMODAxb1VVTzMxaWkwb050MUNTdlZpR1pZLWtyU3A5bmJ2RHg0WjdHM1J2RXN5cEV2OGt1SGRTQnNWNlV0UXc3NlBSQU5pVVRfY1ZFSktNNGpUdWt2Z21BN2Q0MVNoenlsek9DOG93?oc=5",
+      "signal_type": "news_discovery",
+      "buying_intent_hint": false,
+      "traffic": "",
+      "note": "Keşif sinyali; satış hacmi, stok veya fiyat doğrulaması değildir.",
+      "opportunity_score": 45,
+      "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
+    },
+    {
+      "query": "Gaziantep'te ayakkabı ve terlik fuarı 100 firmanın katılımıyla ziyarete açıldı - Son Dakika",
+      "categories": [
+        "fashion"
+      ],
+      "published": "Wed, 16 Dec 2026 11:15:34 GMT",
+      "source_name": "Google News RSS",
+      "source": "https://news.google.com/rss/search?q=moda+OR+sneaker+OR+%C3%A7anta+OR+ayakkab%C4%B1+OR+giyim+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
+      "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOVnBhLTF0S2Rfd3hRc3ZaX3djYWx2dmg0dXZ0aWpwRmFjYmZvVjhMUWVZOU9PU04wWWVPdHFKaThhYUFoUjU3SGJ6Vy1jX0hmRnM4UXFIelg4SW9LVnhGU3hRdXBQSWN2bk4tTWItTGtncDl6OWY3dzRnTno0QUFNVmluMHNIc0xsekZHdFRaRnVURm5zeFU5ZGc5ZkVRSk5lNGfSAZwBQVVfeXFMUGJ1cXI1bkppU3hoaUdFWkU2OWhNR0V3NXBZeWFOa0ZBb1hoWVJPb3JVc28tdHhiUVdoYThEZUVRUEVnSlc4UHhHVXk4dzNFMzNCbGsyb3BtMlRtOVhvSkJMdzNrMEx1V25NU29jVTBMWm1LTUJCeEhJNlV5ZUs0QjVvelpJazhwSzItNkN5ZWNBdkRPWXcwZ1FYY3Mx?oc=5",
+      "signal_type": "news_discovery",
+      "buying_intent_hint": false,
+      "traffic": "",
+      "note": "Keşif sinyali; satış hacmi, stok veya fiyat doğrulaması değildir.",
+      "opportunity_score": 45,
+      "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
+    },
+    {
+      "query": "HBB'den ayakkabı sektörünün kalifiye eleman ihtiyacına yönelik kurs - Yeşil Afşin Gazetesi",
+      "categories": [
+        "fashion"
+      ],
+      "published": "Wed, 16 Dec 2026 06:14:04 GMT",
+      "source_name": "Google News RSS",
+      "source": "https://news.google.com/rss/search?q=moda+OR+sneaker+OR+%C3%A7anta+OR+ayakkab%C4%B1+OR+giyim+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
+      "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxObVFvQjFfOWxmVXNra21QaGpQSm5rY05HcUR2ekxnbmhRbHJTRWY0Z0hJWi1wZXZFcHNnMXk1SWQwSjdCaVBfQVN5Wk1HLW0wV2NwbWhucndKYzlwZF8xaWtkN3gzRUZUdndYMVlQSzl4b3ZJRWZkNmJhN3RHN3I0eTUwLXBBbUJfdDVIOGpSYmgwSzJDTVhMcA?oc=5",
       "signal_type": "news_discovery",
       "buying_intent_hint": false,
       "traffic": "",
@@ -2545,30 +2497,80 @@
       "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
     },
     {
-      "query": "A101 raflarında 1 milyon 249 bin TL'lik çanta! Fiyatı sosyal medyayı salladı - A Gazete",
+      "query": "A101 Hermes Çanta Hangi Mağazalarda Var, Her Mağazada Hermes Birkin Çanta Var Mı? - Bursada Bugün",
       "categories": [
+        "beauty",
         "fashion"
       ],
-      "published": "Thu, 17 Dec 2026 10:40:18 GMT",
+      "published": "Thu, 17 Dec 2026 05:11:00 GMT",
       "source_name": "Google News RSS",
       "source": "https://news.google.com/rss/search?q=moda+OR+sneaker+OR+%C3%A7anta+OR+ayakkab%C4%B1+OR+giyim+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
-      "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQUDZfQzhLblpFa3ZQSzJJSVUyUXJjSm03Rjdhb0t2cmo3bUFhSG56WXJXTE1GeVd2WUZFaVVLSnE0VFhpTkY5RTBUTjM4VThSVldFRkgtanZ0SnU0eVFhU0pRS243RUhLbFhyTmJ5aERBMzc5MHhBZHhDWEk0Smx6MlFkbjd0eHFsOEs4bUtILWI5S1ZIVXNoQzY0TWtQVFJmUDBpVkV4by1jNk1BY3BxQVdGQ0lkYnZz?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxOTTJDbjVuSWcwTWtNcUo2cTBJd2JpT2NGZURvWVhEWkhiWDNXNDlSSTBUWEwyZ0ExQlNscTYtWGF1WF9oTC1veURuZzVJTVVLU3dUNHMxSEcyTnc2RUJSZkdaT2VpOWY2NWROelJSNnd0cC10UWNXcTV6eWJRdmtLdTBlaV9DRkN6d3VfN0hvM0MwdlRCbzRDVHh2QU5UcmFiNkpETHdVTC1vakpyWHZkVGpHR05GNFltMFVfaDNVdTNhZTNIVXfSAcgBQVVfeXFMUDVBS0dablVrUUFWdmJOVkNmSm5hWG5mM3FuVWtqMzdXNzIwaXIxV2lfR0lOU3BrRkFEM2h5c2lFQmx4aUpUZjByZWR5d3lUNFlNQTRVWDE2SmplaTUxUEp2MkRjeUFpTmwxZndMOVRVRER5M29EQTlPdnhodllSQk93T2hCZXF5Mm1TdjgzUW5ib2x5Rjc5cXhUNFpZZjhYSXRrZmxaX0tSd09UT2tESDhGbUJlcGp6ZGt1UjNLRVA4VFhnTjl0Rl8?oc=5",
       "signal_type": "news_discovery",
-      "buying_intent_hint": true,
+      "buying_intent_hint": false,
       "traffic": "",
       "note": "Keşif sinyali; satış hacmi, stok veya fiyat doğrulaması değildir.",
-      "opportunity_score": 65,
+      "opportunity_score": 45,
       "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
     },
     {
-      "query": "Konsol satışları 3,5 katına çıktı - Habertürk",
+      "query": "Kahramanmaraş’ta otogarda şüpheli çanta paniği İhlas Haber Ajansı - İhlas Haber Ajansı",
       "categories": [
+        "fashion"
+      ],
+      "published": "Thu, 17 Dec 2026 12:54:19 GMT",
+      "source_name": "Google News RSS",
+      "source": "https://news.google.com/rss/search?q=moda+OR+sneaker+OR+%C3%A7anta+OR+ayakkab%C4%B1+OR+giyim+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
+      "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxORHloWUE2LWxweEtaLWJ5aFljSklvVUVCcUpqOXlmc01Nc1c1b0pmTmh3MHdGa3p3VlR2eHFkRDdCTGN0ckpQbDlJdVJUUW1ONVkzMFpkZVNiZVo4aDZDNGpjYkI0aFlNeWZWRFFpRWtXTlk0c2hLV2tHOU9lOFRBWExRaUNLWWlpWFplcUdpUDVWTHJkc3FlMUZha3ZLWGxGVUtGdw?oc=5",
+      "signal_type": "news_discovery",
+      "buying_intent_hint": false,
+      "traffic": "",
+      "note": "Keşif sinyali; satış hacmi, stok veya fiyat doğrulaması değildir.",
+      "opportunity_score": 45,
+      "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
+    },
+    {
+      "query": "Milyonluk çanta A101'de 6 taksitle satışa çıktı - Yeni Alanya",
+      "categories": [
+        "fashion"
+      ],
+      "published": "Thu, 17 Dec 2026 13:45:00 GMT",
+      "source_name": "Google News RSS",
+      "source": "https://news.google.com/rss/search?q=moda+OR+sneaker+OR+%C3%A7anta+OR+ayakkab%C4%B1+OR+giyim+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
+      "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTFBxRlZQYy1aMUZhOEFybW54NEw4T1NCaFpSRmgyQWtNNFVXejNqZllBVjVaa1NjWkd4dGxTWXRkNnRhTUd5Q0lleGNMYTl3clZQZEV0N2JnU1BJc3NYdW5adGM3b1JqU3I5SGd2N0RqZGJ6czhueTZ3V3AwUnRwQQ?oc=5",
+      "signal_type": "news_discovery",
+      "buying_intent_hint": false,
+      "traffic": "",
+      "note": "Keşif sinyali; satış hacmi, stok veya fiyat doğrulaması değildir.",
+      "opportunity_score": 45,
+      "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
+    },
+    {
+      "query": "Hayatını kaybeden iş insanı Abdullah Kiğılı kimdir? - BBC",
+      "categories": [
+        "fashion"
+      ],
+      "published": "Mon, 14 Dec 2026 09:39:59 GMT",
+      "source_name": "Google News RSS",
+      "source": "https://news.google.com/rss/search?q=moda+OR+sneaker+OR+%C3%A7anta+OR+ayakkab%C4%B1+OR+giyim+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
+      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE80SFFsa3hteUZfdXBFZVdvUUd1T2VUUnZ2OWRleEY0YkNsSWo1T3BYN3JjeWl4YmxGRkhoRVRoVEI1NHZGRERFTGNINHNGMUtUcUFWTUpOMWVGUHJHNEHSAWNBVV95cUxPRlJwazVoTWxLU0I3OGZ6T0wza1VWbUdzQ2F3NXhVazRxaDVwMzI2RXpOTW5KUnd0cEFXNXIyWEVsbXo0c3NMV2RyZGxyQW9mWTk1a2lObHhVem1ud2c4MnZyNlE?oc=5",
+      "signal_type": "news_discovery",
+      "buying_intent_hint": false,
+      "traffic": "",
+      "note": "Keşif sinyali; satış hacmi, stok veya fiyat doğrulaması değildir.",
+      "opportunity_score": 45,
+      "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
+    },
+    {
+      "query": "Akıllı telefonlar zirvedeki yerini korurken, konsol satışları 3,5 katına çıktı! - Para Analiz",
+      "categories": [
+        "tech",
         "home"
       ],
-      "published": "Thu, 17 Dec 2026 08:44:18 GMT",
+      "published": "Thu, 17 Dec 2026 20:04:05 GMT",
       "source_name": "Google News RSS",
       "source": "https://news.google.com/rss/search?q=ev+ya%C5%9Fam+OR+mutfak+%C3%BCr%C3%BCn%C3%BC+OR+kahve+makinesi+OR+robot+s%C3%BCp%C3%BCrge+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
-      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOaXNycE00TVEtYXBjYlpjYTN3RHpXOGhZbndPdzZnUlEyTUE5RVNzMGlLTTVGeEdzOGFGOFNJWEJUSmtQV3lZWGljY25VckRDcDZKYlJiQzdIS1g5V2k0SUpJX1hNZUZsQ1BDeFZ1ZlFMdjFSb0xwVUxpeWluYjFIZw?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOT2RoQm1CVlFmOEcwbHBiczlvT0h5MklsY2JWWkpYX1JKSGtLN2IwMjVZc0ZXZlJKc1FNQkZHVGdMRHpVUFU2eVBDbUllQThwZk5fMFZxVXZFb3NzY2NkbHJQWHBWbk1LUW92ZVY1YW5aUmZUM01GYVlBTXlsLWdyd2d1VWFwZUFKRUlhUlhvbXBiQkNKOU43YmQwLUZBUDJzeF80NjBEMEJxaF93bHB3M1lhaw?oc=5",
       "signal_type": "news_discovery",
       "buying_intent_hint": false,
       "traffic": "",
@@ -2626,40 +2628,6 @@
       "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
     },
     {
-      "query": "A101'e Hermes Birkin Çanta Geliyor! 17 Aralık 2026 A101 Ekstra Aldın Aldın Kataloğu - Onedio",
-      "categories": [
-        "fashion",
-        "home"
-      ],
-      "published": "Thu, 17 Dec 2026 08:24:00 GMT",
-      "source_name": "Google News RSS",
-      "source": "https://news.google.com/rss/search?q=ev+ya%C5%9Fam+OR+mutfak+%C3%BCr%C3%BCn%C3%BC+OR+kahve+makinesi+OR+robot+s%C3%BCp%C3%BCrge+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
-      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPRzd4LTltd2lrRUM2Zm04d0tkVGQxQnFwaFh5Yk5KSFV6X0VQeHhzd3cwdlJ5enJvY0hIcWhtRURCNzkycmE0U1lxX0ZxeVRadFoyVFJDZnFFODNkYlUxSC1iWm1ab0owSjRIZGIzX3BKb0JhbXVobkwwSGdGV3JuMG9adGpNdlItckY5NC00bXJzdmtDNUJhMjljeDlsVVQ5cVRodXZJa2F6a0tDM3FxbVZuRXd3UQ?oc=5",
-      "signal_type": "news_discovery",
-      "buying_intent_hint": false,
-      "traffic": "",
-      "note": "Keşif sinyali; satış hacmi, stok veya fiyat doğrulaması değildir.",
-      "opportunity_score": 45,
-      "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
-    },
-    {
-      "query": "Teknosa kasım ayının teknoloji alışveriş tercihlerini açıkladı - SacitAslan.com",
-      "categories": [
-        "tech",
-        "home"
-      ],
-      "published": "Thu, 17 Dec 2026 14:30:00 GMT",
-      "source_name": "Google News RSS",
-      "source": "https://news.google.com/rss/search?q=ev+ya%C5%9Fam+OR+mutfak+%C3%BCr%C3%BCn%C3%BC+OR+kahve+makinesi+OR+robot+s%C3%BCp%C3%BCrge+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
-      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQeDRHLXRKOWtCaEVvMFE3b25POE45NVV4QkRVTWVmLWdFTDVrZVJ3NEt5V04xOTFlYWZRMkpZVDRGYWJWdk5PbVM4R05UREN4SUcxVHZibjFsZGQxWnlRdFNhcldSX2kzVEl6R0Q5OTY3LTRzZmJFQVFPTndGU3NCRUx4X3BkNjNHdnBvUDZuYXh3ZVpkMXUxVDBveG1QdEV4cDFUbklB0gGrAUFVX3lxTE1IeWJmcDFyT0J0Wmt5dTlIOWNnZ1k0dUx0WmJGck1rU0dzekpfc2lvQV8zRDh3UldQLWZqUlVneGM2VVJveVZZUzEzZFFwdHhEdWZJWTZPbWxGR1ZpVmFpYXQ1X1VFTE4xckx1aVFlQl95S09LLWREZWpWZDBRZGszZlY0T3ZIZUZ1Tm5YM0h5dG1BeUcxdm4tSkZMWU85dkJYWmZsMWRObFFqMA?oc=5",
-      "signal_type": "news_discovery",
-      "buying_intent_hint": false,
-      "traffic": "",
-      "note": "Keşif sinyali; satış hacmi, stok veya fiyat doğrulaması değildir.",
-      "opportunity_score": 45,
-      "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
-    },
-    {
       "query": "A101 17-24 Aralık 2026 aktüel ürünler kataloğu yayımlandı - Alanya Postası",
       "categories": [
         "home"
@@ -2681,7 +2649,7 @@
         "fashion",
         "home"
       ],
-      "published": "Thu, 17 Dec 2026 20:38:09 GMT",
+      "published": "Tue, 15 Dec 2026 08:00:00 GMT",
       "source_name": "Google News RSS",
       "source": "https://news.google.com/rss/search?q=ev+ya%C5%9Fam+OR+mutfak+%C3%BCr%C3%BCn%C3%BC+OR+kahve+makinesi+OR+robot+s%C3%BCp%C3%BCrge+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
       "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNdXpxWTh0Wnlqc0UyRjNoOWdxRnJPOWFabWh4dkwwSkdSVE9tQXBOT2VLVVRiemhIT1N3SHo5RjJicllhWS15YzBkOWN2UGxWbzBxNDVuS3hRcDJoMXJWWGVsckMwdi1aTVBObmZlRF9oWXRCSkVFTTU3aERJM2YwNkduOENmZGNGR3l5Z0hEdVpHRHpVWjVVaFBuT0tQNFpLY0VfSTV0cFRYaU1pYm9qZVNtNkdVVlAzVF9vQnpnbFRxUTA?oc=5",
@@ -2730,7 +2698,7 @@
       "categories": [
         "home"
       ],
-      "published": "Thu, 17 Dec 2026 19:58:09 GMT",
+      "published": "Thu, 17 Dec 2026 07:59:21 GMT",
       "source_name": "Google News RSS",
       "source": "https://news.google.com/rss/search?q=ev+ya%C5%9Fam+OR+mutfak+%C3%BCr%C3%BCn%C3%BC+OR+kahve+makinesi+OR+robot+s%C3%BCp%C3%BCrge+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
       "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQZTh0enFPOFF4cjUyM21OMGt4bWRMXzNOZ25xUWN2bVBmV0JSZFBsZ05NWEpkdVFrRmRQNlN1Ri03bC1Zc3hZMEhLWTlXTmxrM0hTWG1CVXJaLWl6UDd0QjhzaW5TNURuLXpwOWJ1ZzdNOUpvNXpBdVpRSE82SVY5RWFnaw?oc=5",
@@ -2841,22 +2809,6 @@
       "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
     },
     {
-      "query": "ŞOK 12-15 Aralık 2026 aktüel ürünleri açıklandı! Televizyon, oto bakım ürünleri ve ev aletleri... - Alanya Postası",
-      "categories": [
-        "home"
-      ],
-      "published": "Sat, 12 Dec 2026 20:45:04 GMT",
-      "source_name": "Google News RSS",
-      "source": "https://news.google.com/rss/search?q=ev+ya%C5%9Fam+OR+mutfak+%C3%BCr%C3%BCn%C3%BC+OR+kahve+makinesi+OR+robot+s%C3%BCp%C3%BCrge+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
-      "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPU3lJX19zU1J2UUFOZEZtTHJIUC1VMkpPbkU3cHFvaEd4SnhCNHVoMjJaQlBQV2liTmExQWZHWVFjOGptajdoaGNHZmhNeGdqY1pwWXNGVnk4STF0YmlLWl90RTYxX0t1SHR5bEE2cm1DMGJoWXJKdnVTOHpxVVRyRC1lRkxwWjF3bVdFOVRJTFhUcGNwR0M3NzB1SHlVekpyakVkM3lqbjVORXZFb1NOc2Y0Y1dfWWdXTnVYX1lsYzRPNEE?oc=5",
-      "signal_type": "news_discovery",
-      "buying_intent_hint": true,
-      "traffic": "",
-      "note": "Keşif sinyali; satış hacmi, stok veya fiyat doğrulaması değildir.",
-      "opportunity_score": 65,
-      "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
-    },
-    {
       "query": "BİM 18-20 Aralık 2026 aktüel kataloğu açıklandı - Alanya Postası",
       "categories": [
         "home"
@@ -2902,6 +2854,54 @@
       "traffic": "",
       "note": "Keşif sinyali; satış hacmi, stok veya fiyat doğrulaması değildir.",
       "opportunity_score": 65,
+      "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
+    },
+    {
+      "query": "Akıllı saat, yeniden yorumlandı: Karşınızda FRO Dualle - Marie Claire Türkiye",
+      "categories": [
+        "tech"
+      ],
+      "published": "Fri, 18 Dec 2026 01:42:55 GMT",
+      "source_name": "Google News RSS",
+      "source": "https://news.google.com/rss/search?q=teknoloji+%C3%BCr%C3%BCn%C3%BC+OR+kulakl%C4%B1k+OR+ak%C4%B1ll%C4%B1+saat+OR+telefon+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
+      "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNRWpZX1gxOXowb0dkUjJCRURhMm5kb2R1Zzk0cTVaczF5X2xSWkNiOVFyY0VJNVBOd3JWamtxVi04RW5EbkFudjB3NVhCYXZpUU41SHRMYWF4ZnMtODJUQ3RScm8wcUlpakpGRkc2cnY1S3lCbU5SWV9oRzR4TWc2UHZ4Z1RIR3oxeUcybw?oc=5",
+      "signal_type": "news_discovery",
+      "buying_intent_hint": true,
+      "traffic": "",
+      "note": "Keşif sinyali; satış hacmi, stok veya fiyat doğrulaması değildir.",
+      "opportunity_score": 65,
+      "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
+    },
+    {
+      "query": "En çok satan akıllı saat markası Huawei oldu - ShiftDelete.Net",
+      "categories": [
+        "tech"
+      ],
+      "published": "Thu, 17 Dec 2026 18:43:20 GMT",
+      "source_name": "Google News RSS",
+      "source": "https://news.google.com/rss/search?q=teknoloji+%C3%BCr%C3%BCn%C3%BC+OR+kulakl%C4%B1k+OR+ak%C4%B1ll%C4%B1+saat+OR+telefon+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
+      "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE9GTFAzcVNFay1xcExCLXBsZ3czeDRFTXpGbUp6LXk0dWxjWm9JU19UeXpEUzBDVVM1aWpmTE5UQThhMzhibVVtSmlTa3BUbE5SRkRpX3BBV3pmX3VTTXhmTjVudTk1RThMRWJfVFFZUXdUYnN2a01La1pPNmY?oc=5",
+      "signal_type": "news_discovery",
+      "buying_intent_hint": true,
+      "traffic": "",
+      "note": "Keşif sinyali; satış hacmi, stok veya fiyat doğrulaması değildir.",
+      "opportunity_score": 65,
+      "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
+    },
+    {
+      "query": "TEB’den yapay zekâ destekli akıllı yardımcı TEB-AY - Habertürk",
+      "categories": [
+        "tech"
+      ],
+      "published": "Wed, 16 Dec 2026 11:00:39 GMT",
+      "source_name": "Google News RSS",
+      "source": "https://news.google.com/rss/search?q=teknoloji+%C3%BCr%C3%BCn%C3%BC+OR+kulakl%C4%B1k+OR+ak%C4%B1ll%C4%B1+saat+OR+telefon+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
+      "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOazhYOUJpT0h5aFVjMWw0eVU4OGdwMFVtMGpTUWZvWlloVnhEdzdLSXR0VHZTcE9lcllNc3lfdWExM3pUcmpMQVJlMlZwR2FMQzg5bHFPZnlSTUk1QWx0VVNRRHRrRlJicjg5VWtCVlVJajVELWZNWTZoMERHRlhXd0pWdDM0MkpzTHNsQ2dHcmJOUHhHUFdZ?oc=5",
+      "signal_type": "news_discovery",
+      "buying_intent_hint": false,
+      "traffic": "",
+      "note": "Keşif sinyali; satış hacmi, stok veya fiyat doğrulaması değildir.",
+      "opportunity_score": 45,
       "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
     },
     {
@@ -2953,22 +2953,6 @@
       "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
     },
     {
-      "query": "Telefon ödüllü canlı bilgi yarışması başladı - ShiftDelete.Net",
-      "categories": [
-        "tech"
-      ],
-      "published": "Wed, 16 Dec 2026 14:35:00 GMT",
-      "source_name": "Google News RSS",
-      "source": "https://news.google.com/rss/search?q=teknoloji+%C3%BCr%C3%BCn%C3%BC+OR+kulakl%C4%B1k+OR+ak%C4%B1ll%C4%B1+saat+OR+telefon+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
-      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE91by1LMTNLWDNzWDAxRzByUGhibEVLenIxMXp6WWVuVEN5UkNxUkNhZnAzcjlDMnlObTBkbmV0aEQ5NnlmODRNN1h6UHVSRlJtN090Q2FzS0NaaHZNSjFiMUxTakRoQ3BYNkxFWg?oc=5",
-      "signal_type": "news_discovery",
-      "buying_intent_hint": false,
-      "traffic": "",
-      "note": "Keşif sinyali; satış hacmi, stok veya fiyat doğrulaması değildir.",
-      "opportunity_score": 45,
-      "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
-    },
-    {
       "query": "Çinli teknoloji devi HONOR Türkiye’de üretime başladı: İlk etapta 10 milyon dolarlık yatırım - CGTN Türk",
       "categories": [
         "tech"
@@ -2977,22 +2961,6 @@
       "source_name": "Google News RSS",
       "source": "https://news.google.com/rss/search?q=teknoloji+%C3%BCr%C3%BCn%C3%BC+OR+kulakl%C4%B1k+OR+ak%C4%B1ll%C4%B1+saat+OR+telefon+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
       "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPaWxCa2lpRnYzQWJIT3hpdm5KbHVrdDdjUE1SVjZHYnVxZkk0XzUtZ204RzhweDlCd3RDeFAzdE54M3NEcU8ybHpPaVoyVEFrN3l6RnJrcXlKcEdQVV94eXBmcnpjLWl2bkZGRXo1cUlYSWprRmhVMVg3ZVpWanBOWHk2WUFuY1lZWURLWG01OVdWYUlKb1hpaTZfU2Z5WWg1N2dzbGY0Z0hwcnhKSnJsNkZlT1VlQQ?oc=5",
-      "signal_type": "news_discovery",
-      "buying_intent_hint": false,
-      "traffic": "",
-      "note": "Keşif sinyali; satış hacmi, stok veya fiyat doğrulaması değildir.",
-      "opportunity_score": 45,
-      "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
-    },
-    {
-      "query": "TEB’den yapay zekâ destekli akıllı yardımcı TEB-AY - Habertürk",
-      "categories": [
-        "tech"
-      ],
-      "published": "Wed, 16 Dec 2026 11:00:39 GMT",
-      "source_name": "Google News RSS",
-      "source": "https://news.google.com/rss/search?q=teknoloji+%C3%BCr%C3%BCn%C3%BC+OR+kulakl%C4%B1k+OR+ak%C4%B1ll%C4%B1+saat+OR+telefon+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
-      "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOazhYOUJpT0h5aFVjMWw0eVU4OGdwMFVtMGpTUWZvWlloVnhEdzdLSXR0VHZTcE9lcllNc3lfdWExM3pUcmpMQVJlMlZwR2FMQzg5bHFPZnlSTUk1QWx0VVNRRHRrRlJicjg5VWtCVlVJajVELWZNWTZoMERHRlhXd0pWdDM0MkpzTHNsQ2dHcmJOUHhHUFdZ?oc=5",
       "signal_type": "news_discovery",
       "buying_intent_hint": false,
       "traffic": "",
@@ -3017,22 +2985,6 @@
       "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
     },
     {
-      "query": "Samsung’dan Ordulara Özel Akıllı Telefon: Galaxy S26 Defence Edition - NuvemMag",
-      "categories": [
-        "tech"
-      ],
-      "published": "Sun, 13 Dec 2026 04:04:32 GMT",
-      "source_name": "Google News RSS",
-      "source": "https://news.google.com/rss/search?q=teknoloji+%C3%BCr%C3%BCn%C3%BC+OR+kulakl%C4%B1k+OR+ak%C4%B1ll%C4%B1+saat+OR+telefon+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
-      "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPY1ZRZGFINmRKaHlmcVJjWFNiSnMxdmlyLW96MmV1NGxiQ2J6Q2RjTjNrZF9HMGJ3ZzZXcUtPV1VEZE5QV2JkZkNLUXctb3F3TzJJRnA2NWczUFFKM04xc0h1ZHgxR2JTQkNVaDlwSm1IWnppTUVMNEc5N2ppekhBUkpKdWhZcS1mQlBLNzVMZUU?oc=5",
-      "signal_type": "news_discovery",
-      "buying_intent_hint": false,
-      "traffic": "",
-      "note": "Keşif sinyali; satış hacmi, stok veya fiyat doğrulaması değildir.",
-      "opportunity_score": 45,
-      "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
-    },
-    {
       "query": "Akıllı telefonlarda ikinci el RAM dönemi başlıyor - DonanımHaber",
       "categories": [
         "tech"
@@ -3049,14 +3001,14 @@
       "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
     },
     {
-      "query": "Huawei Watch D3 tansiyonu gerçekten ölçüyor - ShiftDelete.Net",
+      "query": "Telefon ödüllü canlı bilgi yarışması başladı - ShiftDelete.Net",
       "categories": [
         "tech"
       ],
-      "published": "Sun, 13 Dec 2026 13:18:41 GMT",
+      "published": "Wed, 16 Dec 2026 14:35:00 GMT",
       "source_name": "Google News RSS",
       "source": "https://news.google.com/rss/search?q=teknoloji+%C3%BCr%C3%BCn%C3%BC+OR+kulakl%C4%B1k+OR+ak%C4%B1ll%C4%B1+saat+OR+telefon+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
-      "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE1NQWg5RmZydHgzS240RU5EcmRYakZlYklLVG1KSjIzTDN5bHdRaTRtRjZRanFUaWpzNGxOUU55aV9NamN4bE0yQ01QTmNPLXBfMnFZTGd2RTB0UzNsU0ctTjdOZTdZSWtMOTFTVEd5MHJIM2g5MVRV?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE91by1LMTNLWDNzWDAxRzByUGhibEVLenIxMXp6WWVuVEN5UkNxUkNhZnAzcjlDMnlObTBkbmV0aEQ5NnlmODRNN1h6UHVSRlJtN090Q2FzS0NaaHZNSjFiMUxTakRoQ3BYNkxFWg?oc=5",
       "signal_type": "news_discovery",
       "buying_intent_hint": false,
       "traffic": "",
@@ -3097,38 +3049,6 @@
       "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
     },
     {
-      "query": "Teknoloji tutkunu sevdiklerinize 3.000 TL altında fiyata 15 hediye önerisi - DonanımHaber",
-      "categories": [
-        "tech"
-      ],
-      "published": "Tue, 15 Dec 2026 17:01:00 GMT",
-      "source_name": "Google News RSS",
-      "source": "https://news.google.com/rss/search?q=teknoloji+%C3%BCr%C3%BCn%C3%BC+OR+kulakl%C4%B1k+OR+ak%C4%B1ll%C4%B1+saat+OR+telefon+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
-      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOZ2VNQVZHUWhYU2poN1JsN2tyUEJEbTdTbU9CMUZCb0YtM1p5WHJ3WEJMckdtTUJQbFQzOUpaQ21MWHlib3hUeGJNQWp5UURGUUhFcDlnLVBvRzU3WU8wMzJRbnZGTDVVdDBvNHVXcWdtTEJSa3haeWxxMGIya3g1clQxbHV4b3l0VkZWenk1RDhfd0FCWXBFSDAwM2JPQThCbXBJ?oc=5",
-      "signal_type": "news_discovery",
-      "buying_intent_hint": true,
-      "traffic": "",
-      "note": "Keşif sinyali; satış hacmi, stok veya fiyat doğrulaması değildir.",
-      "opportunity_score": 65,
-      "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
-    },
-    {
-      "query": "Apple Watch tasarımı değişebilir - ShiftDelete.Net",
-      "categories": [
-        "tech"
-      ],
-      "published": "Mon, 14 Dec 2026 15:49:00 GMT",
-      "source_name": "Google News RSS",
-      "source": "https://news.google.com/rss/search?q=teknoloji+%C3%BCr%C3%BCn%C3%BC+OR+kulakl%C4%B1k+OR+ak%C4%B1ll%C4%B1+saat+OR+telefon+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
-      "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE81aUxva2JlZTR4TElWZzVsSF9fQzhTRnRXa1ZpRC1EUkJtSHdTVEVKQVlIbU9RWU12TTZ2U1lGZnJZN2NVYTFSZDJQcDY0MWl2Zmd4azI1Sm1YQU0xbFItWUZ0b3NyS0x6X1J3T24yZXQtMkduRlQ2V3RUYw?oc=5",
-      "signal_type": "news_discovery",
-      "buying_intent_hint": false,
-      "traffic": "",
-      "note": "Keşif sinyali; satış hacmi, stok veya fiyat doğrulaması değildir.",
-      "opportunity_score": 45,
-      "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
-    },
-    {
       "query": "Özel kayışıyla tansiyon ölçen Honor Life Watch H3 tanıtıldı - DonanımHaber",
       "categories": [
         "tech"
@@ -3137,6 +3057,22 @@
       "source_name": "Google News RSS",
       "source": "https://news.google.com/rss/search?q=teknoloji+%C3%BCr%C3%BCn%C3%BC+OR+kulakl%C4%B1k+OR+ak%C4%B1ll%C4%B1+saat+OR+telefon+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
       "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOb09sdkNKX2dsaFh2TTB2N3JxM0dvaVFfNzlEWllnY0RxdHUzMF9kN1dPV1F1STBqNUZMTFRLNkdKT0NqWHlKQ0lyT0Z1T3M2dEFTMzNFUnRhUlRTczVEU3dRaE0xSG1SUVpWX1FVNGx6ZjBENU9VNlVsa3paNlV6TTU0WHBlTHVHdm5FWkZKXzh4b1pPLUtNUw?oc=5",
+      "signal_type": "news_discovery",
+      "buying_intent_hint": false,
+      "traffic": "",
+      "note": "Keşif sinyali; satış hacmi, stok veya fiyat doğrulaması değildir.",
+      "opportunity_score": 45,
+      "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
+    },
+    {
+      "query": "Huawei Watch D3 tansiyonu gerçekten ölçüyor - ShiftDelete.Net",
+      "categories": [
+        "tech"
+      ],
+      "published": "Sun, 13 Dec 2026 13:18:41 GMT",
+      "source_name": "Google News RSS",
+      "source": "https://news.google.com/rss/search?q=teknoloji+%C3%BCr%C3%BCn%C3%BC+OR+kulakl%C4%B1k+OR+ak%C4%B1ll%C4%B1+saat+OR+telefon+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
+      "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE1NQWg5RmZydHgzS240RU5EcmRYakZlYklLVG1KSjIzTDN5bHdRaTRtRjZRanFUaWpzNGxOUU55aV9NamN4bE0yQ01QTmNPLXBfMnFZTGd2RTB0UzNsU0ctTjdOZTdZSWtMOTFTVEd5MHJIM2g5MVRV?oc=5",
       "signal_type": "news_discovery",
       "buying_intent_hint": false,
       "traffic": "",
@@ -3158,6 +3094,22 @@
       "traffic": "",
       "note": "Keşif sinyali; satış hacmi, stok veya fiyat doğrulaması değildir.",
       "opportunity_score": 45,
+      "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
+    },
+    {
+      "query": "Teknoloji tutkunu sevdiklerinize 3.000 TL altında fiyata 15 hediye önerisi - DonanımHaber",
+      "categories": [
+        "tech"
+      ],
+      "published": "Tue, 15 Dec 2026 17:01:00 GMT",
+      "source_name": "Google News RSS",
+      "source": "https://news.google.com/rss/search?q=teknoloji+%C3%BCr%C3%BCn%C3%BC+OR+kulakl%C4%B1k+OR+ak%C4%B1ll%C4%B1+saat+OR+telefon+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
+      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOZ2VNQVZHUWhYU2poN1JsN2tyUEJEbTdTbU9CMUZCb0YtM1p5WHJ3WEJMckdtTUJQbFQzOUpaQ21MWHlib3hUeGJNQWp5UURGUUhFcDlnLVBvRzU3WU8wMzJRbnZGTDVVdDBvNHVXcWdtTEJSa3haeWxxMGIya3g1clQxbHV4b3l0VkZWenk1RDhfd0FCWXBFSDAwM2JPQThCbXBJ?oc=5",
+      "signal_type": "news_discovery",
+      "buying_intent_hint": true,
+      "traffic": "",
+      "note": "Keşif sinyali; satış hacmi, stok veya fiyat doğrulaması değildir.",
+      "opportunity_score": 65,
       "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
     },
     {
@@ -3193,11 +3145,27 @@
       "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
     },
     {
+      "query": "Samsung’dan Ordulara Özel Akıllı Telefon: Galaxy S26 Defence Edition - NuvemMag",
+      "categories": [
+        "tech"
+      ],
+      "published": "Sun, 13 Dec 2026 04:04:32 GMT",
+      "source_name": "Google News RSS",
+      "source": "https://news.google.com/rss/search?q=teknoloji+%C3%BCr%C3%BCn%C3%BC+OR+kulakl%C4%B1k+OR+ak%C4%B1ll%C4%B1+saat+OR+telefon+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
+      "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPY1ZRZGFINmRKaHlmcVJjWFNiSnMxdmlyLW96MmV1NGxiQ2J6Q2RjTjNrZF9HMGJ3ZzZXcUtPV1VEZE5QV2JkZkNLUXctb3F3TzJJRnA2NWczUFFKM04xc0h1ZHgxR2JTQkNVaDlwSm1IWnppTUVMNEc5N2ppekhBUkpKdWhZcS1mQlBLNzVMZUU?oc=5",
+      "signal_type": "news_discovery",
+      "buying_intent_hint": false,
+      "traffic": "",
+      "note": "Keşif sinyali; satış hacmi, stok veya fiyat doğrulaması değildir.",
+      "opportunity_score": 45,
+      "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
+    },
+    {
       "query": "A101 17 Aralık aktüel ürünleri: televizyon, ısıtıcı, Volta fiyatları - ShiftDelete.Net",
       "categories": [
         "tech"
       ],
-      "published": "Thu, 17 Dec 2026 19:37:26 GMT",
+      "published": "Fri, 18 Dec 2026 01:37:27 GMT",
       "source_name": "Google News RSS",
       "source": "https://news.google.com/rss/search?q=teknoloji+%C3%BCr%C3%BCn%C3%BC+OR+kulakl%C4%B1k+OR+ak%C4%B1ll%C4%B1+saat+OR+telefon+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
       "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE4yTkVkQ0ZNZm14YjlOVldWVVhJeVdzMU5EYTlqMFRQODV5Vi1HZmR6RVBkTnpHYy1sS1E2MHNwdDVmT0EzSzhrRUpKQzJLeGs2R0l5a1p5LVQ0WmJIdkVZN2ZJblo?oc=5",
@@ -3466,22 +3434,6 @@
       "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
     },
     {
-      "query": "Akıllı saat pazarında zirve değişmedi! Huawei yine lider - Teknolojioku",
-      "categories": [
-        "tech"
-      ],
-      "published": "Thu, 17 Dec 2026 18:53:00 GMT",
-      "source_name": "Google News RSS",
-      "source": "https://news.google.com/rss/search?q=teknoloji+%C3%BCr%C3%BCn%C3%BC+OR+kulakl%C4%B1k+OR+ak%C4%B1ll%C4%B1+saat+OR+telefon+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
-      "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOV2ZjMHlyUnI1TzRkTlJTcWVqRjUwWTQ1VWxXbThIZXJOMWlKVGdFSTlWRldGRVhISVpydlNKXzVrZENVNnJQemdiNTFPb094NUFZbzZ4TmxBVXdoSUhPdF9Fdk5kUjNkaHhQUkhrZXJ0c01yd043aUZQSlJCS0pEN3dTVEswVXdHZ3lHOTBHSTlfT0tYYXJOSS0xRlI5YW5JNVV4U0loYWRMTkRFcWx2aWNadFFtZ3A4Xy00eklR?oc=5",
-      "signal_type": "news_discovery",
-      "buying_intent_hint": false,
-      "traffic": "",
-      "note": "Keşif sinyali; satış hacmi, stok veya fiyat doğrulaması değildir.",
-      "opportunity_score": 45,
-      "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
-    },
-    {
       "query": "Akıllı telefonlarda bellek krizi kapıda! Fiyatlar 2028'e kadar yükselebilir - AKŞAM",
       "categories": [
         "tech"
@@ -3538,6 +3490,22 @@
       "source_name": "Google News RSS",
       "source": "https://news.google.com/rss/search?q=teknoloji+%C3%BCr%C3%BCn%C3%BC+OR+kulakl%C4%B1k+OR+ak%C4%B1ll%C4%B1+saat+OR+telefon+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
       "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE1CajhnaWxhdXFiUDlmU0VZbGpEa3l5bFV5eUJ1dTJTck9lT1NTREtlTW5ZaEVxZExsYVBTRHB0bTl0Tk5RWllldHUzUFpySVlQSmxvZGg4OEhOVTJpTl84MnhkaEw5VXRCOHNLVTN3bWhNd3pYbmF3c3lQMGLSAYIBQVVfeXFMUFo3UEREdkFEMGtYZ1VfVzFVeWNURXI1ZDBYcS1hbDZNZjlXWjg5cE50ejlxOEJhLXN1NlVVSkhsUEdfNUJRVlpEOXFMa3hKQ09lbFU0QU9GWFY3dVBnSkJPcjlTMHJjamVBLXQxOTRGZm5wTDdKeFNKWGJOalNlaW9YQQ?oc=5",
+      "signal_type": "news_discovery",
+      "buying_intent_hint": false,
+      "traffic": "",
+      "note": "Keşif sinyali; satış hacmi, stok veya fiyat doğrulaması değildir.",
+      "opportunity_score": 45,
+      "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
+    },
+    {
+      "query": "Teknosa kasım ayının teknoloji alışveriş tercihlerini açıkladı - SacitAslan.com",
+      "categories": [
+        "tech"
+      ],
+      "published": "Thu, 17 Dec 2026 14:30:00 GMT",
+      "source_name": "Google News RSS",
+      "source": "https://news.google.com/rss/search?q=teknoloji+%C3%BCr%C3%BCn%C3%BC+OR+kulakl%C4%B1k+OR+ak%C4%B1ll%C4%B1+saat+OR+telefon+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
+      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQeDRHLXRKOWtCaEVvMFE3b25POE45NVV4QkRVTWVmLWdFTDVrZVJ3NEt5V04xOTFlYWZRMkpZVDRGYWJWdk5PbVM4R05UREN4SUcxVHZibjFsZGQxWnlRdFNhcldSX2kzVEl6R0Q5OTY3LTRzZmJFQVFPTndGU3NCRUx4X3BkNjNHdnBvUDZuYXh3ZVpkMXUxVDBveG1QdEV4cDFUbklB0gGrAUFVX3lxTE1IeWJmcDFyT0J0Wmt5dTlIOWNnZ1k0dUx0WmJGck1rU0dzekpfc2lvQV8zRDh3UldQLWZqUlVneGM2VVJveVZZUzEzZFFwdHhEdWZJWTZPbWxGR1ZpVmFpYXQ1X1VFTE4xckx1aVFlQl95S09LLWREZWpWZDBRZGszZlY0T3ZIZUZ1Tm5YM0h5dG1BeUcxdm4tSkZMWU85dkJYWmZsMWRObFFqMA?oc=5",
       "signal_type": "news_discovery",
       "buying_intent_hint": false,
       "traffic": "",
@@ -3731,6 +3699,22 @@
       "source_name": "Google News RSS",
       "source": "https://news.google.com/rss/search?q=teknoloji+%C3%BCr%C3%BCn%C3%BC+OR+kulakl%C4%B1k+OR+ak%C4%B1ll%C4%B1+saat+OR+telefon+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
       "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNOVlqUmZqc3dzWGtCQ0hMWTdONVJoUXQ2b3Q1QW1fSVNCVEZJa1N0TU5vOWYzUGdoUFpBUUotU0VqTGw2dVRYM09zMDlaVXZQVmhFRmc4VWJTQzQ1YjdDUE9XYjRsa0pPR3JwRVJlMWV4SjZnOVRnMWgxVUVReWpzbFNSVUFNc0c5QUVTWWE0LTNrVGw1LVZ4ejNqeEp5NlpHQTdIRXA0Mm9vZnFTMDdPMnl4MHVFWUY5TkdtRVRmc1phUG9MZWU0?oc=5",
+      "signal_type": "news_discovery",
+      "buying_intent_hint": false,
+      "traffic": "",
+      "note": "Keşif sinyali; satış hacmi, stok veya fiyat doğrulaması değildir.",
+      "opportunity_score": 45,
+      "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
+    },
+    {
+      "query": "Şarj derdini tarihe gömecek dev: Honor Power 3, 14.000 mAh kapasiteli bataryasıyla sahneye çıktı - Havadis",
+      "categories": [
+        "tech"
+      ],
+      "published": "Thu, 17 Dec 2026 21:45:12 GMT",
+      "source_name": "Google News RSS",
+      "source": "https://news.google.com/rss/search?q=teknoloji+%C3%BCr%C3%BCn%C3%BC+OR+kulakl%C4%B1k+OR+ak%C4%B1ll%C4%B1+saat+OR+telefon+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
+      "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxOT3R2d0hxNjluUV8xOGNYR2llOWlBNThCSzFSdWdzV2F4ME15V0FJQmFPbjdSbTRZMmF5SFFiN1hoNjhJX1VHclk2OFpkNDFaaWNWV0swSko3RDhCQlNfUno3cWdfWnN1VzlXLUFnQkItY3pWSTNGYnB5ZFZBNGZoWjZ2ZW96cU5kX2M0UmFVUDl3SGFvV1Y4UnpHOFFmNUg0X1JncWZCQXBEemRSN2VQWjlCSW5VazdNSjl1cjRGLVBobDVZWmEtVm5ORU9jNXpZ?oc=5",
       "signal_type": "news_discovery",
       "buying_intent_hint": false,
       "traffic": "",
@@ -3948,6 +3932,22 @@
       "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
     },
     {
+      "query": "Konya'da otizmli Umut'un öldüğü özel bakım merkeziyle ilgili iddialar dehşet verici... Toplama kampı gibi! - Nefes Gazetesi",
+      "categories": [
+        "personal_care"
+      ],
+      "published": "Mon, 14 Dec 2026 01:06:00 GMT",
+      "source_name": "Google News RSS",
+      "source": "https://news.google.com/rss/search?q=ki%C5%9Fisel+bak%C4%B1m+OR+sa%C3%A7+bak%C4%B1m+OR+a%C4%9F%C4%B1z+bak%C4%B1m+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
+      "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPcHhsU3FDOVpYWmdvLUdsdmRET2xZREVJaWZYOHFZTjQ1SzBRNGdNblZFbXNfVm9LOWFVZFpvZFphRUM2dXhrTWdjbXZaLW5IQklwaVpMUnRqT2xBMVczYlI3d2NpR1BpbV80MVBuNzJzRWpzWVlXNzZVUWdkVjM0TUZMeDVERUs0Q2Z6eUtybVlyUkZXdzZrXzhQd29EM2F5X2ZkaHdBTV9aZTNzcDl5T0pOY3VWX1lSWnEzbVhNX2ZRWWVSWWtDR01BSTE?oc=5",
+      "signal_type": "news_discovery",
+      "buying_intent_hint": false,
+      "traffic": "",
+      "note": "Keşif sinyali; satış hacmi, stok veya fiyat doğrulaması değildir.",
+      "opportunity_score": 45,
+      "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
+    },
+    {
       "query": "Yürüyerek girdiği bakım merkezinden cenazesi çıktı: Eski başhemşire yıllar sonra her şeyi itiraf etti - Sözcü Gazetesi",
       "categories": [
         "personal_care"
@@ -3980,22 +3980,6 @@
       "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
     },
     {
-      "query": "Konya'da otizmli Umut'un öldüğü özel bakım merkeziyle ilgili iddialar dehşet verici... Toplama kampı gibi! - Nefes Gazetesi",
-      "categories": [
-        "personal_care"
-      ],
-      "published": "Mon, 14 Dec 2026 01:06:00 GMT",
-      "source_name": "Google News RSS",
-      "source": "https://news.google.com/rss/search?q=ki%C5%9Fisel+bak%C4%B1m+OR+sa%C3%A7+bak%C4%B1m+OR+a%C4%9F%C4%B1z+bak%C4%B1m+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
-      "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPcHhsU3FDOVpYWmdvLUdsdmRET2xZREVJaWZYOHFZTjQ1SzBRNGdNblZFbXNfVm9LOWFVZFpvZFphRUM2dXhrTWdjbXZaLW5IQklwaVpMUnRqT2xBMVczYlI3d2NpR1BpbV80MVBuNzJzRWpzWVlXNzZVUWdkVjM0TUZMeDVERUs0Q2Z6eUtybVlyUkZXdzZrXzhQd29EM2F5X2ZkaHdBTV9aZTNzcDl5T0pOY3VWX1lSWnEzbVhNX2ZRWWVSWWtDR01BSTE?oc=5",
-      "signal_type": "news_discovery",
-      "buying_intent_hint": false,
-      "traffic": "",
-      "note": "Keşif sinyali; satış hacmi, stok veya fiyat doğrulaması değildir.",
-      "opportunity_score": 45,
-      "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
-    },
-    {
       "query": "TEKİN’DEN ENGELLİ BAKIM MERKEZLERİ İÇİN DENETİM ÇAĞRISI Saadet Partisi Genel Başkan Yardımcısı ve Sosyal İşler Başkanı Av. Sinan Tekin, engelli bakım merkezlerinde yaşanan ihmal ve kötü muamele iddialarına dikkat çekerek denetim mekanizm - Instagram",
       "categories": [
         "personal_care"
@@ -4020,22 +4004,6 @@
       "source_name": "Google News RSS",
       "source": "https://news.google.com/rss/search?q=ki%C5%9Fisel+bak%C4%B1m+OR+sa%C3%A7+bak%C4%B1m+OR+a%C4%9F%C4%B1z+bak%C4%B1m+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
       "url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxQM1lTWGh0Z0p2SVlwT0xERm5NMVBqeVZXaHk3cFBfOWtIMGZyNWJiS3dWLVNodzZCcTNYbnJyV1RBOEtNS0xwcjJvTmtfSU94MUE0X0RiS1A3bk9FcUJsUkVJMVlXRWJCZ0dEYloyMUM4djNWLVZHNFRoTEo4T1pjZlZBVFZwMGROTUVTVUtORzRYSDczYmwzdGxxOWNUcEpsbnY3ZThnSHE2VmlJOENMQ0dfUWNSdkZOZnQzMGRYN21pQWgyZlRFTEpNZUFDeGJKTGtOX3Yyc1hqTnQ1WFdOTGNqYy04QQ?oc=5",
-      "signal_type": "news_discovery",
-      "buying_intent_hint": false,
-      "traffic": "",
-      "note": "Keşif sinyali; satış hacmi, stok veya fiyat doğrulaması değildir.",
-      "opportunity_score": 45,
-      "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
-    },
-    {
-      "query": "Samsun Valiliği’nden özel bakım merkezine ilişkin iddialarla ilgili açıklama - Karabük Postası",
-      "categories": [
-        "personal_care"
-      ],
-      "published": "Mon, 14 Dec 2026 19:08:18 GMT",
-      "source_name": "Google News RSS",
-      "source": "https://news.google.com/rss/search?q=ki%C5%9Fisel+bak%C4%B1m+OR+sa%C3%A7+bak%C4%B1m+OR+a%C4%9F%C4%B1z+bak%C4%B1m+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
-      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPNEJzSlRmbGVYM01QQXNyNmprQ0EtUVRTeVYzVjZ2QklVUEk1WlJXVnlqMWtMSi0zU2NUSmh0Ui1UamxNWHFnVkczaUhkWlA4QllMeXR0YXVJbkVWdUxxYmZFcmdFRUI5cHNEelhBeU1fa3pXT29UQlQzWWN5ZFZOaHg0UkU1NkZHTm94ZWVYcW9qeEt0TU1PY2t6SUc2OWJmOERLcWxn?oc=5",
       "signal_type": "news_discovery",
       "buying_intent_hint": false,
       "traffic": "",
@@ -4084,6 +4052,22 @@
       "source_name": "Google News RSS",
       "source": "https://news.google.com/rss/search?q=ki%C5%9Fisel+bak%C4%B1m+OR+sa%C3%A7+bak%C4%B1m+OR+a%C4%9F%C4%B1z+bak%C4%B1m+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
       "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQQzY3UWdnczVWYjhJRF9Md09qYU9fdHNTSW1Nc3VzSWxoMFpVUUhGbVBEU25uWkZxbEp3WGVsTTBRVHRhbDNzUXRWZ1pod1pSVk5YZFNvU2xHc2xLcnUtWG5OME5DUkNpcGZIclBHWkJyWWs3TS1LSzVHa2lHNFhZRVlLcjVFc2VWel9HZWhReE1nbHR6dHRabdIBlAFBVV95cUxPWE4wcmVud3ZUanZJZTM3MlZUOHF5Z1NabDlEaDk2NWZUaC1IblVZZzJ2VlJzcF9uRk1pOXkxQnczMktVOFh4bVdYV0FtazdYdl85WWoxSmlpM1B4RVpBZ0p1ZHc1dEhHMG1jU0kxVmV3U256Ny1qbTZqT3BYY2IxWlRid1ducHplRXBJRWZTa192c0d6?oc=5",
+      "signal_type": "news_discovery",
+      "buying_intent_hint": false,
+      "traffic": "",
+      "note": "Keşif sinyali; satış hacmi, stok veya fiyat doğrulaması değildir.",
+      "opportunity_score": 45,
+      "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
+    },
+    {
+      "query": "Aksaray'da özel bakım merkezlerine yerinde denetim - Anadolu Ekspres Gazetesi",
+      "categories": [
+        "personal_care"
+      ],
+      "published": "Thu, 17 Dec 2026 04:30:00 GMT",
+      "source_name": "Google News RSS",
+      "source": "https://news.google.com/rss/search?q=ki%C5%9Fisel+bak%C4%B1m+OR+sa%C3%A7+bak%C4%B1m+OR+a%C4%9F%C4%B1z+bak%C4%B1m+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
+      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOa2pVZnA2TUVLckRGcnozcDl4VmM5WGRpbnp4N25tV1M1MTJ6TGFmOUVfczF0czNYWVUtVlpFSDUzMlNoanZseHVwOGcwSHRrMUtFS3BiNUwtMFQ5VkItUXNMZTVDc196eFdETk1ySVdQMERZODdtQjItUW1UQS1JanliS1g?oc=5",
       "signal_type": "news_discovery",
       "buying_intent_hint": false,
       "traffic": "",
@@ -4156,14 +4140,14 @@
       "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
     },
     {
-      "query": "Samsun Valiliği’nden özel bakım merkezine ilişkin iddialarla ilgili açıklama - Bölgenin Sesi Gazetesi",
+      "query": "Saadet Partisi’nden engelli bakım merkezleri raporu - TV5 Haber",
       "categories": [
         "personal_care"
       ],
-      "published": "Mon, 14 Dec 2026 13:57:46 GMT",
+      "published": "Mon, 14 Dec 2026 11:05:00 GMT",
       "source_name": "Google News RSS",
       "source": "https://news.google.com/rss/search?q=ki%C5%9Fisel+bak%C4%B1m+OR+sa%C3%A7+bak%C4%B1m+OR+a%C4%9F%C4%B1z+bak%C4%B1m+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
-      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQeENDLVN5WnFhYTdpMkd2NHR1anFxYmUxWjBmOFlCRHFPaXBWSGdPNjVwZjFORXREbjc0RnZXWW5LNm9fT2RSTlFMOUJYektDM0NZMFdTeU9ELWZwbnVPUFNqNUxxb0c5NHlPSFp3QUVidmhiRVEzS201R1FLb1RUV2l3Ql9HUFMzOHpGVVVDa3RPUkMxeGxWYmxxb1RBUVN1Q2JDV2FQbHpfVVRfQWc?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE5RQlphR0lwMnB2V3VCZC1lZU1iMEVncE9mUjJ3eFFDRlVLV09qS3pkd0Y1WGRDN1dDWmFjQmhqQ2J1REg4c205SEdvZHg1QkRmd29TQTZQdUZDNUFVLTM0WWhhbDQxVHFEZXM5LUMyLW5HeFJnWVowRzVPRlZhQQ?oc=5",
       "signal_type": "news_discovery",
       "buying_intent_hint": false,
       "traffic": "",
@@ -4172,14 +4156,30 @@
       "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
     },
     {
-      "query": "Aksaray'da özel bakım merkezlerine yerinde denetim - Anadolu Ekspres Gazetesi",
+      "query": "Gergerlioğlu’ndan bakım merkezlerine tepki: Şanlıurfa’daki acı olay da hatırlatıldı - https://www.omerfarukgergerlioglu.com/",
       "categories": [
         "personal_care"
       ],
-      "published": "Thu, 17 Dec 2026 04:30:00 GMT",
+      "published": "Mon, 14 Dec 2026 13:30:25 GMT",
       "source_name": "Google News RSS",
       "source": "https://news.google.com/rss/search?q=ki%C5%9Fisel+bak%C4%B1m+OR+sa%C3%A7+bak%C4%B1m+OR+a%C4%9F%C4%B1z+bak%C4%B1m+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
-      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOa2pVZnA2TUVLckRGcnozcDl4VmM5WGRpbnp4N25tV1M1MTJ6TGFmOUVfczF0czNYWVUtVlpFSDUzMlNoanZseHVwOGcwSHRrMUtFS3BiNUwtMFQ5VkItUXNMZTVDc196eFdETk1ySVdQMERZODdtQjItUW1UQS1JanliS1g?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQQjNnMmxJQnZBS19JSW5STjlHdktRcmUxQjY2U0hfcDJhMndRdWRIaGdDSzB1RmdXTHgxM25uT3NyTnFuYVBJWjdmYmxpTGIwV1VKbE5OS2czUWZsWHhDYWdqZ2Z1eW1tS2I1NkZaM01ETGRLNmwwbldtTndVUU5rVUhmZ3ZOYnp3NHZNbmxVc3RfU3RyMUNhQnRCY1RXTTBjbEEwZ3RnMU10U1Zock9CN2x4T3pjMkJyMWJjbjIyMVdQNEh4RjgzbFVxNA?oc=5",
+      "signal_type": "news_discovery",
+      "buying_intent_hint": false,
+      "traffic": "",
+      "note": "Keşif sinyali; satış hacmi, stok veya fiyat doğrulaması değildir.",
+      "opportunity_score": 45,
+      "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
+    },
+    {
+      "query": "Samsun Valiliği’nden özel bakım merkezine ilişkin iddialarla ilgili açıklama - Bölgenin Sesi Gazetesi",
+      "categories": [
+        "personal_care"
+      ],
+      "published": "Mon, 14 Dec 2026 13:57:46 GMT",
+      "source_name": "Google News RSS",
+      "source": "https://news.google.com/rss/search?q=ki%C5%9Fisel+bak%C4%B1m+OR+sa%C3%A7+bak%C4%B1m+OR+a%C4%9F%C4%B1z+bak%C4%B1m+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
+      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQeENDLVN5WnFhYTdpMkd2NHR1anFxYmUxWjBmOFlCRHFPaXBWSGdPNjVwZjFORXREbjc0RnZXWW5LNm9fT2RSTlFMOUJYektDM0NZMFdTeU9ELWZwbnVPUFNqNUxxb0c5NHlPSFp3QUVidmhiRVEzS201R1FLb1RUV2l3Ql9HUFMzOHpGVVVDa3RPUkMxeGxWYmxxb1RBUVN1Q2JDV2FQbHpfVVRfQWc?oc=5",
       "signal_type": "news_discovery",
       "buying_intent_hint": false,
       "traffic": "",
@@ -4205,62 +4205,14 @@
       "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
     },
     {
-      "query": "Gergerlioğlu’ndan bakım merkezlerine tepki: Şanlıurfa’daki acı olay da hatırlatıldı - https://www.omerfarukgergerlioglu.com/",
+      "query": "Yaşlı bakım merkezindeki saç bakımını Aydın Köşk'teki meslek lisesi öğrencileri yaptı - Son Dakika",
       "categories": [
         "personal_care"
       ],
-      "published": "Mon, 14 Dec 2026 13:30:25 GMT",
+      "published": "Thu, 17 Dec 2026 07:34:49 GMT",
       "source_name": "Google News RSS",
       "source": "https://news.google.com/rss/search?q=ki%C5%9Fisel+bak%C4%B1m+OR+sa%C3%A7+bak%C4%B1m+OR+a%C4%9F%C4%B1z+bak%C4%B1m+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
-      "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQQjNnMmxJQnZBS19JSW5STjlHdktRcmUxQjY2U0hfcDJhMndRdWRIaGdDSzB1RmdXTHgxM25uT3NyTnFuYVBJWjdmYmxpTGIwV1VKbE5OS2czUWZsWHhDYWdqZ2Z1eW1tS2I1NkZaM01ETGRLNmwwbldtTndVUU5rVUhmZ3ZOYnp3NHZNbmxVc3RfU3RyMUNhQnRCY1RXTTBjbEEwZ3RnMU10U1Zock9CN2x4T3pjMkJyMWJjbjIyMVdQNEh4RjgzbFVxNA?oc=5",
-      "signal_type": "news_discovery",
-      "buying_intent_hint": false,
-      "traffic": "",
-      "note": "Keşif sinyali; satış hacmi, stok veya fiyat doğrulaması değildir.",
-      "opportunity_score": 45,
-      "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
-    },
-    {
-      "query": "Giresun’a Engelli Bireyler İçin Gündüzlü Bakım Merkezi Kuruluyor - Yeşilgiresun Gazetesi",
-      "categories": [
-        "personal_care"
-      ],
-      "published": "Mon, 14 Dec 2026 12:30:00 GMT",
-      "source_name": "Google News RSS",
-      "source": "https://news.google.com/rss/search?q=ki%C5%9Fisel+bak%C4%B1m+OR+sa%C3%A7+bak%C4%B1m+OR+a%C4%9F%C4%B1z+bak%C4%B1m+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
-      "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNdEIydk91Wmd2cTRMdkZSMU5ZbnVhUGMwQ1RjcGlWWGdzcERBa2FIcU5Md2ZNS3ZOR0tXdFRwbnNMTlJnbVBsZWRCNlpkTVliYmY2ZHRPUzlHekJNUjNmeTVtVkl4SHRiU3VZYkxhVHZSSzF6T25ZSUNxVWxieUIyQzlLN2J2UkZwWi0yNEsyaHRhN09kXzFveDIyU3VucmxUVVVwd3lZR29zbkJldlV30gG0AUFVX3lxTE1neXFQRlNIS2FBNTlSZUZmSE9DT0hpSEt4WHE0ZXMxZTQ1NHJEYkRaT2o2ZUVTRWRrelhWd2ZTbXBtalFhdTg2enBoeUlqcGowS1Q4eFRadUplZEtlNDdIRm83ZDNOU0RPYURzVl8tLTkzTGJwSlNmbWR6dHVNc3dzZU5BX1NEWTRzajN1Q3BjamxMSm0zY0NjNGZKM2t2dzBIV1c3SzVrRDhkTlkySmZPakdWRQ?oc=5",
-      "signal_type": "news_discovery",
-      "buying_intent_hint": false,
-      "traffic": "",
-      "note": "Keşif sinyali; satış hacmi, stok veya fiyat doğrulaması değildir.",
-      "opportunity_score": 45,
-      "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
-    },
-    {
-      "query": "Saadet Partisi’nden engelli bakım merkezleri raporu - TV5 Haber",
-      "categories": [
-        "personal_care"
-      ],
-      "published": "Mon, 14 Dec 2026 11:05:00 GMT",
-      "source_name": "Google News RSS",
-      "source": "https://news.google.com/rss/search?q=ki%C5%9Fisel+bak%C4%B1m+OR+sa%C3%A7+bak%C4%B1m+OR+a%C4%9F%C4%B1z+bak%C4%B1m+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
-      "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE5RQlphR0lwMnB2V3VCZC1lZU1iMEVncE9mUjJ3eFFDRlVLV09qS3pkd0Y1WGRDN1dDWmFjQmhqQ2J1REg4c205SEdvZHg1QkRmd29TQTZQdUZDNUFVLTM0WWhhbDQxVHFEZXM5LUMyLW5HeFJnWVowRzVPRlZhQQ?oc=5",
-      "signal_type": "news_discovery",
-      "buying_intent_hint": false,
-      "traffic": "",
-      "note": "Keşif sinyali; satış hacmi, stok veya fiyat doğrulaması değildir.",
-      "opportunity_score": 45,
-      "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
-    },
-    {
-      "query": "Yeni Yılda Işılda: Yılbaşı İçin Aradığın Tüm Hediyeler Gratis’te! - Mall Report",
-      "categories": [
-        "personal_care"
-      ],
-      "published": "Wed, 16 Dec 2026 07:13:36 GMT",
-      "source_name": "Google News RSS",
-      "source": "https://news.google.com/rss/search?q=ki%C5%9Fisel+bak%C4%B1m+OR+sa%C3%A7+bak%C4%B1m+OR+a%C4%9F%C4%B1z+bak%C4%B1m+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
-      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPWVhlSnlfZmlEXzNnaWFXNHZnV3dSMjFYS0RlNjM0d0JWYTJheGE3bXFuZVVHMHlXTlgtcVVlMFF1MDczcnRqRVdZRldELXE0X21UNThHNnZ3Mlh1YnQwdTJQWGpqaW9oc2pMY3MxNmFvclNjTkdBRlBSVWhEb1B6X05VUTVvYmpUWVhGRXh3RVd4clU?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOQ1FBa1hDQ3lwVmI2Z2I0QWpOd0FOT1hqMVQzbXJkVVlDY2JjVFlMc1RWWWVxSG1Oc19MVTYzZ2V0blFsaU42NzE0M2xZeUFGaVBqX0czaVdYTHMzdW1MdmNnd2FfeXJzM3RnSnF4YkE2UVhldTNpTE9Qc2ZNeW9tekQxdTc2amIwLVRxV2VsR01EM2k0VUJVei1yZVfSAZoBQVVfeXFMTjJseHg1cTBqN2ZLTXBIT2dtVmFtT1NGVlRYOGhLUWk5R1FPbHZfVFhxRnctR1pXOWoxRVB3MVJSOGNnNFhIU2xiMmxxNHdVUTBwb2pYcnhrbzNxVldUZzRqQzNYcUNwdzJpRUVqVndRWk1TWThXUllWR0FWZHdOZGtPb2QzYnJUVVhsR09ETHdCVnoyQmUydkYtQQ?oc=5",
       "signal_type": "news_discovery",
       "buying_intent_hint": false,
       "traffic": "",
@@ -4277,6 +4229,38 @@
       "source_name": "Google News RSS",
       "source": "https://news.google.com/rss/search?q=ki%C5%9Fisel+bak%C4%B1m+OR+sa%C3%A7+bak%C4%B1m+OR+a%C4%9F%C4%B1z+bak%C4%B1m+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
       "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNOUVyQ3A5X0Uxa0R2SWZwS3MxTmlEUXVEaWNKWTN3NjFEOWo1eGloV1NMbFB0aDJTU2otUFBKZHZXbzZwSExKaVJ2WW5ETWtZdXAyanRfNEhPdjJyUk9nNEdxaEJMd1cyYWJIdXVDQnhyMnhOMjR6ZnpIUURjR0NiZHkzSXBfWHJDZ1lzWGZkVnJENWRqU0lVMTJZd1RpUGNhdWJaaUhOeE1ESU0yREhj?oc=5",
+      "signal_type": "news_discovery",
+      "buying_intent_hint": false,
+      "traffic": "",
+      "note": "Keşif sinyali; satış hacmi, stok veya fiyat doğrulaması değildir.",
+      "opportunity_score": 45,
+      "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
+    },
+    {
+      "query": "Umut Erol'un bakım merkezindeki ölümünde personelin savunması ortaya çıktı: Yemek yemesi için sabitleme yaptım - KARAR",
+      "categories": [
+        "personal_care"
+      ],
+      "published": "Sun, 13 Dec 2026 11:45:09 GMT",
+      "source_name": "Google News RSS",
+      "source": "https://news.google.com/rss/search?q=ki%C5%9Fisel+bak%C4%B1m+OR+sa%C3%A7+bak%C4%B1m+OR+a%C4%9F%C4%B1z+bak%C4%B1m+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
+      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQTnpKeGlPdXNiUjg1NlRWby1KSk5kcVAxcUxNa0VHWjlQRThvYkRScmg3MWtlY2xTa3FKV0RoUGRSVW9WWXNDSTdTY0ZraDJ1YndPS0I0dzBPc3E5Z3FDeFVBR3lqQVo4cmpoVjBaTjh4T3Q1RHhmTVRILXhVZjBLSXFfRVFILUdQbTlwb3NzdlJ5Z05oaUR4YXh0bllUbzlLc01UeFlEdDhnSXVWNXZ6dFFkWQ?oc=5",
+      "signal_type": "news_discovery",
+      "buying_intent_hint": false,
+      "traffic": "",
+      "note": "Keşif sinyali; satış hacmi, stok veya fiyat doğrulaması değildir.",
+      "opportunity_score": 45,
+      "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
+    },
+    {
+      "query": "Yeni Yılda Işılda: Yılbaşı İçin Aradığın Tüm Hediyeler Gratis’te! - Mall Report",
+      "categories": [
+        "personal_care"
+      ],
+      "published": "Wed, 16 Dec 2026 07:13:36 GMT",
+      "source_name": "Google News RSS",
+      "source": "https://news.google.com/rss/search?q=ki%C5%9Fisel+bak%C4%B1m+OR+sa%C3%A7+bak%C4%B1m+OR+a%C4%9F%C4%B1z+bak%C4%B1m+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
+      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPWVhlSnlfZmlEXzNnaWFXNHZnV3dSMjFYS0RlNjM0d0JWYTJheGE3bXFuZVVHMHlXTlgtcVVlMFF1MDczcnRqRVdZRldELXE0X21UNThHNnZ3Mlh1YnQwdTJQWGpqaW9oc2pMY3MxNmFvclNjTkdBRlBSVWhEb1B6X05VUTVvYmpUWVhGRXh3RVd4clU?oc=5",
       "signal_type": "news_discovery",
       "buying_intent_hint": false,
       "traffic": "",
@@ -4317,22 +4301,6 @@
       "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
     },
     {
-      "query": "Iğdır İl Özel İdaresi’nden Kırsal Sahada Yerinde Bakım Hamlesi: İş Makinelerindeki Arızalara Anında Müdahale - Yeşil Iğdır Gazetesi",
-      "categories": [
-        "personal_care"
-      ],
-      "published": "Thu, 17 Dec 2026 07:21:00 GMT",
-      "source_name": "Google News RSS",
-      "source": "https://news.google.com/rss/search?q=ki%C5%9Fisel+bak%C4%B1m+OR+sa%C3%A7+bak%C4%B1m+OR+a%C4%9F%C4%B1z+bak%C4%B1m+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
-      "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxQLU1mR1JYSzBPc0hxa1pNZ3dZSWRwZEE2el9mRlBWWl91a2Z6YXV4UU1jZ1NSeFhNeU9sQ1d4U1FpeElYai1NYmVSdVgzektWWHVyQmhWeFZVSmlqakNsbmYzazNLWTdqVWw5T0Rsc3NYdXNoMVRVejNOYXdLUVF3WGlkTFpKTm9kQk1HRkZNUlpCUVUtTWdUdXpCWEZ1MjdBMmczOTdOYjdhc2s0V0JOUEI4cllxR3ZGXzJlSFNtYjhveVl3d2g1NGZhclg3UQ?oc=5",
-      "signal_type": "news_discovery",
-      "buying_intent_hint": false,
-      "traffic": "",
-      "note": "Keşif sinyali; satış hacmi, stok veya fiyat doğrulaması değildir.",
-      "opportunity_score": 45,
-      "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
-    },
-    {
       "query": "Aile ve Sosyal Hizmetler Aksaray İl Müdürlüğünden Bakım Merkezine Kapsamlı Denetim - Aksaray Haberleri",
       "categories": [
         "personal_care"
@@ -4349,46 +4317,14 @@
       "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
     },
     {
-      "query": "BİLİCİ ÖZEL BAKIM MERKEZLERİNİ İNCELEDİ - Yalova Haberci Gazetesi",
+      "query": "Aydın’da bakım merkezleri hizmet mercek altında - Aydın Ses Gazetesi",
       "categories": [
         "personal_care"
       ],
-      "published": "Tue, 15 Dec 2026 16:50:10 GMT",
+      "published": "Thu, 17 Dec 2026 10:43:00 GMT",
       "source_name": "Google News RSS",
       "source": "https://news.google.com/rss/search?q=ki%C5%9Fisel+bak%C4%B1m+OR+sa%C3%A7+bak%C4%B1m+OR+a%C4%9F%C4%B1z+bak%C4%B1m+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
-      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1WNUlKRlM0NGRBYlEtSlpLSnRKc3N6OUxpRkxCV00wN3MwcU91cDd5ZlFWWldPb1ZQMndnc1lSRGhxUmpsZzFMYk9PZ2dXLXBGc2dfdmtmSTd0ZDFydHJRcHNsejBMUnBmQjQ4SXRfb3I?oc=5",
-      "signal_type": "news_discovery",
-      "buying_intent_hint": false,
-      "traffic": "",
-      "note": "Keşif sinyali; satış hacmi, stok veya fiyat doğrulaması değildir.",
-      "opportunity_score": 45,
-      "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
-    },
-    {
-      "query": "Yaşlı bakım merkezindeki saç bakımını Aydın Köşk'teki meslek lisesi öğrencileri yaptı - Son Dakika",
-      "categories": [
-        "personal_care"
-      ],
-      "published": "Thu, 17 Dec 2026 07:34:49 GMT",
-      "source_name": "Google News RSS",
-      "source": "https://news.google.com/rss/search?q=ki%C5%9Fisel+bak%C4%B1m+OR+sa%C3%A7+bak%C4%B1m+OR+a%C4%9F%C4%B1z+bak%C4%B1m+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
-      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOQ1FBa1hDQ3lwVmI2Z2I0QWpOd0FOT1hqMVQzbXJkVVlDY2JjVFlMc1RWWWVxSG1Oc19MVTYzZ2V0blFsaU42NzE0M2xZeUFGaVBqX0czaVdYTHMzdW1MdmNnd2FfeXJzM3RnSnF4YkE2UVhldTNpTE9Qc2ZNeW9tekQxdTc2amIwLVRxV2VsR01EM2k0VUJVei1yZVfSAZoBQVVfeXFMTjJseHg1cTBqN2ZLTXBIT2dtVmFtT1NGVlRYOGhLUWk5R1FPbHZfVFhxRnctR1pXOWoxRVB3MVJSOGNnNFhIU2xiMmxxNHdVUTBwb2pYcnhrbzNxVldUZzRqQzNYcUNwdzJpRUVqVndRWk1TWThXUllWR0FWZHdOZGtPb2QzYnJUVVhsR09ETHdCVnoyQmUydkYtQQ?oc=5",
-      "signal_type": "news_discovery",
-      "buying_intent_hint": false,
-      "traffic": "",
-      "note": "Keşif sinyali; satış hacmi, stok veya fiyat doğrulaması değildir.",
-      "opportunity_score": 45,
-      "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
-    },
-    {
-      "query": "Giresun Haberleri ve Son Dakika - Giresun Işık Gazetesi",
-      "categories": [
-        "personal_care"
-      ],
-      "published": "Tue, 15 Dec 2026 07:10:18 GMT",
-      "source_name": "Google News RSS",
-      "source": "https://news.google.com/rss/search?q=ki%C5%9Fisel+bak%C4%B1m+OR+sa%C3%A7+bak%C4%B1m+OR+a%C4%9F%C4%B1z+bak%C4%B1m+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
-      "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPclZCVEgzY2dveXhiV2wwdGZMQ0ZCUEhUdVBwN2JEOHV1ZDVrbnZFdm51SWd1WWhQUlJXQzVYZW4tQ0FlR1FYSDE4YlJqdDlZNGtZY0RYNnFUNVNQTFdtb2dHX1hKVHdWODZ0Tk53UUtULWNWd0d0OTJfN3RVTHhkTUVGX1phYVhjSTR4WQ?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE5QN3RRS1VuRmptR1Y2Rkh2b0xOV0d3LThjbWE3cElxTlZGMVZjMDg2WENnb2FfOUZRTUNlT054ZElpenBFcy1SUUlGTXlSdE1CTklSVjFHbTJWNjgtSTllVnVveU9BeWZtTVJ0V2NnY053c0U1SlNOdzhBbmFaQQ?oc=5",
       "signal_type": "news_discovery",
       "buying_intent_hint": false,
       "traffic": "",
@@ -4414,14 +4350,62 @@
       "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
     },
     {
-      "query": "Aydın’da bakım merkezleri hizmet mercek altında - Aydın Ses Gazetesi",
+      "query": "Iğdır İl Özel İdaresi’nden Kırsal Sahada Yerinde Bakım Hamlesi: İş Makinelerindeki Arızalara Anında Müdahale - Yeşil Iğdır Gazetesi",
       "categories": [
         "personal_care"
       ],
-      "published": "Thu, 17 Dec 2026 10:43:00 GMT",
+      "published": "Thu, 17 Dec 2026 07:21:00 GMT",
       "source_name": "Google News RSS",
       "source": "https://news.google.com/rss/search?q=ki%C5%9Fisel+bak%C4%B1m+OR+sa%C3%A7+bak%C4%B1m+OR+a%C4%9F%C4%B1z+bak%C4%B1m+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
-      "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPbnpxT0V5eXJFeHQ0d093ak5NUHZRRTgzdkp0ajNtclJpZ3Q5aVQ3bG95OEVTWmNXWjZiSTBobUd4Q190YThCNDA3MFZQZDlKamwyVm5zYXZJWXZLaWNUQjRFVnZqamxWTFl4cnVvMDFOeHNvNDZqMDRJamNzRXdWeS0ybw?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxQLU1mR1JYSzBPc0hxa1pNZ3dZSWRwZEE2el9mRlBWWl91a2Z6YXV4UU1jZ1NSeFhNeU9sQ1d4U1FpeElYai1NYmVSdVgzektWWHVyQmhWeFZVSmlqakNsbmYzazNLWTdqVWw5T0Rsc3NYdXNoMVRVejNOYXdLUVF3WGlkTFpKTm9kQk1HRkZNUlpCUVUtTWdUdXpCWEZ1MjdBMmczOTdOYjdhc2s0V0JOUEI4cllxR3ZGXzJlSFNtYjhveVl3d2g1NGZhclg3UQ?oc=5",
+      "signal_type": "news_discovery",
+      "buying_intent_hint": false,
+      "traffic": "",
+      "note": "Keşif sinyali; satış hacmi, stok veya fiyat doğrulaması değildir.",
+      "opportunity_score": 45,
+      "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
+    },
+    {
+      "query": "BİLİCİ ÖZEL BAKIM MERKEZLERİNİ İNCELEDİ - Yalova Haberci Gazetesi",
+      "categories": [
+        "personal_care"
+      ],
+      "published": "Tue, 15 Dec 2026 16:50:10 GMT",
+      "source_name": "Google News RSS",
+      "source": "https://news.google.com/rss/search?q=ki%C5%9Fisel+bak%C4%B1m+OR+sa%C3%A7+bak%C4%B1m+OR+a%C4%9F%C4%B1z+bak%C4%B1m+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
+      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1WNUlKRlM0NGRBYlEtSlpLSnRKc3N6OUxpRkxCV00wN3MwcU91cDd5ZlFWWldPb1ZQMndnc1lSRGhxUmpsZzFMYk9PZ2dXLXBGc2dfdmtmSTd0ZDFydHJRcHNsejBMUnBmQjQ4SXRfb3I?oc=5",
+      "signal_type": "news_discovery",
+      "buying_intent_hint": false,
+      "traffic": "",
+      "note": "Keşif sinyali; satış hacmi, stok veya fiyat doğrulaması değildir.",
+      "opportunity_score": 45,
+      "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
+    },
+    {
+      "query": "Giresun Haberleri ve Son Dakika - Giresun Işık Gazetesi",
+      "categories": [
+        "personal_care"
+      ],
+      "published": "Tue, 15 Dec 2026 07:10:18 GMT",
+      "source_name": "Google News RSS",
+      "source": "https://news.google.com/rss/search?q=ki%C5%9Fisel+bak%C4%B1m+OR+sa%C3%A7+bak%C4%B1m+OR+a%C4%9F%C4%B1z+bak%C4%B1m+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
+      "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPclZCVEgzY2dveXhiV2wwdGZMQ0ZCUEhUdVBwN2JEOHV1ZDVrbnZFdm51SWd1WWhQUlJXQzVYZW4tQ0FlR1FYSDE4YlJqdDlZNGtZY0RYNnFUNVNQTFdtb2dHX1hKVHdWODZ0Tk53UUtULWNWd0d0OTJfN3RVTHhkTUVGX1phYVhjSTR4WQ?oc=5",
+      "signal_type": "news_discovery",
+      "buying_intent_hint": false,
+      "traffic": "",
+      "note": "Keşif sinyali; satış hacmi, stok veya fiyat doğrulaması değildir.",
+      "opportunity_score": 45,
+      "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
+    },
+    {
+      "query": "Düzce’de köy yollarında bakım ve onarım çalışmaları sürüyor - Karabük Postası",
+      "categories": [
+        "personal_care"
+      ],
+      "published": "Thu, 17 Dec 2026 12:22:32 GMT",
+      "source_name": "Google News RSS",
+      "source": "https://news.google.com/rss/search?q=ki%C5%9Fisel+bak%C4%B1m+OR+sa%C3%A7+bak%C4%B1m+OR+a%C4%9F%C4%B1z+bak%C4%B1m+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
+      "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQdXF0VGdkNHRqZ3ZETm1DVDU2MVZWMDhQd1p4LWk4NUQ4NUdfZ2VWQ2ZMV2M5VHNROXR1LXlELUI0QVFqTVF0WEh5T1poZmNHWEZCRlNZVWFlaTc3WXVnb2NSX1RFTWZXZXh6RTl1V0J4MThWMjdCT1ZCNXhQOG5rbUpra25JMEk3VklOck9lTQ?oc=5",
       "signal_type": "news_discovery",
       "buying_intent_hint": false,
       "traffic": "",
@@ -4462,14 +4446,14 @@
       "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
     },
     {
-      "query": "Düzce’de köy yollarında bakım ve onarım çalışmaları sürüyor - Karabük Postası",
+      "query": "Düzce'de köy yolları için heyelan onarımı ve bakım çalışması yapıldı - Son Dakika",
       "categories": [
         "personal_care"
       ],
-      "published": "Thu, 17 Dec 2026 12:22:32 GMT",
+      "published": "Wed, 16 Dec 2026 07:04:49 GMT",
       "source_name": "Google News RSS",
       "source": "https://news.google.com/rss/search?q=ki%C5%9Fisel+bak%C4%B1m+OR+sa%C3%A7+bak%C4%B1m+OR+a%C4%9F%C4%B1z+bak%C4%B1m+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
-      "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQdXF0VGdkNHRqZ3ZETm1DVDU2MVZWMDhQd1p4LWk4NUQ4NUdfZ2VWQ2ZMV2M5VHNROXR1LXlELUI0QVFqTVF0WEh5T1poZmNHWEZCRlNZVWFlaTc3WXVnb2NSX1RFTWZXZXh6RTl1V0J4MThWMjdCT1ZCNXhQOG5rbUpra25JMEk3VklOck9lTQ?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPUnZQYWVCX012dDAxSXFsd3FkOUVuaGlSTk51SHNuYXJrUUliSWp1N19aNENHX21nRTFhTmZ6SE9oRi1uQzRCa1NmcWNMRDZVUHltcVYwamdVbGlwRl9XeGZSRG9sY3lSaGpjZFpxSmJlVFRJakM5a0FYYm9FcjNJNi1OcUhqOW5iR2lHdklYSk5tdlJmNlJMWTN1UnFyUEU?oc=5",
       "signal_type": "news_discovery",
       "buying_intent_hint": false,
       "traffic": "",
@@ -4478,14 +4462,14 @@
       "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
     },
     {
-      "query": "ÖZEL BAKIM MERKEZLERİNDE DENETİMLER SÜRÜYOR - Manisa Denge",
+      "query": "Umut Erol’un Hayatını Kaybettiği Bakım Evinde Engelli Gencin Silahla Vurulduğu İddia Edildi - Yaşadıkça",
       "categories": [
         "personal_care"
       ],
-      "published": "Mon, 14 Dec 2026 17:00:00 GMT",
+      "published": "Tue, 15 Dec 2026 12:40:11 GMT",
       "source_name": "Google News RSS",
       "source": "https://news.google.com/rss/search?q=ki%C5%9Fisel+bak%C4%B1m+OR+sa%C3%A7+bak%C4%B1m+OR+a%C4%9F%C4%B1z+bak%C4%B1m+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
-      "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxQSVhOdTN3R2N4cW41VDhQNVRlWVZwdWgxTnV4WEprRk45UkNvMlk5a3VIOFVKUTZyNXhReFUxaWxZU2FnTWJDdUV4bFdxU0RoQ0g3OU9COHd0RzQ4U2E5Mi0xNDZUS1lWbkJwVDJOVXNDLVNWa0FZeWVvUXV1MUhKM19HMXFJUQ?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOSFYtdWJ4SzdoNjZScWZfQkZRM3B2WVBQNjNJakdhWDJJWV9pdmtqVkZrOWVNekVFMGdJNU0yLWxuQk1VTzFiejdic0hLOTdBVEV4dzgtTnNiN3FybTViQUdaMmw1YUpTMjZkVF9iTUdVMVI4Z2VJODVWTm9MX2JHMy0wcmp1RWVYUkVfNmtTMFpMaVZYVHdCVE83RzlsLWJhYk1JeEdyNTJKOGlMVk83UGxDbw?oc=5",
       "signal_type": "news_discovery",
       "buying_intent_hint": false,
       "traffic": "",
@@ -4511,38 +4495,6 @@
       "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
     },
     {
-      "query": "Farklı Zevklere Hitap Eden 10 Yılbaşı Hediye Önerisi - ListeList",
-      "categories": [
-        "personal_care"
-      ],
-      "published": "Mon, 14 Dec 2026 13:19:47 GMT",
-      "source_name": "Google News RSS",
-      "source": "https://news.google.com/rss/search?q=ki%C5%9Fisel+bak%C4%B1m+OR+sa%C3%A7+bak%C4%B1m+OR+a%C4%9F%C4%B1z+bak%C4%B1m+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
-      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5HVml6MUJsNEZMZ20wUTdwV2UtdmE3a05PeVB4OFRjbVlNSjI1aF9rc1ZPVTdBSk1tWWk1ZEZWenZsdzNsbDhHcmpzRlUyNzdCaEhSTFZSXzRWVm44VEd6Z0FGZUJvdThuR3pB?oc=5",
-      "signal_type": "news_discovery",
-      "buying_intent_hint": false,
-      "traffic": "",
-      "note": "Keşif sinyali; satış hacmi, stok veya fiyat doğrulaması değildir.",
-      "opportunity_score": 45,
-      "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
-    },
-    {
-      "query": "Düzce'de köy yolları için heyelan onarımı ve bakım çalışması yapıldı - Son Dakika",
-      "categories": [
-        "personal_care"
-      ],
-      "published": "Wed, 16 Dec 2026 07:04:49 GMT",
-      "source_name": "Google News RSS",
-      "source": "https://news.google.com/rss/search?q=ki%C5%9Fisel+bak%C4%B1m+OR+sa%C3%A7+bak%C4%B1m+OR+a%C4%9F%C4%B1z+bak%C4%B1m+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
-      "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPUnZQYWVCX012dDAxSXFsd3FkOUVuaGlSTk51SHNuYXJrUUliSWp1N19aNENHX21nRTFhTmZ6SE9oRi1uQzRCa1NmcWNMRDZVUHltcVYwamdVbGlwRl9XeGZSRG9sY3lSaGpjZFpxSmJlVFRJakM5a0FYYm9FcjNJNi1OcUhqOW5iR2lHdklYSk5tdlJmNlJMWTN1UnFyUEU?oc=5",
-      "signal_type": "news_discovery",
-      "buying_intent_hint": false,
-      "traffic": "",
-      "note": "Keşif sinyali; satış hacmi, stok veya fiyat doğrulaması değildir.",
-      "opportunity_score": 45,
-      "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
-    },
-    {
       "query": "Saadet Partisi Niğde’den Bakım Merkezleri İçin Kritik Uyarı - Niğde Bor Haberleri",
       "categories": [
         "personal_care"
@@ -4559,46 +4511,14 @@
       "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
     },
     {
-      "query": "Umut Erol’un Hayatını Kaybettiği Bakım Evinde Engelli Gencin Silahla Vurulduğu İddia Edildi - Yaşadıkça",
+      "query": "ÖZEL BAKIM MERKEZLERİNDE DENETİMLER SÜRÜYOR - Manisa Denge",
       "categories": [
         "personal_care"
       ],
-      "published": "Tue, 15 Dec 2026 12:40:11 GMT",
+      "published": "Mon, 14 Dec 2026 17:00:00 GMT",
       "source_name": "Google News RSS",
       "source": "https://news.google.com/rss/search?q=ki%C5%9Fisel+bak%C4%B1m+OR+sa%C3%A7+bak%C4%B1m+OR+a%C4%9F%C4%B1z+bak%C4%B1m+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
-      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOSFYtdWJ4SzdoNjZScWZfQkZRM3B2WVBQNjNJakdhWDJJWV9pdmtqVkZrOWVNekVFMGdJNU0yLWxuQk1VTzFiejdic0hLOTdBVEV4dzgtTnNiN3FybTViQUdaMmw1YUpTMjZkVF9iTUdVMVI4Z2VJODVWTm9MX2JHMy0wcmp1RWVYUkVfNmtTMFpMaVZYVHdCVE83RzlsLWJhYk1JeEdyNTJKOGlMVk83UGxDbw?oc=5",
-      "signal_type": "news_discovery",
-      "buying_intent_hint": false,
-      "traffic": "",
-      "note": "Keşif sinyali; satış hacmi, stok veya fiyat doğrulaması değildir.",
-      "opportunity_score": 45,
-      "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
-    },
-    {
-      "query": "P/S, Tet 2027'yi kutlamak için bir Diş Bakım Salonu deneyim modeli başlatıyor. - Vietnam.vn",
-      "categories": [
-        "personal_care"
-      ],
-      "published": "Tue, 15 Dec 2026 09:28:03 GMT",
-      "source_name": "Google News RSS",
-      "source": "https://news.google.com/rss/search?q=ki%C5%9Fisel+bak%C4%B1m+OR+sa%C3%A7+bak%C4%B1m+OR+a%C4%9F%C4%B1z+bak%C4%B1m+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
-      "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxObE1EQ3VUaHRBYUlLWmpWU242YWtWSGdyb3BaVEFNLTNwM0V0YTZsUmJyREpId3pNS21oT1JfVDZTSjFFVEZCcmVXSXFLQWo1elNPSjVNM0pkZDFoblEyU193T2NUZldieWRUcWEzTjY4c2VFOVBFYjd2T1F5LUlMR2R4SjNIVGVWZ2gyY2p3?oc=5",
-      "signal_type": "news_discovery",
-      "buying_intent_hint": false,
-      "traffic": "",
-      "note": "Keşif sinyali; satış hacmi, stok veya fiyat doğrulaması değildir.",
-      "opportunity_score": 45,
-      "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
-    },
-    {
-      "query": "SP’li Özkul’dan Bakım Merkezleri uyarısı - Niğde Haber Gazetesi",
-      "categories": [
-        "personal_care"
-      ],
-      "published": "Tue, 15 Dec 2026 10:04:00 GMT",
-      "source_name": "Google News RSS",
-      "source": "https://news.google.com/rss/search?q=ki%C5%9Fisel+bak%C4%B1m+OR+sa%C3%A7+bak%C4%B1m+OR+a%C4%9F%C4%B1z+bak%C4%B1m+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
-      "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTFA2LXFFWTVaVWhJSm85Sm5jNmVvSnBOTjRpWkJqcXFkR0UxTDlWdFlpaTNiVmtCRE5UZ21oYnZNbWNvd0dEOHNpS0NPLXU1bG9Wc3hKT2Y1b084d1RZeFVxYld2Z0lGbnZjTTJlN3I4cW52SjhmRjgw?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxQSVhOdTN3R2N4cW41VDhQNVRlWVZwdWgxTnV4WEprRk45UkNvMlk5a3VIOFVKUTZyNXhReFUxaWxZU2FnTWJDdUV4bFdxU0RoQ0g3OU9COHd0RzQ4U2E5Mi0xNDZUS1lWbkJwVDJOVXNDLVNWa0FZeWVvUXV1MUhKM19HMXFJUQ?oc=5",
       "signal_type": "news_discovery",
       "buying_intent_hint": false,
       "traffic": "",
@@ -4623,14 +4543,30 @@
       "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
     },
     {
-      "query": "Watsons Türkiye, AYD 1 Numaralı Markalar Ödülleri’nde 8. Kez Zirvede! - Mall Report",
+      "query": "SP’li Özkul’dan Bakım Merkezleri uyarısı - Niğde Haber Gazetesi",
       "categories": [
         "personal_care"
       ],
-      "published": "Tue, 15 Dec 2026 16:46:18 GMT",
+      "published": "Tue, 15 Dec 2026 10:04:00 GMT",
       "source_name": "Google News RSS",
       "source": "https://news.google.com/rss/search?q=ki%C5%9Fisel+bak%C4%B1m+OR+sa%C3%A7+bak%C4%B1m+OR+a%C4%9F%C4%B1z+bak%C4%B1m+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
-      "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNQ2I5YW9pMWY3SmNfN0VDSmlOVl9aTDBTcEJvS0szeF8tN09rTEdhcHlWNmRORDdmV1ZLZmstaGZ3WFdZVXdidE9Md19XWkRwbkpaNFVxQWZ1WmtJSnoxZXJNdGpvS2ViaExNV2tNMFFuRUZwNk1tV1NLNmR4cTJDMTMzYUJMaHlBUlR1QkF5STVkdFhFMjJ3?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTFA2LXFFWTVaVWhJSm85Sm5jNmVvSnBOTjRpWkJqcXFkR0UxTDlWdFlpaTNiVmtCRE5UZ21oYnZNbWNvd0dEOHNpS0NPLXU1bG9Wc3hKT2Y1b084d1RZeFVxYld2Z0lGbnZjTTJlN3I4cW52SjhmRjgw?oc=5",
+      "signal_type": "news_discovery",
+      "buying_intent_hint": false,
+      "traffic": "",
+      "note": "Keşif sinyali; satış hacmi, stok veya fiyat doğrulaması değildir.",
+      "opportunity_score": 45,
+      "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
+    },
+    {
+      "query": "Farklı Zevklere Hitap Eden 10 Yılbaşı Hediye Önerisi - ListeList",
+      "categories": [
+        "personal_care"
+      ],
+      "published": "Mon, 14 Dec 2026 13:19:47 GMT",
+      "source_name": "Google News RSS",
+      "source": "https://news.google.com/rss/search?q=ki%C5%9Fisel+bak%C4%B1m+OR+sa%C3%A7+bak%C4%B1m+OR+a%C4%9F%C4%B1z+bak%C4%B1m+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
+      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5HVml6MUJsNEZMZ20wUTdwV2UtdmE3a05PeVB4OFRjbVlNSjI1aF9rc1ZPVTdBSk1tWWk1ZEZWenZsdzNsbDhHcmpzRlUyNzdCaEhSTFZSXzRWVm44VEd6Z0FGZUJvdThuR3pB?oc=5",
       "signal_type": "news_discovery",
       "buying_intent_hint": false,
       "traffic": "",
@@ -4655,22 +4591,6 @@
       "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
     },
     {
-      "query": "Düzce’de köy yollarında bakım ve onarım çalışmaları sürüyor - Bölgenin Sesi Gazetesi",
-      "categories": [
-        "personal_care"
-      ],
-      "published": "Thu, 17 Dec 2026 09:32:32 GMT",
-      "source_name": "Google News RSS",
-      "source": "https://news.google.com/rss/search?q=ki%C5%9Fisel+bak%C4%B1m+OR+sa%C3%A7+bak%C4%B1m+OR+a%C4%9F%C4%B1z+bak%C4%B1m+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
-      "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPUWJJakM3VklDSnBMWm1OdU1UbVBoa1JLcVJBSXhhbk1ENW1LSmxvSlVIa1Rta2JjdVA4Rk1GZDJPZm1FUUxOTkgtRlM5YmYzZjZZY3hTd3VhSkpjZEZjNnJQVkZENGN6c0d6M2ZjNkdfQXhudW5RN0dReG4yVXlVc3F5TkwtaHM2Z01WZFJsX0pzT2dRSjlB?oc=5",
-      "signal_type": "news_discovery",
-      "buying_intent_hint": false,
-      "traffic": "",
-      "note": "Keşif sinyali; satış hacmi, stok veya fiyat doğrulaması değildir.",
-      "opportunity_score": 45,
-      "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
-    },
-    {
       "query": "Kırşehir’de Engelli Bakım Hizmetleri Masaya Yatırıldı - https://www.kirsehirhaber40.com/",
       "categories": [
         "personal_care"
@@ -4687,14 +4607,46 @@
       "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
     },
     {
-      "query": "Kestel Devlet Hastanesinde 351 Günlük Bakım ve Onarım Süreci Başlıyor - bursa tv",
+      "query": "Watsons Türkiye, AYD 1 Numaralı Markalar Ödülleri’nde 8. Kez Zirvede! - Mall Report",
       "categories": [
         "personal_care"
       ],
-      "published": "Tue, 15 Dec 2026 08:19:00 GMT",
+      "published": "Tue, 15 Dec 2026 16:46:18 GMT",
       "source_name": "Google News RSS",
       "source": "https://news.google.com/rss/search?q=ki%C5%9Fisel+bak%C4%B1m+OR+sa%C3%A7+bak%C4%B1m+OR+a%C4%9F%C4%B1z+bak%C4%B1m+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
-      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNUDA3c0pNQkdpdUR2WHdfXzhFM3kzSTlZanEyNW9UelNJcjF6c3NELVZ4Nm50Z1cwQjJjZk9HcUNETU9rNTlDT0dDcHBsa0JTN0xQdGF2OV9NeFpDQXRyeDVacjFxdUUySzBid01NYVl4enRjalptaW5XQy1idkVXMTdXRFRSeVVYdnNTQmJfR1RSN1V4RmxvTkMwODA?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNQ2I5YW9pMWY3SmNfN0VDSmlOVl9aTDBTcEJvS0szeF8tN09rTEdhcHlWNmRORDdmV1ZLZmstaGZ3WFdZVXdidE9Md19XWkRwbkpaNFVxQWZ1WmtJSnoxZXJNdGpvS2ViaExNV2tNMFFuRUZwNk1tV1NLNmR4cTJDMTMzYUJMaHlBUlR1QkF5STVkdFhFMjJ3?oc=5",
+      "signal_type": "news_discovery",
+      "buying_intent_hint": false,
+      "traffic": "",
+      "note": "Keşif sinyali; satış hacmi, stok veya fiyat doğrulaması değildir.",
+      "opportunity_score": 45,
+      "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
+    },
+    {
+      "query": "P/S, Tet 2027'yi kutlamak için bir Diş Bakım Salonu deneyim modeli başlatıyor. - Vietnam.vn",
+      "categories": [
+        "personal_care"
+      ],
+      "published": "Tue, 15 Dec 2026 09:28:03 GMT",
+      "source_name": "Google News RSS",
+      "source": "https://news.google.com/rss/search?q=ki%C5%9Fisel+bak%C4%B1m+OR+sa%C3%A7+bak%C4%B1m+OR+a%C4%9F%C4%B1z+bak%C4%B1m+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
+      "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxObE1EQ3VUaHRBYUlLWmpWU242YWtWSGdyb3BaVEFNLTNwM0V0YTZsUmJyREpId3pNS21oT1JfVDZTSjFFVEZCcmVXSXFLQWo1elNPSjVNM0pkZDFoblEyU193T2NUZldieWRUcWEzTjY4c2VFOVBFYjd2T1F5LUlMR2R4SjNIVGVWZ2gyY2p3?oc=5",
+      "signal_type": "news_discovery",
+      "buying_intent_hint": false,
+      "traffic": "",
+      "note": "Keşif sinyali; satış hacmi, stok veya fiyat doğrulaması değildir.",
+      "opportunity_score": 45,
+      "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
+    },
+    {
+      "query": "Düzce’de köy yollarında bakım ve onarım çalışmaları sürüyor - Bölgenin Sesi Gazetesi",
+      "categories": [
+        "personal_care"
+      ],
+      "published": "Thu, 17 Dec 2026 09:32:32 GMT",
+      "source_name": "Google News RSS",
+      "source": "https://news.google.com/rss/search?q=ki%C5%9Fisel+bak%C4%B1m+OR+sa%C3%A7+bak%C4%B1m+OR+a%C4%9F%C4%B1z+bak%C4%B1m+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
+      "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPUWJJakM3VklDSnBMWm1OdU1UbVBoa1JLcVJBSXhhbk1ENW1LSmxvSlVIa1Rta2JjdVA4Rk1GZDJPZm1FUUxOTkgtRlM5YmYzZjZZY3hTd3VhSkpjZEZjNnJQVkZENGN6c0d6M2ZjNkdfQXhudW5RN0dReG4yVXlVc3F5TkwtaHM2Z01WZFJsX0pzT2dRSjlB?oc=5",
       "signal_type": "news_discovery",
       "buying_intent_hint": false,
       "traffic": "",
@@ -4711,22 +4663,6 @@
       "source_name": "Google News RSS",
       "source": "https://news.google.com/rss/search?q=ki%C5%9Fisel+bak%C4%B1m+OR+sa%C3%A7+bak%C4%B1m+OR+a%C4%9F%C4%B1z+bak%C4%B1m+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
       "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNRFFkWk1iVHZya0xRVWFVdTVfZzFhZ19QSTNiLVJrTjdwS2N6UEItQ0k1VVRZa0JpVmdiWjUwUG9kbFdNcGlaVWZHdDZSQ3I5MEIzc0dEaWQtN0pGYWM3QjluT3FXbVVvOXNvalFxM3VvWFRrd3d4ZHN4LUVfbEwtUFFwN3ZPNWFCeWNKZHFzZU9WT1pDWkR5bFJhQ09tU3RhUnk3eFU1aWhFUzM1MUtuOEpxVVNnZ9IBuAFBVV95cUxNNk5fZGRkZEYyRkVoVk5VaWI3UWRaRVJHZGFVZ1NMdHhoUUVMWEJUZ1VfdHcyNEJMMVdRek5VdHBlQk1fdE4xVEM5bFdKeU82MWZoZHRnVFlWX2VrS3FOa0xHNWlLMFJONXVyc0ZRWUhhZEJLd21nM21ZWjY5b3pQRUlobGYxMGQ3MGN1SjktZEdxY2RKNE0xeDVfSFBKNXRuYXp6UzJkeEdZaGlreTU3RWhmNlBZMlI0?oc=5",
-      "signal_type": "news_discovery",
-      "buying_intent_hint": false,
-      "traffic": "",
-      "note": "Keşif sinyali; satış hacmi, stok veya fiyat doğrulaması değildir.",
-      "opportunity_score": 45,
-      "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
-    },
-    {
-      "query": "Sakarya yaşlanıyor! 134 bin kişi 65 yaşın üzerinde - NetGaste",
-      "categories": [
-        "personal_care"
-      ],
-      "published": "Wed, 16 Dec 2026 12:07:00 GMT",
-      "source_name": "Google News RSS",
-      "source": "https://news.google.com/rss/search?q=ki%C5%9Fisel+bak%C4%B1m+OR+sa%C3%A7+bak%C4%B1m+OR+a%C4%9F%C4%B1z+bak%C4%B1m+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
-      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOUFh6WWVTVWdfYkNyZnAzWFAxR1F0OGJsbk5SOHNNanJXT2QtZHN3M2RodzR6cUlhODBRckV4ZGRUbXAzTVQ4TWdueEswQ2RDUFNoQ1hOSzNhRHRKRmdrSURCTkxaaTB4MktJOUgzdWR5WEp5UWlJLWhyOXBTT1RWZmhhYkpISjVrUWk1cExvTkdRQzTSAZgBQVVfeXFMUEJDTXNPZlhCdlVJY0ZfazdzclJtUmlOazJEYndGMWdMUVkxazB4OGhaUW5pbVF3d1VNTkFZcmxJSE9CbHVaejhYS200b2FKYTZtZWVLMUVLR25waV9rRnNXM05yNEFXcW5MTENfYXkxU0szVG02NjBISU1ucjJjNWYwS3NkelpmLXp3NE9kNnVlSGF6Qi1odC0?oc=5",
       "signal_type": "news_discovery",
       "buying_intent_hint": false,
       "traffic": "",
@@ -4752,22 +4688,6 @@
       "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
     },
     {
-      "query": "Ordu'daki Sosyal Market, 19 İlçede Kış Koşullarında İhtiyaç Sahiplerine Yardım Ediyor - Mersin Haber",
-      "categories": [
-        "personal_care"
-      ],
-      "published": "Mon, 14 Dec 2026 08:50:00 GMT",
-      "source_name": "Google News RSS",
-      "source": "https://news.google.com/rss/search?q=ki%C5%9Fisel+bak%C4%B1m+OR+sa%C3%A7+bak%C4%B1m+OR+a%C4%9F%C4%B1z+bak%C4%B1m+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
-      "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQNHp2cVZ3U1dYM2VOdUlyN08zVWRFM09MTmVsSGRFMEMtU2pLOUhSWmJYazgySW54VlBiaVhuY1k0TEE4WHFWblNEa2JBSzh2TDRCQVhlUVZoUVBzNXZ0UHQwWFJkdXRnekcyRnprcVNveEdmSjUxbmdQZ3dqbXBEeTNVdjZaWlJGUjFONFpQYmp4NUdqRm5VdHNGR2doeG5iUms4bGZwdm9NZEs5SDBoMzhtc3RSTG5uMnNEOG1iTUtQQdIBV0FVX3lxTFA1Z004RTB5cDc4aTF3WWtScWs2Q3dYcVZkeHlnNnFaTmZOQzRvRkMweHNSVExSNFUtRXVqWlZsVEFkeVpwZzkxUExRQXlPcW8tVWlPQVZ6NA?oc=5",
-      "signal_type": "news_discovery",
-      "buying_intent_hint": false,
-      "traffic": "",
-      "note": "Keşif sinyali; satış hacmi, stok veya fiyat doğrulaması değildir.",
-      "opportunity_score": 45,
-      "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
-    },
-    {
       "query": "A101 aktüel 17 Aralık 2026 kataloğunda IPL lazer epilasyon cihazı kaç TL? Kişisel bakım ürünleri neler? - Güneydoğu Ekspres",
       "categories": [
         "personal_care"
@@ -4784,6 +4704,38 @@
       "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
     },
     {
+      "query": "Sakarya yaşlanıyor! 134 bin kişi 65 yaşın üzerinde - NetGaste",
+      "categories": [
+        "personal_care"
+      ],
+      "published": "Wed, 16 Dec 2026 12:07:00 GMT",
+      "source_name": "Google News RSS",
+      "source": "https://news.google.com/rss/search?q=ki%C5%9Fisel+bak%C4%B1m+OR+sa%C3%A7+bak%C4%B1m+OR+a%C4%9F%C4%B1z+bak%C4%B1m+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
+      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOUFh6WWVTVWdfYkNyZnAzWFAxR1F0OGJsbk5SOHNNanJXT2QtZHN3M2RodzR6cUlhODBRckV4ZGRUbXAzTVQ4TWdueEswQ2RDUFNoQ1hOSzNhRHRKRmdrSURCTkxaaTB4MktJOUgzdWR5WEp5UWlJLWhyOXBTT1RWZmhhYkpISjVrUWk1cExvTkdRQzTSAZgBQVVfeXFMUEJDTXNPZlhCdlVJY0ZfazdzclJtUmlOazJEYndGMWdMUVkxazB4OGhaUW5pbVF3d1VNTkFZcmxJSE9CbHVaejhYS200b2FKYTZtZWVLMUVLR25waV9rRnNXM05yNEFXcW5MTENfYXkxU0szVG02NjBISU1ucjJjNWYwS3NkelpmLXp3NE9kNnVlSGF6Qi1odC0?oc=5",
+      "signal_type": "news_discovery",
+      "buying_intent_hint": false,
+      "traffic": "",
+      "note": "Keşif sinyali; satış hacmi, stok veya fiyat doğrulaması değildir.",
+      "opportunity_score": 45,
+      "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
+    },
+    {
+      "query": "JBL'den Philips'e fiyatı çok düşen 10 popüler ürün - Vitrin - Mynet",
+      "categories": [
+        "personal_care"
+      ],
+      "published": "Wed, 16 Dec 2026 12:28:38 GMT",
+      "source_name": "Google News RSS",
+      "source": "https://news.google.com/rss/search?q=ki%C5%9Fisel+bak%C4%B1m+OR+sa%C3%A7+bak%C4%B1m+OR+a%C4%9F%C4%B1z+bak%C4%B1m+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
+      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOR3NvQzg4OW9RSVlhdG1yN1pjcXdRelVOXzEwQUJJNV9ZOERna05aRUNYdlpHeGk4Nm50TjU4VGhjYXRjMzEzRWVhcW5XbUljT0ttTzN3R2VhN1pPeWI4YnRLeU4yZEJhUGYxaUxNWlI2enhLM1dGd2NQWWxHNjdwQTdqTkdhLW5yS0ZMSE4zam1GMWczZURERU1seVp1R0I40gGmAUFVX3lxTE1ydTZpTzRtRTVsUWkxNy03bHhkSkRpOVZrS1hwYU41NzVMSC1SeU5jd181MVZCbUp6ZEhMM0trTkliZzE3aHpzTlF4SC0zRGlMM3F3Vmo2S1lFdFBVQmtLVk1zbUpGVl9sSXBPX29iV0t4TjNWN3FVNHZsUEF3N2pVaFFsNzNIWXpLUkZnLXRrYUk2ODZsRjZBNVh0Wi14ekMzUEFncXc?oc=5",
+      "signal_type": "news_discovery",
+      "buying_intent_hint": true,
+      "traffic": "",
+      "note": "Keşif sinyali; satış hacmi, stok veya fiyat doğrulaması değildir.",
+      "opportunity_score": 65,
+      "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
+    },
+    {
       "query": "Tekin’den Çağrı: Bakım Merkezlerinde İhmale Sıfır Tolerans! - https://www.edirneahval.com/",
       "categories": [
         "personal_care"
@@ -4792,6 +4744,38 @@
       "source_name": "Google News RSS",
       "source": "https://news.google.com/rss/search?q=ki%C5%9Fisel+bak%C4%B1m+OR+sa%C3%A7+bak%C4%B1m+OR+a%C4%9F%C4%B1z+bak%C4%B1m+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
       "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPdjFFVElZMnNLNG9JN0FlRkRNcm4zem9yMmJ3STBYajJ6eXl3dVpHd0hZNHpQSWc5UjFTMWxHTldfU19ZbXA5QTNNc2E0UDFNR2s2WmdYbVdEN2haVnpkNnlHTkFJSGduX0dtVzVBdHRYbTkzZXl2ZXphTkFQbkVKc24yRE9sZ09GVmhhQWFzN3ZXb3JNX3Z5WHc1VHcyRXZjd2NQOFBDb3R0a0k?oc=5",
+      "signal_type": "news_discovery",
+      "buying_intent_hint": false,
+      "traffic": "",
+      "note": "Keşif sinyali; satış hacmi, stok veya fiyat doğrulaması değildir.",
+      "opportunity_score": 45,
+      "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
+    },
+    {
+      "query": "Ordu'daki Sosyal Market, 19 İlçede Kış Koşullarında İhtiyaç Sahiplerine Yardım Ediyor - Mersin Haber",
+      "categories": [
+        "personal_care"
+      ],
+      "published": "Mon, 14 Dec 2026 08:50:00 GMT",
+      "source_name": "Google News RSS",
+      "source": "https://news.google.com/rss/search?q=ki%C5%9Fisel+bak%C4%B1m+OR+sa%C3%A7+bak%C4%B1m+OR+a%C4%9F%C4%B1z+bak%C4%B1m+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
+      "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQNHp2cVZ3U1dYM2VOdUlyN08zVWRFM09MTmVsSGRFMEMtU2pLOUhSWmJYazgySW54VlBiaVhuY1k0TEE4WHFWblNEa2JBSzh2TDRCQVhlUVZoUVBzNXZ0UHQwWFJkdXRnekcyRnprcVNveEdmSjUxbmdQZ3dqbXBEeTNVdjZaWlJGUjFONFpQYmp4NUdqRm5VdHNGR2doeG5iUms4bGZwdm9NZEs5SDBoMzhtc3RSTG5uMnNEOG1iTUtQQdIBV0FVX3lxTFA1Z004RTB5cDc4aTF3WWtScWs2Q3dYcVZkeHlnNnFaTmZOQzRvRkMweHNSVExSNFUtRXVqWlZsVEFkeVpwZzkxUExRQXlPcW8tVWlPQVZ6NA?oc=5",
+      "signal_type": "news_discovery",
+      "buying_intent_hint": false,
+      "traffic": "",
+      "note": "Keşif sinyali; satış hacmi, stok veya fiyat doğrulaması değildir.",
+      "opportunity_score": 45,
+      "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
+    },
+    {
+      "query": "Bell Ginseng – Royal Ginseng, TikTok'taki Bellion – Home & Personal Care mağazasında resmi olarak satışa sunuldu. - Vietnam.vn",
+      "categories": [
+        "personal_care"
+      ],
+      "published": "Thu, 17 Dec 2026 23:57:54 GMT",
+      "source_name": "Google News RSS",
+      "source": "https://news.google.com/rss/search?q=ki%C5%9Fisel+bak%C4%B1m+OR+sa%C3%A7+bak%C4%B1m+OR+a%C4%9F%C4%B1z+bak%C4%B1m+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
+      "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPSV9XWWFtM2ctc0JiTWVHQnprQVZtNjZIc0FqY0MweWItZ1NCdUN2X1I0MDBqWW4zekkzVjd6dEFDdXVNT0hMSGxyRnJzUExxS3ZRbjJERzFSRi0yY2VHNjR5TDdyZXNWWlBPejc1VTJDWjhYTWdUakFNaDBZLUg5Z3JPM1Z2Q0pwZUI0SnNaWnBCaWVib0FlaTNqejB4WFZoRXcwMWZsaHI5VXBoak9lQVVrRlZBU1dpeWN3?oc=5",
       "signal_type": "news_discovery",
       "buying_intent_hint": false,
       "traffic": "",
@@ -4945,6 +4929,22 @@
       "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
     },
     {
+      "query": "Genç ellerden yaşlı kalplere dokunuş: Bakım merkezinde bayram havası - Havadis",
+      "categories": [
+        "personal_care"
+      ],
+      "published": "Thu, 17 Dec 2026 07:35:34 GMT",
+      "source_name": "Google News RSS",
+      "source": "https://news.google.com/rss/search?q=ki%C5%9Fisel+bak%C4%B1m+OR+sa%C3%A7+bak%C4%B1m+OR+a%C4%9F%C4%B1z+bak%C4%B1m+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
+      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQYTdJQ0dCdlJPcU1mTlF4bnZ2bXNoWi1zUU9qRENQRUozVkFMNGhXS1NfWU9HN1Z0UVNnNGJLU3dlcWtIeGJxcnhmQTVyRlNSVGt3ZEozMjhCYVJTZE5rbkZ4cFhURExnZm1iUmVjTS1INGZZa3ZTM0NfNXJscXJPRmZ5Q3BObk5LeDRQTDJLMWRxeVdhOVViYXZvQnVaR2V0NlFnZ0c0bw?oc=5",
+      "signal_type": "news_discovery",
+      "buying_intent_hint": false,
+      "traffic": "",
+      "note": "Keşif sinyali; satış hacmi, stok veya fiyat doğrulaması değildir.",
+      "opportunity_score": 45,
+      "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
+    },
+    {
       "query": "Mücahit Yılmaz’dan bakım merkezi açıklaması - Haber Expres",
       "categories": [
         "personal_care"
@@ -5017,22 +5017,6 @@
       "source_name": "Google News RSS",
       "source": "https://news.google.com/rss/search?q=ki%C5%9Fisel+bak%C4%B1m+OR+sa%C3%A7+bak%C4%B1m+OR+a%C4%9F%C4%B1z+bak%C4%B1m+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
       "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPbkMtN3huSTVHN2VFN1BfeWlQdVNYRDRFNmx2R0Z4ZWNDUFlSU1p1amRMeXRqWEY1azg0dWNsdWtGS1N1NmlSd2prVDlOcVY1enN3dk9XZ01TbEJ4Q1I2NDdJQW1Id01qSFBmSF82NVY5RGhoN2xYbV9kX1EzSHdrT0FDazZaaXZiamxCQW1vOE1xZHdJYXN6UDVrdEJlS1pycUZ6LTVmR3l0T3JNZWtVaHJESHpCZw?oc=5",
-      "signal_type": "news_discovery",
-      "buying_intent_hint": false,
-      "traffic": "",
-      "note": "Keşif sinyali; satış hacmi, stok veya fiyat doğrulaması değildir.",
-      "opportunity_score": 45,
-      "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
-    },
-    {
-      "query": "Genç ellerden yaşlı kalplere dokunuş: Bakım merkezinde bayram havası - Havadis",
-      "categories": [
-        "personal_care"
-      ],
-      "published": "Thu, 17 Dec 2026 07:35:34 GMT",
-      "source_name": "Google News RSS",
-      "source": "https://news.google.com/rss/search?q=ki%C5%9Fisel+bak%C4%B1m+OR+sa%C3%A7+bak%C4%B1m+OR+a%C4%9F%C4%B1z+bak%C4%B1m+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
-      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQYTdJQ0dCdlJPcU1mTlF4bnZ2bXNoWi1zUU9qRENQRUozVkFMNGhXS1NfWU9HN1Z0UVNnNGJLU3dlcWtIeGJxcnhmQTVyRlNSVGt3ZEozMjhCYVJTZE5rbkZ4cFhURExnZm1iUmVjTS1INGZZa3ZTM0NfNXJscXJPRmZ5Q3BObk5LeDRQTDJLMWRxeVdhOVViYXZvQnVaR2V0NlFnZ0c0bw?oc=5",
       "signal_type": "news_discovery",
       "buying_intent_hint": false,
       "traffic": "",
@@ -5121,14 +5105,14 @@
       "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
     },
     {
-      "query": "Pınarhisar Belediyesi'nden Ahde Vefa Projesi! - Önadım Gazetesi",
+      "query": "Kurtalan Devlet Hastanesinde Önemli Gelişme! Yenidoğan Yoğun Bakım Ünitesi 2. Seviyeye Yükseltildi - Siirt'te",
       "categories": [
         "personal_care"
       ],
-      "published": "Thu, 17 Dec 2026 08:30:00 GMT",
+      "published": "Thu, 17 Dec 2026 06:41:13 GMT",
       "source_name": "Google News RSS",
       "source": "https://news.google.com/rss/search?q=ki%C5%9Fisel+bak%C4%B1m+OR+sa%C3%A7+bak%C4%B1m+OR+a%C4%9F%C4%B1z+bak%C4%B1m+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
-      "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOel9oUGJEMk9tZ0U2TzNROFd4WjN4cG4wcUQwSG1SWE5kaVVqZGhkb1dQNjlXelNBR3plLWRUamItUDZTLTVPWVhaekRyWk9RZDduc08xSC01YlFxdFZwSnFhOUxPd01uYXZyTmlGejFpUFpsUExLN3dJLUZkaFYtUXJKTWQ1c2hnd185QtIBmgFBVV95cUxPWm1HR1pXVG84dEVaa2lDOWpmbE8yaDJYcTk5SGpHN01CeC1rZVFsMkdNWmhjamMxWlFwYmtzQTREdGFKOEZRZDU3dEdhcTc2ZWU3QzNfMVltaEF4RDkxNDRabnFNSXMzaXJNRVota21xQ3dXVHdRcHVZczJ1VzBxWGlMUzJNaGROeW1URnp5T2E3RlRsa3d1Z21R?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxQQ1F5ZnN3em5TVjZLVEVUZG5NWDJDY0pPME5iWk93MzZsQWpYbF9lTzhQYm9DejN2ZGNjMndOcXk0QnByN2kxU0xUS2s0bmRZMkRnZzg3TldUYTQ4TUp5djVWNE53WlBGU21wSXRzdEsxRmlHXy1LMXc0Yk9LSnVqdjBmNmtkejZqLTJiWHg1WlNvUHhTMWpTRUtPNFNpMTBrX1FXOWdQVk8zZ0lqckM2MzFXbWo2cEl0OGExZ3hCaWtaaW96WTVUekVNajdoWUNNYU50dg?oc=5",
       "signal_type": "news_discovery",
       "buying_intent_hint": false,
       "traffic": "",
@@ -5153,14 +5137,14 @@
       "score_note": "Başlık öncelik skoru; satış veya performans tahmini değildir."
     },
     {
-      "query": "Kurtalan Devlet Hastanesinde Önemli Gelişme! Yenidoğan Yoğun Bakım Ünitesi 2. Seviyeye Yükseltildi - Siirt'te",
+      "query": "Pınarhisar Belediyesi'nden Ahde Vefa Projesi! - Önadım Gazetesi",
       "categories": [
         "personal_care"
       ],
-      "published": "Thu, 17 Dec 2026 06:41:13 GMT",
+      "published": "Thu, 17 Dec 2026 08:30:00 GMT",
       "source_name": "Google News RSS",
       "source": "https://news.google.com/rss/search?q=ki%C5%9Fisel+bak%C4%B1m+OR+sa%C3%A7+bak%C4%B1m+OR+a%C4%9F%C4%B1z+bak%C4%B1m+when%3A7d&hl=tr&gl=TR&ceid=TR:tr",
-      "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxQQ1F5ZnN3em5TVjZLVEVUZG5NWDJDY0pPME5iWk93MzZsQWpYbF9lTzhQYm9DejN2ZGNjMndOcXk0QnByN2kxU0xUS2s0bmRZMkRnZzg3TldUYTQ4TUp5djVWNE53WlBGU21wSXRzdEsxRmlHXy1LMXc0Yk9LSnVqdjBmNmtkejZqLTJiWHg1WlNvUHhTMWpTRUtPNFNpMTBrX1FXOWdQVk8zZ0lqckM2MzFXbWo2cEl0OGExZ3hCaWtaaW96WTVUekVNajdoWUNNYU50dg?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOel9oUGJEMk9tZ0U2TzNROFd4WjN4cG4wcUQwSG1SWE5kaVVqZGhkb1dQNjlXelNBR3plLWRUamItUDZTLTVPWVhaekRyWk9RZDduc08xSC01YlFxdFZwSnFhOUxPd01uYXZyTmlGejFpUFpsUExLN3dJLUZkaFYtUXJKTWQ1c2hnd185QtIBmgFBVV95cUxPWm1HR1pXVG84dEVaa2lDOWpmbE8yaDJYcTk5SGpHN01CeC1rZVFsMkdNWmhjamMxWlFwYmtzQTREdGFKOEZRZDU3dEdhcTc2ZWU3QzNfMVltaEF4RDkxNDRabnFNSXMzaXJNRVota21xQ3dXVHdRcHVZczJ1VzBxWGlMUzJNaGROeW1URnp5T2E3RlRsa3d1Z21R?oc=5",
       "signal_type": "news_discovery",
       "buying_intent_hint": false,
       "traffic": "",
