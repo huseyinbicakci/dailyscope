@@ -1,9 +1,9 @@
 {
   "status": "ok",
-  "checked_at_utc": "2027-01-01T16:44:45.711552+00:00",
-  "task_count": 2,
-  "fetch_count": 4,
-  "retailer_count_checked": 3,
+  "checked_at_utc": "2027-01-01T22:45:00.810698+00:00",
+  "task_count": 3,
+  "fetch_count": 7,
+  "retailer_count_checked": 5,
   "verified_count": 0,
   "tasks": [
     {
@@ -32,21 +32,21 @@
           "search_url": "https://www.migros.com.tr/gliss-aqua-revive-sampuan-400-ml-p-20a9d80",
           "fetch_status": "ok",
           "products_found": 1,
-          "checked_at_utc": "2027-01-01T16:44:40.182819+00:00"
+          "checked_at_utc": "2027-01-01T22:44:51.727540+00:00"
         },
         {
           "retailer": "Watsons",
           "search_url": "https://www.watsons.com.tr/gliss-aqua-revive-nemlendirici-sampuan-hyaluron-ve-deniz-yosunu-ozu-ile-400-ml/p/BP_1368976",
           "fetch_status": "robots_http_403",
           "products_found": 0,
-          "checked_at_utc": "2027-01-01T16:44:41.426664+00:00"
+          "checked_at_utc": "2027-01-01T22:44:52.907633+00:00"
         },
         {
           "retailer": "Trendyol",
           "search_url": "https://www.trendyol.com/gliss/sac-bakimi-aqua-revive-nemlendirici-sampuan-400-ml-p-764148491",
           "fetch_status": "ok",
           "products_found": 1,
-          "checked_at_utc": "2027-01-01T16:44:43.556457+00:00"
+          "checked_at_utc": "2027-01-01T22:44:54.938064+00:00"
         }
       ],
       "verified_offers": [],
@@ -82,7 +82,65 @@
           "search_url": "https://www.watsons.com.tr/sac-bakim/sampuanlar/sampuan/c/1062",
           "fetch_status": "robots_http_403",
           "products_found": 0,
-          "checked_at_utc": "2027-01-01T16:44:44.711349+00:00"
+          "checked_at_utc": "2027-01-01T22:44:55.967451+00:00"
+        }
+      ],
+      "verified_offers": [],
+      "verification": {
+        "product_url": "",
+        "product_name": "",
+        "variant": "",
+        "seller": "",
+        "price_try": null,
+        "currency": "",
+        "availability": "not_verified",
+        "checked_at_utc": "",
+        "evidence_note": "Doğrudan mağaza sayfasında eksiksiz yapılandırılmış ürün/fiyat/stok kanıtı bulunamadı."
+      },
+      "status": "needs_manual_verification",
+      "rule": "Aynı ürün ve varyant; ürün URL'si, ürün adı, SKU/model, satıcı, TRY fiyatı ve InStock birlikte doğrulanmalıdır."
+    },
+    {
+      "id": "DS-003",
+      "query": "yurt dışı telefonlar ne zaman açılır",
+      "category": "tech",
+      "discovery_source": "Google Trends Türkiye",
+      "discovery_url": "https://trends.google.com/trending/rss?geo=TR",
+      "retailer_searches": [
+        {
+          "retailer": "Trendyol",
+          "url": "https://www.trendyol.com/sr?q=yurt+d%C4%B1%C5%9F%C4%B1+telefonlar+ne+zaman+a%C3%A7%C4%B1l%C4%B1r+teknoloji+aksesuar"
+        },
+        {
+          "retailer": "Amazon Türkiye",
+          "url": "https://www.amazon.com.tr/s?k=yurt+d%C4%B1%C5%9F%C4%B1+telefonlar+ne+zaman+a%C3%A7%C4%B1l%C4%B1r+teknoloji+aksesuar"
+        },
+        {
+          "retailer": "Hepsiburada",
+          "url": "https://www.hepsiburada.com/ara?q=yurt+d%C4%B1%C5%9F%C4%B1+telefonlar+ne+zaman+a%C3%A7%C4%B1l%C4%B1r+teknoloji+aksesuar"
+        }
+      ],
+      "automated_checks": [
+        {
+          "retailer": "Trendyol",
+          "search_url": "https://www.trendyol.com/sr?q=yurt+d%C4%B1%C5%9F%C4%B1+telefonlar+ne+zaman+a%C3%A7%C4%B1l%C4%B1r+teknoloji+aksesuar",
+          "fetch_status": "robots_disallowed",
+          "products_found": 0,
+          "checked_at_utc": "2027-01-01T22:44:57.132503+00:00"
+        },
+        {
+          "retailer": "Amazon Türkiye",
+          "search_url": "https://www.amazon.com.tr/s?k=yurt+d%C4%B1%C5%9F%C4%B1+telefonlar+ne+zaman+a%C3%A7%C4%B1l%C4%B1r+teknoloji+aksesuar",
+          "fetch_status": "http_503",
+          "products_found": 0,
+          "checked_at_utc": "2027-01-01T22:44:58.615339+00:00"
+        },
+        {
+          "retailer": "Hepsiburada",
+          "search_url": "https://www.hepsiburada.com/ara?q=yurt+d%C4%B1%C5%9F%C4%B1+telefonlar+ne+zaman+a%C3%A7%C4%B1l%C4%B1r+teknoloji+aksesuar",
+          "fetch_status": "robots_http_403",
+          "products_found": 0,
+          "checked_at_utc": "2027-01-01T22:44:59.810528+00:00"
         }
       ],
       "verified_offers": [],
