@@ -1,7 +1,7 @@
 {
   "status": "ok",
-  "checked_at_utc": "2027-01-01T22:44:50.602976+00:00",
-  "candidate_count": 2,
+  "checked_at_utc": "2027-01-02T03:28:22.588048+00:00",
+  "candidate_count": 1,
   "retailer_count": 3,
   "candidates": [
     {
@@ -22,33 +22,6 @@
       ],
       "verification_status": "Fiyat ve stok henüz doğrulanmadı",
       "next_step": "Ürün sayfası, SKU, satıcı, fiyat ve stok bilgilerini doğrula."
-    },
-    {
-      "query": "yurt dışı telefonlar ne zaman açılır",
-      "search_query": "yurt dışı telefonlar ne zaman açılır teknoloji aksesuar",
-      "categories": [
-        "tech"
-      ],
-      "discovery_source": "Google Trends Türkiye",
-      "discovery_url": "https://trends.google.com/trending/rss?geo=TR",
-      "signal_type": "trending_search",
-      "buying_intent_hint": false,
-      "retailer_searches": [
-        {
-          "retailer": "Trendyol",
-          "url": "https://www.trendyol.com/sr?q=yurt+d%C4%B1%C5%9F%C4%B1+telefonlar+ne+zaman+a%C3%A7%C4%B1l%C4%B1r+teknoloji+aksesuar"
-        },
-        {
-          "retailer": "Amazon Türkiye",
-          "url": "https://www.amazon.com.tr/s?k=yurt+d%C4%B1%C5%9F%C4%B1+telefonlar+ne+zaman+a%C3%A7%C4%B1l%C4%B1r+teknoloji+aksesuar"
-        },
-        {
-          "retailer": "Hepsiburada",
-          "url": "https://www.hepsiburada.com/ara?q=yurt+d%C4%B1%C5%9F%C4%B1+telefonlar+ne+zaman+a%C3%A7%C4%B1l%C4%B1r+teknoloji+aksesuar"
-        }
-      ],
-      "verification_status": "Fiyat ve stok henüz doğrulanmadı",
-      "next_step": "Ürün sayfası, satıcı, varyant, fiyat ve stok bilgisini ayrı ayrı doğrula."
     }
   ],
   "limitations": "Trend aramaları ve haberler yalnızca keşif sinyalidir. Mağaza arama bağlantısı fiyat, stok, satıcı veya ürün varyantı kanıtı değildir; doğrulama Controller aşamasında ayrıca yapılır."
